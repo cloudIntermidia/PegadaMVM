@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
+             xmlns:models="clr-namespace:PegadaMVM.Models"
+             xmlns:controls="clr-namespace:PegadaMVM.Controls"
+             xmlns:beh="clr-namespace:PegadaMVM.Behaviors"
+             xmlns:idiomas="clr-namespace:PegadaMVM.Idiomas"
+             x:Class="PegadaMVM.Views.ProdutoDetalheView"
+             x:DataType="viewmodels:ProdutoDetalheViewModel"
+             x:Name="RaizDetalhe"
+             BackgroundColor="White">
+
+    <!--
+        CatalogoDetalheTipo1Page do PegadaMV: posicoes nos frames do ProdutoDetalheAtendimentoViewController (PegadaIOS),
+        base de 1024 de largura. Os icones crescem com a tela (EscalaCelula.Fator); precos, foto e grade tem regra
+        propria no code-behind.
+    -->
+    <Grid>
+        <Grid RowDefinitions="50,1,19,*,170" ColumnDefinitions="*,*" ColumnSpacing="15">
+
+            <Grid Grid.ColumnSpan="2" ColumnDefinitions="Auto,*">
+                <HorizontalStackLayout Spacing="4" Padding="8,0" VerticalOptions="Fill">
+                    <Label Text="&#x2039;" FontSize="24" TextColor="#4A4A4A" VerticalOptions="Center" />
+                    <Label Text="{idiomas:Traduzir ProdutoDetalheBtnVoltar}" FontSize="15" TextColor="#4A4A4A" VerticalOptions="Center" />
+                    <HorizontalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding VoltarCommand}" />
+                    </HorizontalStackLayout.GestureRecognizers>
+                </HorizontalStackLayout>
+                <Label Grid.Column="1" Text="{Binding Titulo}" FontSize="20" FontFamily="RobotoRegular" TextColor="Black" LineBreakMode="TailTruncation" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Grid>
+            <BoxView Grid.Row="1" Grid.ColumnSpan="2" Color="Silver" />
+
+            <!-- ESQUERDA: foto do produto -->
+            <Grid x:Name="AreaEsquerda" Grid.Row="3" Margin="0,0,0,10" RowDefinitions="45,*,Auto">
+
+                <Image x:Name="ImagemPrincipal" Grid.Row="1" Source="{Binding FontePrincipal}" Aspect="AspectFit" Margin="0,0,0,-30" AnchorY="0.75">
+                    <Image.Triggers>
+                        <DataTrigger TargetType="Image" Binding="{Binding ExibeFotosExtras}" Value="True">
+                            <Setter Property="Margin" Value="0,0,105,-30" />
+                        </DataTrigger>
+                    </Image.Triggers>
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding AbrirZoomCommand}" />
+                        <SwipeGestureRecognizer Direction="Left" Threshold="50" Command="{Binding TrocarCombinacaoCommand}" CommandParameter="1" />
+                        <SwipeGestureRecognizer Direction="Right" Threshold="50" Command="{Binding TrocarCombinacaoCommand}" CommandParameter="-1" />
+                    </Image.GestureRecognizers>
+                </Image>
+
+                <VerticalStackLayout Grid.Row="2" Spacing="2" Padding="10,8,10,0" TranslationY="6" InputTransparent="True">
+                    <Label Text="{Binding Modelo.DescricaoFabrica}" FontSize="17" FontAttributes="Bold" TextColor="Black" />
+                    <Label Text="{Binding TamanhosCorrugado}" FontSize="17" FontAttributes="Bold" TextColor="Black" />
+                </VerticalStackLayout>
+
+                <Label x:Name="TituloLinha" Grid.RowSpan="3" Margin="12,9,29,0" VerticalOptions="Start" HorizontalTextAlignment="Center" InputTransparent="True"
+                       Text="{Binding Modelo.DescricaoLinha}" FontAttributes="Bold" FontSize="19" TextColor="Black" LineBreakMode="TailTruncation" />
+
+                <Label x:Name="PrecoDe" Grid.RowSpan="3" VerticalOptions="Start" HorizontalOptions="End" VerticalTextAlignment="Center" InputTransparent="True"
+                       Text="{Binding Modelo.PrecoDeTexto}" IsVisible="{Binding Modelo.ExibePrecoDe}" TextColor="LightGray" TextDecorations="Strikethrough" LineBreakMode="NoWrap" />
+
+                <Label x:Name="PrecoPor" Grid.RowSpan="3" VerticalOptions="Start" HorizontalOptions="End" VerticalTextAlignment="Center" InputTransparent="True"
+                       Text="{Binding Modelo.PrecoPorTexto}" IsVisible="{Binding Modelo.MostraPreco}" TextColor="Black" LineBreakMode="NoWrap">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding Modelo.IndPromocional}" Value="True">
+                            <Setter Property="TextColor" Value="#006633" />
+                            <Setter Property="FontAttributes" Value="Bold" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+
+                <Label x:Name="PrecoPVL" Grid.RowSpan="3" VerticalOptions="Start" HorizontalOptions="End" VerticalTextAlignment="Center" InputTransparent="True"
+                       Text="{Binding Modelo.PrecoPVLTexto}" IsVisible="{Binding Modelo.MostraPreco}" TextColor="Black" LineBreakMode="NoWrap" />
+
+                <Grid x:Name="IconesEsquerda" Grid.RowSpan="3" InputTransparent="True" CascadeInputTransparent="False">
+                    <Image x:Name="IconePromocao" Source="icon_promocao.png" IsVisible="{Binding Modelo.ExibeEtiquetaPromocao}" Margin="10,0,0,0" WidthRequest="32" HeightRequest="32" HorizontalOptions="Start" VerticalOptions="Start" />
+                    <Image x:Name="IconeTrofeu" Source="icon_trofeu.png" IsVisible="{Binding Modelo.ExibeTrofeu}" Margin="10,34,0,0" WidthRequest="32" HeightRequest="32" HorizontalOptions="Start" VerticalOptions="Start" />
+                    <Image x:Name="IconeFavorito" Source="{Binding Modelo.ItemChecado, Converter={StaticResource BoolParaImagemConverter}, ConverterParameter='icon_wish_unchecked.png,icon_wish_checked.png'}"
+                           Margin="49,34,0,0" WidthRequest="31" HeightRequest="31" HorizontalOptions="Start" VerticalOptions="Start">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AlternarFavoritoCommand}" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Image x:Name="IconeNovo" Source="icon_novo.png" IsVisible="{Binding Modelo.ExibeNew}" Margin="88,35,0,0" WidthRequest="30" HeightRequest="30" HorizontalOptions="Start" VerticalOptions="Start" />
+                </Grid>
+
+                <ScrollView x:Name="ColunaFotosExtras" Grid.RowSpan="3" WidthRequest="100" HeightRequest="394" HorizontalOptions="End" VerticalOptions="Start"
+                            VerticalScrollBarVisibility="Never" IsVisible="{Binding ExibeFotosExtras}">
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding FotosExtras}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:FotoDetalhe">
+                                <Image Source="{Binding Miniatura}" Aspect="AspectFit" WidthRequest="100" HeightRequest="80">
+                                    <Image.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={x:Reference RaizDetalhe}, Path=BindingContext.SelecionarFotoCommand, x:DataType={x:Null}}" CommandParameter="{Binding .}" />
+                                    </Image.GestureRecognizers>
+                                </Image>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Grid>
+
+            <!-- DIREITA: caracteristica do modelo e icones de estoque -->
+            <Grid x:Name="AreaDireita" Grid.Row="3" Grid.Column="1">
+                <Image Source="{Binding FotoCaracteristica}" Aspect="AspectFit" Margin="0,58,0,0">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ExibirCaracteristicaCommand}" />
+                    </Image.GestureRecognizers>
+                </Image>
+
+                <Image Source="icon_video_diferencial.png" IsVisible="{Binding TemVideo}" Margin="0,0,350,0" WidthRequest="96" HeightRequest="47" HorizontalOptions="End" VerticalOptions="Start">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ExibirVideoCommand}" />
+                    </Image.GestureRecognizers>
+                </Image>
+
+                <controls:IconeEstoque Source="icon_estoque_avulso.png" Tipo="Avulso" Produto="{Binding Modelo}" IsVisible="{Binding Modelo.ExibeEstoqueAvulso}" Margin="0,4,307,0" WidthRequest="40" HeightRequest="40" HorizontalOptions="End" VerticalOptions="Start" />
+                <Label Text="{Binding Modelo.EstoqueAvulso}" IsVisible="{Binding Modelo.ExibeEstoqueAvulso}" beh:EscalaCelula.EscalaFonte="True" Margin="0,34,297,0" WidthRequest="60" HeightRequest="22" HorizontalOptions="End" VerticalOptions="Start"
+                       HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="14" FontFamily="RobotoRegular" TextColor="Black" />
+
+                <controls:IconeEstoque Source="icon_caixa_azul.jpeg" Tipo="Futuro" Produto="{Binding Modelo}" IsVisible="{Binding Modelo.ExibeCaixaAzul}" Margin="0,3,274,0" WidthRequest="31" HeightRequest="31" HorizontalOptions="End" VerticalOptions="Start" />
+                <Label Text="{Binding Modelo.EstoqueFuturo}" IsVisible="{Binding Modelo.ExibeCaixaAzul}" beh:EscalaCelula.EscalaFonte="True" Margin="0,34,258,0" WidthRequest="60" HeightRequest="22" HorizontalOptions="End" VerticalOptions="Start"
+                       HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="14" FontFamily="RobotoRegular" TextColor="Black" />
+
+                <Image Source="icon_tv.png" IsVisible="{Binding Modelo.ExibeTV}" Margin="0,9,237,0" WidthRequest="25" HeightRequest="25" HorizontalOptions="End" VerticalOptions="Start" />
+                <Image Source="icon_fora_linha.png" IsVisible="{Binding Modelo.ExibeForaLinha}" Margin="0,2,182,0" WidthRequest="52" HeightRequest="40" HorizontalOptions="End" VerticalOptions="Start" />
+
+                <controls:IconeEstoque Source="icon_pronta_entrega.png" Tipo="Disponivel" Produto="{Binding Modelo}" IsVisible="{Binding ExibeProntaEntrega}" Margin="0,0,134,0" WidthRequest="40" HeightRequest="40" HorizontalOptions="End" VerticalOptions="Start" />
+                <controls:IconeEstoque Source="icon_sope.png" Tipo="Disponivel" Produto="{Binding Modelo}" IsVisible="{Binding Modelo.IsSoPE}" Margin="0,0,134,0" WidthRequest="40" HeightRequest="40" HorizontalOptions="End" VerticalOptions="Start" />
+                <Label Text="{Binding Modelo.Estoque}" IsVisible="{Binding Modelo.ExibeQtdEstoque}" beh:EscalaCelula.EscalaFonte="True" Margin="0,36,132,0" WidthRequest="50" HeightRequest="22" HorizontalOptions="End" VerticalOptions="Start"
+                       HorizontalTextAlignment="End" VerticalTextAlignment="Center" FontSize="14" FontFamily="RobotoRegular" TextColor="Black" />
+
+                <Image Source="icon_no_carrinho.png" IsVisible="{Binding Modelo.ItemEstaNoCarrinho}" Margin="0,5,93,0" WidthRequest="30" HeightRequest="30" HorizontalOptions="End" VerticalOptions="Start" />
+                <Image Source="icon_desconto.png" IsVisible="{Binding Modelo.ExibeSetaBaixoVermelha}" Margin="0,3,4,0" WidthRequest="41" HeightRequest="37" HorizontalOptions="End" VerticalOptions="Start" />
+            </Grid>
+
+            <!-- GRADE E ACOES -->
+            <Label Grid.Row="4" Grid.ColumnSpan="2" Text="{idiomas:Traduzir ProdutoDetalheMsgSemanaIndisponivel}" IsVisible="{Binding Modelo.IsSoPE}"
+                   FontSize="17" FontAttributes="Bold" TextColor="Red" Margin="15,0,0,0" />
+
+            <Grid Grid.Row="4" Grid.ColumnSpan="2" IsVisible="{Binding MostraGrade}" Margin="10,10,0,0" ColumnDefinitions="*,Auto" VerticalOptions="Start">
+                <ContentView x:Name="AreaTabela" VerticalOptions="Start" />
+
+                <VerticalStackLayout x:Name="PainelAcoes" Grid.Column="1" Spacing="6" VerticalOptions="Start">
+                    <Label x:Name="LabelAcoes" Text="{idiomas:Traduzir ProdutoDetalheLblAcoes}" FontAttributes="Bold" TextColor="White" BackgroundColor="#9E9E9E"
+                           HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    <Grid x:Name="GradeAcoes" RowSpacing="5">
+                        <Label x:Name="CampoTipoPedido" Text="{Binding TituloTipoPedido}" TextColor="Black" MaxLines="2" LineBreakMode="TailTruncation" HorizontalTextAlignment="Center" VerticalTextAlignment="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding EscolherTipoPedidoCommand}" CommandParameter="{x:Reference CampoTipoPedido}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Label x:Name="CampoSemana" Grid.Row="1" Text="{Binding TituloSemana}" TextColor="Black" MaxLines="2" LineBreakMode="TailTruncation" HorizontalTextAlignment="Center" VerticalTextAlignment="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding EscolherSemanaCommand}" CommandParameter="{x:Reference CampoSemana}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Button x:Name="BotaoIncluir" Grid.Column="1" Grid.RowSpan="2" Text="{idiomas:Traduzir ProdutoDetalheBtnIncluir}" Command="{Binding IncluirCommand}"
+                                BackgroundColor="White" TextColor="Black" BorderColor="Black" BorderWidth="1" CornerRadius="3" Padding="0" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Grid>
+        </Grid>
+
+        <!-- CLIENTES DO GRUPO: deslizar para a direita recolhe, deixando o marcar todos a mostra -->
+        <Border x:Name="PainelGrupo" BindingContext="{Binding Grupo}" x:DataType="viewmodels:PainelGrupoViewModel" IsVisible="{Binding Visivel}"
+                WidthRequest="420" HeightRequest="437" Margin="0,36,0,0" HorizontalOptions="End" VerticalOptions="Start"
+                BackgroundColor="White" Stroke="LightGray" StrokeShape="RoundRectangle 8">
+            <Grid RowDefinitions="55,*">
+                <Grid ColumnDefinitions="54,*" BackgroundColor="#EFEFF4">
+                    <Image Source="{Binding TodosMarcados, Converter={StaticResource BoolParaImagemConverter}, ConverterParameter='icon_grupo_desmarcado.png,icon_grupo_marcado.png'}"
+                           Margin="14,0,0,0" WidthRequest="40" HeightRequest="40" HorizontalOptions="Start" VerticalOptions="Center">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding MarcarTodosCommand}" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Label Grid.Column="1" Text="{Binding Titulo}" FontSize="15" FontAttributes="Bold" TextColor="Black" LineBreakMode="TailTruncation" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+                </Grid>
+
+                <ScrollView Grid.Row="1">
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Clientes}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:ClienteGrupoAtendimento">
+                                <Grid HeightRequest="72" RowDefinitions="*,0.5" ColumnDefinitions="75,*">
+                                    <Image Source="{Binding Marcado, Converter={StaticResource BoolParaImagemConverter}, ConverterParameter='icon_grupo_desmarcado.png,icon_grupo_marcado.png'}"
+                                           Margin="14,6,0,0" WidthRequest="40" HeightRequest="40" HorizontalOptions="Start" VerticalOptions="Start">
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={x:Reference RaizDetalhe}, Path=BindingContext.Grupo.MarcarCommand, x:DataType={x:Null}}" CommandParameter="{Binding .}" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2" Padding="0,6,8,0">
+                                        <VerticalStackLayout.Resources>
+                                            <Style TargetType="Label">
+                                                <Setter Property="TextColor" Value="Red" />
+                                                <Setter Property="LineBreakMode" Value="TailTruncation" />
+                                                <Style.Triggers>
+                                                    <DataTrigger TargetType="Label" Binding="{Binding PermitePedido, x:DataType=models:ClienteGrupoAtendimento}" Value="True">
+                                                        <Setter Property="TextColor" Value="Black" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </VerticalStackLayout.Resources>
+                                        <Label Text="{Binding RazaoSocial}" FontSize="15" />
+                                        <Label Text="{Binding Informacoes}" FontSize="11" MaxLines="2" />
+                                    </VerticalStackLayout>
+                                    <BoxView Grid.Row="1" Grid.ColumnSpan="2" Color="LightGray" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Grid>
+        </Border>
+
+        <AbsoluteLayout InputTransparent="True" CascadeInputTransparent="False">
+            <controls:TecladoNumerico Editor="{Binding Editor}" IsVisible="{Binding Editor.TecladoVisivel}" RowSpacing="5" ColumnSpacing="5"
+                                      AbsoluteLayout.LayoutBounds="0.32,0.6,320,240" AbsoluteLayout.LayoutFlags="PositionProportional" />
+        </AbsoluteLayout>
+
+        <!-- ZOOM DA FOTO -->
+        <Grid IsVisible="{Binding ZoomVisivel}" RowDefinitions="50,1,*" ColumnDefinitions="Auto,*" BackgroundColor="White">
+            <HorizontalStackLayout Spacing="4" Padding="8,0">
+                <Label Text="&#x2039;" FontSize="24" TextColor="#4A4A4A" VerticalOptions="Center" />
+                <Label Text="{idiomas:Traduzir ProdutoDetalheBtnVoltar}" FontSize="15" TextColor="#4A4A4A" VerticalOptions="Center" />
+                <HorizontalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding FecharZoomCommand}" />
+                </HorizontalStackLayout.GestureRecognizers>
+            </HorizontalStackLayout>
+            <Label Grid.Column="1" Text="{Binding TituloZoom}" FontSize="20" FontFamily="RobotoRegular" TextColor="Black" LineBreakMode="TailTruncation" HorizontalOptions="Center" VerticalOptions="Center" />
+            <BoxView Grid.Row="1" Grid.ColumnSpan="2" Color="Silver" />
+            <controls:ZoomFotoView Grid.Row="2" Grid.ColumnSpan="2" Fonte="{Binding FotoZoom}" TrocarCommand="{Binding TrocarZoomCommand}" FecharCommand="{Binding FecharZoomCommand}" />
+        </Grid>
+
+        <controls:SeletorOpcoesView Pedido="{Binding Opcoes}" />
+    </Grid>
+
+</ContentView>

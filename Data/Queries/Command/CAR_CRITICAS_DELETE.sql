@@ -1,0 +1,1 @@
+DELETE FROM TBT_CRITICA_CARRINHO WHERE CodCarrinho = @CodCarrinho;

@@ -1,0 +1,3 @@
+SELECT Imagem FROM TBT_FOTO_PRODUTO_EXTRA
+WHERE CodProduto = @CodProdutoFoto
+ORDER BY ID DESC;

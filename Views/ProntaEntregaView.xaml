@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
+             xmlns:views="clr-namespace:PegadaMVM.Views"
+             xmlns:models="clr-namespace:PegadaMVM.Models"
+             xmlns:controls="clr-namespace:PegadaMVM.Controls"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:idiomas="clr-namespace:PegadaMVM.Idiomas"
+             x:Class="PegadaMVM.Views.ProntaEntregaView"
+             x:DataType="viewmodels:ProntaEntregaViewModel"
+             x:Name="RaizPE"
+             BackgroundColor="White">
+
+    <!-- ProntaEntregaPage do PegadaMV: barra de filtros, lista de 6 linhas, totais e o detalhe da linha escolhida.
+         Alturas em AjustarAlturas no code-behind; paineis e popups sao camadas no fim do arquivo. -->
+    <ContentView.Resources>
+        <toolkit:IsNullConverter x:Key="IsNullConverter" />
+        <toolkit:IsNotNullConverter x:Key="IsNotNullConverter" />
+        <toolkit:IsStringNotNullOrEmptyConverter x:Key="IsStringNotNullOrEmptyConverter" />
+        <Style x:Key="BotaoNivelBarra" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="TextColor" Value="#585858" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="BorderWidth" Value="0" />
+            <Setter Property="Padding" Value="4,0" />
+            <Setter Property="MinimumHeightRequest" Value="0" />
+        </Style>
+        <Style x:Key="BotaoBarra" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="TextColor" Value="#3B86F7" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="BorderWidth" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="WidthRequest" Value="112" />
+            <Setter Property="HeightRequest" Value="34" />
+            <Setter Property="MinimumHeightRequest" Value="0" />
+            <Setter Property="VerticalOptions" Value="Start" />
+        </Style>
+        <Style x:Key="BotaoNivelPainel" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#FFFAFA" />
+            <Setter Property="TextColor" Value="#4A4A4A" />
+            <Setter Property="FontFamily" Value="RobotoBold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="BorderWidth" Value="0" />
+            <Setter Property="Padding" Value="4,0" />
+            <Setter Property="HeightRequest" Value="60" />
+        </Style>
+        <Style x:Key="BotaoRodapePainel" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#2962FF" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="HeightRequest" Value="45" />
+        </Style>
+        <Style x:Key="TituloColuna" TargetType="Label">
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontFamily" Value="RobotoBold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="MaxLines" Value="1" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="CelulaLista" TargetType="Label">
+            <Setter Property="TextColor" Value="Black" />
+            <Setter Property="FontFamily" Value="RobotoRegular" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="MaxLines" Value="2" />
+            <Setter Property="LineBreakMode" Value="TailTruncation" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="PeriodoVazio" TargetType="Label">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="TextColor" Value="#AAAAAA" />
+            <Setter Property="InputTransparent" Value="True" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+        <Style x:Key="Total" TargetType="Label">
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="TextColor" Value="Black" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="MaxLines" Value="1" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
+    </ContentView.Resources>
+
+    <Grid x:Name="Raiz" RowDefinitions="92,30,216,30,*" BackgroundColor="White">
+
+        <!-- Barra de filtros -->
+        <Grid x:Name="Barra" BackgroundColor="#D9D9D9" RowDefinitions="48,44" ColumnDefinitions="*,*,*,Auto,*">
+            <Button x:Name="BotaoNivel1" Grid.Column="0" Text="{Binding Niveis.Botoes[0].Titulo}" IsVisible="{Binding Niveis.Botoes[0].Visivel}"
+                    Command="{Binding Niveis.AbrirCommand}" CommandParameter="1" Style="{StaticResource BotaoNivelBarra}" />
+            <Button x:Name="BotaoNivel2" Grid.Column="1" Text="{Binding Niveis.Botoes[1].Titulo}" IsVisible="{Binding Niveis.Botoes[1].Visivel}"
+                    Command="{Binding Niveis.AbrirCommand}" CommandParameter="2" Style="{StaticResource BotaoNivelBarra}" />
+            <Button x:Name="BotaoNivel3" Grid.Column="2" Text="{Binding Niveis.Botoes[2].Titulo}" IsVisible="{Binding Niveis.Botoes[2].Visivel}"
+                    Command="{Binding Niveis.AbrirCommand}" CommandParameter="3" Style="{StaticResource BotaoNivelBarra}" />
+
+            <Border x:Name="BotaoTabela" Grid.Column="3" BackgroundColor="White" Stroke="#C9CCD3" StrokeThickness="1" StrokeShape="RoundRectangle 8"
+                    Padding="12,3" WidthRequest="280" HeightRequest="44" VerticalOptions="Center">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding AbrirTabelaPrecoCommand}" />
+                </Border.GestureRecognizers>
+                <Grid RowDefinitions="Auto,*">
+                    <Label Text="{idiomas:Traduzir CatalogoTabelaPreco}" FontSize="11" FontFamily="RobotoRegular" TextColor="#8A8F99" MaxLines="1" LineBreakMode="TailTruncation" />
+                    <Label x:Name="DescricaoTabela" Grid.Row="1" Text="{Binding TabelaPrecoSelecionada}" FontSize="15" FontFamily="RobotoRegular"
+                           TextColor="#222222" VerticalTextAlignment="Center" />
+                </Grid>
+            </Border>
+
+            <HorizontalStackLayout Grid.Column="4" Spacing="4" HorizontalOptions="Center">
+                <Image Source="icon_filtro_ativo.png" IsVisible="{Binding FiltroAtivo}" WidthRequest="26" HeightRequest="26" VerticalOptions="Center" InputTransparent="True" />
+                <Button x:Name="BotaoFiltros" Text="{idiomas:Traduzir CatalogoBtnMaisFiltros}" Command="{Binding AbrirMaisFiltrosCommand}" Style="{StaticResource BotaoNivelBarra}" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Grid.Row="1" Grid.ColumnSpan="5" Spacing="10" Margin="0,0,20,0" HorizontalOptions="End">
+                <Image Source="{Binding ExibirPreco, Converter={StaticResource BoolParaImagemConverter}, ConverterParameter='icon_cifrao_off.png,icon_cifrao_on.png'}"
+                       WidthRequest="28" HeightRequest="28" Margin="0,3,4,0" VerticalOptions="Start">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding AlternarExibirPrecoCommand}" />
+                    </Image.GestureRecognizers>
+                </Image>
+                <Button Text="{idiomas:Traduzir PedidoTela_Global_Imprimir}" Command="{Binding ImprimirCommand}" Style="{StaticResource BotaoBarra}" />
+                <Button Text="{idiomas:Traduzir PedidoTela_PEVC_Consultar}" Command="{Binding PesquisarCommand}" Style="{StaticResource BotaoBarra}" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- Titulos da lista: as mesmas colunas das linhas -->
+        <Grid Grid.Row="1" BackgroundColor="#808080" ColumnSpacing="1" ColumnDefinitions="1.5*,*,1.2*,0.6*,0.5*,0.5*,0.5*,0.8*,1.6*,0.8*,0.8*">
+            <controls:RotuloAjustavel Grid.Column="0" Text="{idiomas:Traduzir ProntaEntregaHeaderSegmento}" Style="{StaticResource TituloColuna}" />
+            <controls:RotuloAjustavel Grid.Column="1" Text="{idiomas:Traduzir ProntaEntregaHeaderCD}" Style="{StaticResource TituloColuna}" />
+            <controls:RotuloAjustavel Grid.Column="2" Text="{idiomas:Traduzir ProntaEntregaHeaderLinha}" Style="{StaticResource TituloColuna}" />
+            <controls:RotuloAjustavel Grid.Column="3" Text="{idiomas:Traduzir ProntaEntregaHeaderModelo}" Style="{StaticResource TituloColuna}" />
+            <controls:RotuloAjustavel Grid.Column="4" Text="{idiomas:Traduzir ProntaEntregaHeaderPromo}" Style="{StaticResource TituloColuna}" />
+            <controls:RotuloAjustavel Grid.Column="5" Text="{idiomas:Traduzir ProntaEntregaHeaderNovi}" Style="{StaticResource TituloColuna}" />
+            <controls:RotuloAjustavel Grid.Column="6" Text="{idiomas:Traduzir ProntaEntregaHeaderMidia}" Style="{StaticResource TituloColuna}" />
+            <Grid Grid.Column="7" BackgroundColor="Transparent" ColumnDefinitions="15,*,15" Padding="1,0">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OrdenarProdutoCommand}" />
+                </Grid.GestureRecognizers>
+                <Image Source="{Binding SetaOrdem}" IsVisible="{Binding OrdenaProduto}" WidthRequest="15" HeightRequest="15" VerticalOptions="Center" InputTransparent="True" />
+                <controls:RotuloAjustavel Grid.Column="1" Text="{idiomas:Traduzir ProntaEntregaHeaderProduto}" Style="{StaticResource TituloColuna}" />
+                <Image Grid.Column="2" Source="{Binding SetaOrdem}" IsVisible="{Binding OrdenaProduto}" WidthRequest="15" HeightRequest="15" VerticalOptions="Center" InputTransparent="True" />
+            </Grid>
+            <controls:RotuloAjustavel Grid.Column="8" Text="{idiomas:Traduzir ProntaEntregaHeaderDescricao}" Style="{StaticResource TituloColuna}" />
+            <controls:RotuloAjustavel Grid.Column="9" Text="{idiomas:Traduzir ProntaEntregaHeaderDisponibilidade}" Style="{StaticResource TituloColuna}" />
+            <Grid Grid.Column="10" BackgroundColor="Transparent" ColumnDefinitions="15,*,15" Padding="1,0">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OrdenarParesCommand}" />
+                </Grid.GestureRecognizers>
+                <Image Source="{Binding SetaOrdem}" IsVisible="{Binding OrdenaPares}" WidthRequest="15" HeightRequest="15" VerticalOptions="Center" InputTransparent="True" />
+                <controls:RotuloAjustavel Grid.Column="1" Text="{idiomas:Traduzir ProntaEntregaHeaderPares}" Style="{StaticResource TituloColuna}" />
+                <Image Grid.Column="2" Source="{Binding SetaOrdem}" IsVisible="{Binding OrdenaPares}" WidthRequest="15" HeightRequest="15" VerticalOptions="Center" InputTransparent="True" />
+            </Grid>
+        </Grid>
+
+        <!-- Lista -->
+        <CollectionView x:Name="Lista" Grid.Row="2" ItemsSource="{Binding Modelos}" ItemSizingStrategy="MeasureFirstItem" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ModeloProntaEntrega">
+                    <Grid HeightRequest="{Binding AlturaLinha, Source={x:Reference RaizPE}, x:DataType='views:ProntaEntregaView'}" BackgroundColor="White"
+                          ColumnSpacing="1" ColumnDefinitions="1.5*,*,1.2*,0.6*,0.5*,0.5*,0.5*,0.8*,1.6*,0.8*,0.8*">
+                        <Grid.Triggers>
+                            <DataTrigger TargetType="Grid" Binding="{Binding Selecionado}" Value="True">
+                                <Setter Property="BackgroundColor" Value="#D1D1D6" />
+                            </DataTrigger>
+                        </Grid.Triggers>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding BindingContext.SelecionarModeloCommand, Source={x:Reference RaizPE}, x:DataType='views:ProntaEntregaView'}" CommandParameter="{Binding .}" />
+                        </Grid.GestureRecognizers>
+                        <Label Text="{Binding Segmento}" Style="{StaticResource CelulaLista}" />
+                        <Label Grid.Column="1" Text="{Binding DescricaoFabrica}" HorizontalTextAlignment="Start" Style="{StaticResource CelulaLista}" />
+                        <Label Grid.Column="2" Text="{Binding Linha}" FontSize="15" Style="{StaticResource CelulaLista}" />
+                        <Label Grid.Column="3" Text="{Binding CodModelo}" FontSize="15" Style="{StaticResource CelulaLista}" />
+                        <Image Grid.Column="4" Source="icon_promocao.png" IsVisible="{Binding ItemEPromocao}" WidthRequest="25" HeightRequest="25" />
+                        <Image Grid.Column="5" Source="icon_novo.png" IsVisible="{Binding IndNovidade}" WidthRequest="25" HeightRequest="25" />
+                        <Image Grid.Column="6" Source="icon_tv.png" IsVisible="{Binding IndMidia}" WidthRequest="25" HeightRequest="25" />
+                        <Label Grid.Column="7" Text="{Binding CodProduto}" FontSize="15" Style="{StaticResource CelulaLista}" />
+                        <Label Grid.Column="8" Text="{Binding DescricaoCompleta}" HorizontalTextAlignment="Start" Style="{StaticResource CelulaLista}" />
+                        <Label Grid.Column="9" Text="{Binding DataDisponibilidade}" Style="{StaticResource CelulaLista}" />
+                        <Label Grid.Column="10" Text="{Binding Pares}" HorizontalTextAlignment="End" Margin="0,0,8,0" Style="{StaticResource CelulaLista}" />
+                        <BoxView Grid.ColumnSpan="11" Color="#C8C7CC" HeightRequest="0.5" VerticalOptions="End" InputTransparent="True" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Totais -->
+        <Grid Grid.Row="3" BackgroundColor="#555555" Padding="3,2" ColumnSpacing="3" ColumnDefinitions="3*,3*,3*,2*">
+            <controls:RotuloAjustavel Text="{Binding TotalCaixa}" Style="{StaticResource Total}" />
+            <controls:RotuloAjustavel Grid.Column="1" Text="{Binding TotalFuturo}" Style="{StaticResource Total}" />
+            <controls:RotuloAjustavel Grid.Column="2" Text="{Binding TotalAvulso}" Style="{StaticResource Total}" />
+            <controls:RotuloAjustavel Grid.Column="3" Text="{Binding TotalPares}" HorizontalTextAlignment="End" Style="{StaticResource Total}" />
+        </Grid>
+
+        <!-- Linha escolhida: foto, grade e inclusao -->
+        <Grid x:Name="Detalhe" Grid.Row="4" RowDefinitions="*,60" ColumnDefinitions="260,*">
+
+            <Border Grid.RowSpan="2" Stroke="Silver" StrokeThickness="1" BackgroundColor="White">
+                <Grid>
+                    <Grid Margin="20,32,20,4" BackgroundColor="White" IsVisible="{Binding Modelo, Converter={StaticResource IsNotNullConverter}}">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AmpliarFotoCommand}" />
+                        </Grid.GestureRecognizers>
+                        <controls:FotoProduto MaiorLado="640" Codigo="{Binding Modelo.CodProdutoFoto}" />
+                    </Grid>
+
+                    <VerticalStackLayout Margin="0,0,4,0" HorizontalOptions="End" VerticalOptions="Start" InputTransparent="True">
+                        <HorizontalStackLayout Spacing="6" HorizontalOptions="End">
+                            <Label Text="{Binding PrecoDe}" IsVisible="{Binding ExibePrecoDe}" TextDecorations="Strikethrough" TextColor="LightGray" FontAttributes="Bold" FontSize="15" VerticalOptions="Center" />
+                            <Label Text="{Binding PrecoPor}" IsVisible="{Binding ExibePrecoPor}" TextColor="{Binding CorPreco}" FontAttributes="{Binding AtributosPreco}" FontSize="{Binding TamanhoPreco}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Label Text="{Binding Pvl}" IsVisible="{Binding ExibePvl}" TextColor="Black" FontSize="16" HorizontalOptions="End" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="2" Margin="4,1,0,0" HorizontalOptions="Start" VerticalOptions="Start">
+                        <Grid IsVisible="{Binding ExibeDesconto}" WidthRequest="33" HeightRequest="30" InputTransparent="True">
+                            <Image Source="icon_desconto.png" Aspect="Fill" />
+                            <Label Text="{Binding DescontoTexto}" TextColor="White" FontAttributes="Bold" FontSize="8" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                        </Grid>
+                        <Image Source="{Binding Modelo.Favorito, Converter={StaticResource BoolParaImagemConverter}, ConverterParameter='icon_estrela_inativa.png,icon_estrela_ativa.png'}"
+                               IsVisible="{Binding ExibeFavorito}" WidthRequest="28" HeightRequest="28" HorizontalOptions="Start">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding AlternarFavoritoCommand}" />
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8" Margin="0,40,4,0" HorizontalOptions="End" VerticalOptions="Start" InputTransparent="True">
+                        <Image Source="icon_estoque_avulso.png" IsVisible="{Binding ExibeAvulso}" WidthRequest="25" HeightRequest="25" />
+                        <Image Source="icon_caixa_azul.jpeg" IsVisible="{Binding ExibeFuturo}" WidthRequest="25" HeightRequest="25" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <ContentView x:Name="AreaTabela" Grid.Column="1" />
+
+            <!-- Termina antes da coluna Qtd, para nao cobrir o que se digita -->
+            <controls:TecladoNumerico Grid.RowSpan="2" Grid.Column="1" Editor="{Binding Editor}" IsVisible="{Binding Editor.TecladoVisivel}"
+                                      CorTexto="#3F3F3F" CorBorda="#A8A8A8" RaioTecla="6" RowSpacing="5" ColumnSpacing="5"
+                                      WidthRequest="320" HeightRequest="240" Margin="0,30,405,0" HorizontalOptions="End" VerticalOptions="Start" ZIndex="1" />
+
+            <Border Grid.Column="1" IsVisible="{Binding AvisoRapido, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" InputTransparent="True" ZIndex="2"
+                    BackgroundColor="#E6333333" Stroke="Transparent" StrokeShape="RoundRectangle 8" Padding="16,10" HorizontalOptions="Center" VerticalOptions="End">
+                <Label Text="{Binding AvisoRapido}" TextColor="White" FontSize="15" />
+            </Border>
+
+            <HorizontalStackLayout Grid.Row="1" Grid.Column="1" Spacing="10" Margin="0,0,10,0" HorizontalOptions="End" VerticalOptions="Center">
+                <Grid x:Name="CampoTipoPedido" WidthRequest="250" HeightRequest="48" BackgroundColor="White">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding EscolherTipoPedidoCommand}" CommandParameter="{x:Reference CampoTipoPedido}" />
+                    </Grid.GestureRecognizers>
+                    <Label Text="{Binding TituloTipoPedido}" FontSize="14" TextColor="Black" MaxLines="2" LineBreakMode="TailTruncation"
+                           HorizontalTextAlignment="Center" VerticalTextAlignment="Center" InputTransparent="True" />
+                </Grid>
+                <Border WidthRequest="190" HeightRequest="39" Stroke="#C9CCD3" StrokeShape="RoundRectangle 5" Padding="8,0" BackgroundColor="White" VerticalOptions="Center">
+                    <controls:EntrySemBorda x:Name="CampoNomeLoja" Text="{Binding NomeLoja}" Placeholder="{idiomas:Traduzir ProntaEntregaNomeLoja}" FontSize="15" TextColor="Black"
+                                            PlaceholderColor="#8A8F99" ReturnType="Done" IsTextPredictionEnabled="False" IsSpellCheckEnabled="False" />
+                </Border>
+                <Button Text="{idiomas:Traduzir ProntaEntregaBtnIncluir}" Command="{Binding IncluirCommand}" WidthRequest="120" HeightRequest="39" MinimumHeightRequest="0" Padding="0"
+                        BackgroundColor="White" TextColor="Black" BorderColor="Black" BorderWidth="1" CornerRadius="3" FontSize="16" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- Painel de filtros: fecha no OK ou no Enter da pesquisa -->
+        <Grid Grid.RowSpan="5" IsVisible="{Binding IsMaisFiltrosAberto}">
+            <BoxView Color="#80000000">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+
+            <Border BackgroundColor="#D5D7DE" Stroke="Transparent" StrokeShape="RoundRectangle 10" Padding="20,12"
+                    WidthRequest="620" Margin="0,10,40,10" HorizontalOptions="End" VerticalOptions="Start">
+                <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" RowSpacing="10">
+                    <Label Text="{idiomas:Traduzir CatalogoFiltroTitulo}" FontSize="18" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center" />
+
+                    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Border BackgroundColor="White" Stroke="#C9CCD3" StrokeShape="RoundRectangle 6" Padding="10,0" HeightRequest="42">
+                            <controls:EntrySemBorda x:Name="CampoPesquisa" Text="{Binding FiltroPesquisa}" Placeholder="{idiomas:Traduzir CatalogoFiltroPlaceholder}"
+                                                    ReturnType="Search" ReturnCommand="{Binding PesquisarCommand}" FontSize="16" TextColor="#333333" PlaceholderColor="#8A8F99"
+                                                    IsTextPredictionEnabled="False" IsSpellCheckEnabled="False" />
+                        </Border>
+                        <Image Grid.Column="1" Source="icon_limpar.png" WidthRequest="35" HeightRequest="35" VerticalOptions="Center">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding LimparPesquisaCommand}" />
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </Grid>
+
+                    <Grid Grid.Row="2" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="8">
+                        <Button Grid.Row="0" Grid.Column="0" Text="{Binding Niveis.Botoes[3].Titulo}" IsVisible="{Binding Niveis.Botoes[3].Visivel}"
+                                Command="{Binding Niveis.AbrirCommand}" CommandParameter="4" Style="{StaticResource BotaoNivelPainel}" />
+                        <Button Grid.Row="1" Grid.Column="0" Text="{Binding Niveis.Botoes[4].Titulo}" IsVisible="{Binding Niveis.Botoes[4].Visivel}"
+                                Command="{Binding Niveis.AbrirCommand}" CommandParameter="5" Style="{StaticResource BotaoNivelPainel}" />
+                        <Button Grid.Row="2" Grid.Column="0" Text="{Binding Niveis.Botoes[5].Titulo}" IsVisible="{Binding Niveis.Botoes[5].Visivel}"
+                                Command="{Binding Niveis.AbrirCommand}" CommandParameter="6" Style="{StaticResource BotaoNivelPainel}" />
+                        <Button Grid.Row="0" Grid.Column="1" Text="{Binding Niveis.Botoes[6].Titulo}" IsVisible="{Binding Niveis.Botoes[6].Visivel}"
+                                Command="{Binding Niveis.AbrirCommand}" CommandParameter="7" Style="{StaticResource BotaoNivelPainel}" />
+                        <Button Grid.Row="1" Grid.Column="1" Text="{Binding Niveis.Botoes[7].Titulo}" IsVisible="{Binding Niveis.Botoes[7].Visivel}"
+                                Command="{Binding Niveis.AbrirCommand}" CommandParameter="8" Style="{StaticResource BotaoNivelPainel}" />
+                        <Button Grid.Row="2" Grid.Column="1" Text="{Binding Niveis.Botoes[8].Titulo}" IsVisible="{Binding Niveis.Botoes[8].Visivel}"
+                                Command="{Binding Niveis.AbrirCommand}" CommandParameter="9" Style="{StaticResource BotaoNivelPainel}" />
+                    </Grid>
+
+                    <ScrollView Grid.Row="3" BackgroundColor="White" MaximumHeightRequest="280">
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding OpcoesFiltro}" Padding="12,4">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:OpcaoCatalogo">
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" HeightRequest="40" BackgroundColor="White">
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding BindingContext.AlternarOpcaoCommand, Source={x:Reference RaizPE}, x:DataType='views:ProntaEntregaView'}" CommandParameter="{Binding .}" />
+                                        </Grid.GestureRecognizers>
+                                        <Image Source="{Binding Marcado, Converter={StaticResource BoolParaImagemConverter}, ConverterParameter='icon_check_off.png,icon_check_on.png'}" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
+                                        <Label Grid.Column="1" Text="{Binding Titulo}" FontSize="18" TextColor="#333333" VerticalOptions="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </ScrollView>
+
+                    <HorizontalStackLayout Grid.Row="4" Spacing="8" HeightRequest="44">
+                        <Label Text="{idiomas:Traduzir PEFiltroPeriodoEF}" FontSize="16" FontAttributes="Bold" TextColor="Black" VerticalOptions="Center" Margin="0,0,8,0" />
+                        <Grid WidthRequest="100" BackgroundColor="Transparent">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding AbrirCalendarioCommand}" CommandParameter="Inicio" />
+                            </Grid.GestureRecognizers>
+                            <Label Text="{idiomas:Traduzir PEFiltroPeriodoInicio}" Style="{StaticResource PeriodoVazio}" IsVisible="{Binding InicioPeriodo, Converter={StaticResource IsNullConverter}}" />
+                            <VerticalStackLayout IsVisible="{Binding InicioPeriodo, Converter={StaticResource IsNotNullConverter}}" InputTransparent="True" VerticalOptions="Center">
+                                <Label Text="{idiomas:Traduzir PEFiltroPeriodoInicio}" FontSize="12" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center" />
+                                <Label Text="{Binding InicioTexto}" FontSize="15" TextColor="Black" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Label Text="{idiomas:Traduzir PEFiltroPeriodoA}" FontSize="16" TextColor="Black" VerticalOptions="Center" />
+                        <Grid WidthRequest="102" BackgroundColor="Transparent">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding AbrirCalendarioCommand}" CommandParameter="Fim" />
+                            </Grid.GestureRecognizers>
+                            <Label Text="{idiomas:Traduzir PEFiltroPeriodoFim}" Style="{StaticResource PeriodoVazio}" IsVisible="{Binding FimPeriodo, Converter={StaticResource IsNullConverter}}" />
+                            <VerticalStackLayout IsVisible="{Binding FimPeriodo, Converter={StaticResource IsNotNullConverter}}" InputTransparent="True" VerticalOptions="Center">
+                                <Label Text="{idiomas:Traduzir PEFiltroPeriodoFim}" FontSize="12" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center" />
+                                <Label Text="{Binding FimTexto}" FontSize="15" TextColor="Black" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </HorizontalStackLayout>
+
+                    <Grid Grid.Row="5" ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Text="{idiomas:Traduzir CatalogoFiltroLimpar}" Command="{Binding LimparFiltrosCommand}" Style="{StaticResource BotaoRodapePainel}" />
+                        <Button Grid.Column="1" Text="OK" Command="{Binding PesquisarCommand}" Style="{StaticResource BotaoRodapePainel}" />
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Calendario do periodo: tocar fora mantem a data -->
+        <Grid Grid.RowSpan="5" IsVisible="{Binding CalendarioAberto}">
+            <BoxView Color="#40000000">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding FecharCalendarioCommand}" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+            <Border BackgroundColor="White" Stroke="Silver" StrokeShape="RoundRectangle 12" Padding="14" HorizontalOptions="Center" VerticalOptions="Center">
+                <controls:CalendarioView x:Name="Calendario" Data="{Binding DataCalendario}" EscolherCommand="{Binding EscolherDataCommand}" />
+            </Border>
+        </Grid>
+
+        <!-- Opcoes de um nivel (GenericSelecaoView): posicao e tamanho em PosicionarPopupNivel no code-behind -->
+        <Grid Grid.RowSpan="5" IsVisible="{Binding Niveis.PopupAberto}">
+            <BoxView Color="#40000000">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding Niveis.FecharCommand}" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+
+            <Border x:Name="PopupNivel" BackgroundColor="#D5D7DE" Stroke="Silver" StrokeShape="RoundRectangle 10" Padding="10"
+                    HorizontalOptions="Start" VerticalOptions="Start">
+                <Grid RowDefinitions="40,Auto,44" RowSpacing="8">
+                    <Border BackgroundColor="White" Stroke="#C9CCD3" StrokeShape="RoundRectangle 6" Padding="10,0">
+                        <controls:EntrySemBorda x:Name="CampoPesquisaNivel" Text="{Binding Niveis.Pesquisa}" Placeholder="Pesquisar..." FontSize="15" TextColor="#333333" PlaceholderColor="#8A8F99"
+                                                IsTextPredictionEnabled="False" IsSpellCheckEnabled="False" />
+                    </Border>
+
+                    <!-- Altura propria: dentro de um Border a lista nao rola no iOS sem HeightRequest -->
+                    <CollectionView x:Name="ListaNivel" Grid.Row="1" ItemsSource="{Binding Niveis.OpcoesVisiveis}" ItemSizingStrategy="MeasureFirstItem"
+                                    SelectionMode="Single" SelectionChanged="ListaNivel_SelectionChanged">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:NivelAtributo">
+                                <Grid HeightRequest="42" Padding="2,3" BackgroundColor="Transparent">
+                                    <VisualStateManager.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualState x:Name="Normal" />
+                                            <VisualState x:Name="Selected">
+                                                <VisualState.Setters>
+                                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                        </VisualStateGroup>
+                                    </VisualStateManager.VisualStateGroups>
+                                    <Border BackgroundColor="White" Stroke="#C9CCD3" StrokeShape="RoundRectangle 6" Padding="12,0" InputTransparent="True">
+                                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                            <Image Source="{Binding IsSelected, Converter={StaticResource BoolParaImagemConverter}, ConverterParameter='icon_check_off.png,icon_check_on.png'}" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" />
+                                            <Label Grid.Column="1" Text="{Binding Descricao}" FontSize="16" FontFamily="RobotoRegular" TextColor="#333333" VerticalOptions="Center" LineBreakMode="TailTruncation" />
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Button Grid.Row="2" Text="OK" Command="{Binding Niveis.FecharCommand}" BackgroundColor="White" TextColor="#333333" BorderColor="#C9CCD3" BorderWidth="1"
+                            CornerRadius="6" FontSize="16" FontAttributes="Bold" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Tabelas de preco: popover abaixo do botao -->
+        <Grid Grid.RowSpan="5" IsVisible="{Binding PopupTabelaAberto}">
+            <BoxView Color="#1A000000">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding FecharTabelaPrecoCommand}" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+
+            <BoxView x:Name="SetaTabela" Color="White" WidthRequest="22" HeightRequest="22" Rotation="45" HorizontalOptions="Start" VerticalOptions="Start" />
+
+            <Border x:Name="PopupTabela" BackgroundColor="White" Stroke="Transparent" StrokeShape="RoundRectangle 14" HorizontalOptions="Start" VerticalOptions="Start">
+                <ScrollView>
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding TabelasPreco}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:TabelaPreco">
+                                <Grid BackgroundColor="White">
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding BindingContext.SelecionarTabelaPrecoCommand, Source={x:Reference RaizPE}, x:DataType='views:ProntaEntregaView'}" CommandParameter="{Binding .}" />
+                                    </Grid.GestureRecognizers>
+                                    <Label Text="{Binding Descricao}" FontSize="17" FontFamily="RobotoRegular" TextColor="Black" Margin="20,13" />
+                                    <BoxView Color="#D1D1D6" HeightRequest="1" Margin="20,0,0,0" VerticalOptions="End" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Border>
+        </Grid>
+
+        <!-- Mede textos (largura dos popups e fonte da tabela de preco); nunca aparece -->
+        <Label x:Name="Medidor" Opacity="0" InputTransparent="True" HorizontalOptions="Start" VerticalOptions="Start" LineBreakMode="NoWrap" FontFamily="RobotoRegular" />
+
+        <!-- Buscando dados -->
+        <Grid Grid.RowSpan="5" IsVisible="{Binding IsBusy}" BackgroundColor="#40000000">
+            <Grid.Triggers>
+                <DataTrigger TargetType="Grid" Binding="{Binding Imprimindo}" Value="True">
+                    <Setter Property="IsVisible" Value="True" />
+                </DataTrigger>
+            </Grid.Triggers>
+            <Border BackgroundColor="#E6333333" Stroke="Transparent" StrokeShape="RoundRectangle 10" Padding="28,20" HorizontalOptions="Center" VerticalOptions="Center">
+                <VerticalStackLayout Spacing="12">
+                    <ActivityIndicator IsRunning="True" Color="White" />
+                    <Label Text="{idiomas:Traduzir GerenciamentoVMMessageBuscandoDados}" TextColor="White" FontSize="16" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <controls:SeletorOpcoesView Grid.RowSpan="5" Pedido="{Binding SelecaoOpcoes}" />
+
+        <!-- Foto ampliada: cobre a lista e o detalhe -->
+        <controls:ZoomFotoView Grid.Row="1" Grid.RowSpan="4" IsVisible="{Binding FotoAmpliadaAberta}" Fonte="{Binding FotoAmpliada}" FecharCommand="{Binding FecharFotoCommand}" />
+    </Grid>
+
+</ContentView>

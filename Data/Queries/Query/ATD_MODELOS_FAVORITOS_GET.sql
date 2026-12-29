@@ -1,0 +1,4 @@
+SELECT DISTINCT P.CodModelo
+FROM TBT_ITEM_ATENDIMENTO IA
+INNER JOIN TBT_PRODUTO P ON P.CodProduto = IA.CodProduto
+WHERE IA.CodAtendimento = @CodAtendimento;

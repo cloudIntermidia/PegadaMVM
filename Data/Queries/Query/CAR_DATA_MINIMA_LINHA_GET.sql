@@ -1,0 +1,4 @@
+SELECT DataMinima FROM TBT_LINHA_TIPO_PEDIDO
+WHERE CodLinha = @CodLinha AND DataMinima IS NOT NULL
+ORDER BY DataMinima DESC
+LIMIT 1;

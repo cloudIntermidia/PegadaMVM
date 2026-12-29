@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
+             xmlns:controls="clr-namespace:PegadaMVM.Controls"
+             xmlns:idiomas="clr-namespace:PegadaMVM.Idiomas"
+             x:Class="PegadaMVM.Views.EncaixotamentoPage"
+             x:DataType="viewmodels:EncaixotamentoViewModel"
+             ios:Page.ModalPresentationStyle="OverFullScreen"
+             BackgroundColor="#80000000">
+
+    <!-- EncaixotamentoPage do PegadaMV. As linhas com um campo por tamanho sao montadas no code-behind. -->
+    <Grid>
+        <Border BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="15" Margin="40" VerticalOptions="Center">
+            <Grid>
+                <VerticalStackLayout Spacing="15">
+                    <Grid ColumnDefinitions="150,*,150" Margin="20,0">
+                        <Button Text="{idiomas:Traduzir PedidoTela_Global_Voltar}" Command="{Binding VoltarCommand}" BackgroundColor="Transparent" TextColor="Black" HorizontalOptions="Start" />
+                        <Label Grid.Column="1" Text="{idiomas:Traduzir EncaixotamentoTitulo}" FontSize="20" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Grid>
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
+                        <controls:ComboFormulario Rotulo="{idiomas:Traduzir EncaixotamentoLblCorrugado}" Descricao="{Binding Corrugado}" Command="{Binding EscolherCorrugadoCommand}" WidthRequest="150" HeightRequest="44" />
+                        <Image Source="icon_calculadora.png" WidthRequest="30" HeightRequest="30" VerticalOptions="Center" IsVisible="{Binding Editor.TecladoVisivel, Converter={StaticResource InvertedBoolConverter}}">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Editor.AlternarTecladoCommand}" />
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </HorizontalStackLayout>
+
+                    <VerticalStackLayout Spacing="0">
+                        <ContentView x:Name="AreaCabecalho" BackgroundColor="#777777" />
+                        <ScrollView MaximumHeightRequest="260">
+                            <VerticalStackLayout x:Name="AreaCaixas" />
+                        </ScrollView>
+                        <ContentView x:Name="AreaTotais" BackgroundColor="#555555" />
+                    </VerticalStackLayout>
+
+                    <HorizontalStackLayout HorizontalOptions="End" Spacing="10">
+                        <Button Text="{idiomas:Traduzir EncaixotamentoBtnAdicionarCaixa}" Command="{Binding AdicionarCaixaCommand}" BackgroundColor="Transparent" TextColor="Black" />
+                        <Button Text="{idiomas:Traduzir ProntaEntregaBtnIncluir}" Command="{Binding IncluirCommand}" BackgroundColor="#DDDDDD" TextColor="Black" WidthRequest="120" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+                <Border IsVisible="{Binding Editor.TecladoVisivel}" WidthRequest="245" HeightRequest="244" Opacity="0.8" BackgroundColor="#9E9E9E" Stroke="Black" StrokeThickness="1" HorizontalOptions="End" VerticalOptions="Start">
+                    <controls:TecladoNumerico Editor="{Binding Editor}" CorTecla="White" FonteTecla="18" FonteTexto="12" AtributosTecla="None" RowSpacing="1" ColumnSpacing="1" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <controls:SeletorOpcoesView Pedido="{Binding Opcoes}" />
+    </Grid>
+
+</ContentPage>

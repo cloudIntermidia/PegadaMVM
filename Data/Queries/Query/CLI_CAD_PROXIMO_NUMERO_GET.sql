@@ -1,0 +1,3 @@
+SELECT IFNULL(MAX(CAST(SUBSTR(CodPessoa, LENGTH(@Prefixo) + 1) AS INTEGER)), 0) + 1
+FROM TBT_PESSOA
+WHERE SUBSTR(CodPessoa, 1, LENGTH(@Prefixo)) = @Prefixo;

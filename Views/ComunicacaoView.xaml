@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
+             xmlns:models="clr-namespace:PegadaMVM.Models"
+             xmlns:controls="clr-namespace:PegadaMVM.Controls"
+             xmlns:idiomas="clr-namespace:PegadaMVM.Idiomas"
+             x:Class="PegadaMVM.Views.ComunicacaoView"
+             x:DataType="viewmodels:ComunicacaoViewModel"
+             BackgroundColor="White">
+
+    <!-- Porte de ComunicacaoPage.xaml (PegadaMV). -->
+    <Grid RowDefinitions="50,*" RowSpacing="6">
+        <Grid ColumnDefinitions="*,2*,*">
+            <controls:ControleSegmentado x:Name="segmentos" Grid.Column="1" MaximumWidthRequest="550" HeightRequest="36" VerticalOptions="Center" />
+            <Button Grid.Column="2"
+                    Text="{idiomas:Traduzir ComunicacaoBtnEnviarMarketing}"
+                    Command="{Binding EnviarMarketingCommand}"
+                    IsVisible="{Binding IsMarketing}"
+                    MaximumWidthRequest="220"
+                    HeightRequest="40"
+                    Margin="10,0"
+                    Padding="8,0"
+                    CornerRadius="8"
+                    FontSize="14"
+                    FontFamily="RobotoRegular"
+                    FontAttributes="Bold"
+                    TextColor="#4A4A4A"
+                    BackgroundColor="#E5E5E5"
+                    VerticalOptions="Center" />
+        </Grid>
+
+        <WebView x:Name="navegador" Grid.Row="1" IsVisible="{Binding IsSite}" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="2*,5*" ColumnSpacing="5" IsVisible="{Binding IsMarketing}">
+            <CollectionView ItemsSource="{Binding Grupos}" IsGrouped="True" SelectionMode="Single" SelectedItem="{Binding Selecionado}">
+                <CollectionView.GroupHeaderTemplate>
+                    <DataTemplate x:DataType="models:GrupoMarketing">
+                        <Label Text="{Binding Tipo}" Padding="15,8,10,4" FontFamily="RobotoRegular" FontAttributes="Bold" FontSize="17" TextColor="Black" />
+                    </DataTemplate>
+                </CollectionView.GroupHeaderTemplate>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Marketing">
+                        <Grid RowDefinitions="Auto,Auto,Auto" Padding="15,6,10,0">
+                            <Label Text="{Binding Titulo}" FontSize="16" TextColor="Black" LineBreakMode="TailTruncation" />
+                            <Label Grid.Row="1" Text="{Binding Descricao}" FontSize="12" TextColor="Gray" LineBreakMode="TailTruncation" />
+                            <BoxView Grid.Row="2" HeightRequest="0.5" Margin="0,6,0,0" Color="#C8C7CC" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Image x:Name="imagem" Grid.Column="1" Aspect="AspectFit" BackgroundColor="#EFEFEF" IsVisible="{Binding IsImagem}" />
+            <WebView x:Name="documento" Grid.Column="1" BackgroundColor="#EFEFEF" IsVisible="{Binding IsDocumento}" />
+        </Grid>
+
+        <Grid Grid.RowSpan="2" IsVisible="{Binding IsBusy}" BackgroundColor="#40000000">
+            <Border BackgroundColor="#E6333333" Stroke="Transparent" StrokeShape="RoundRectangle 10" Padding="28,20" HorizontalOptions="Center" VerticalOptions="Center">
+                <VerticalStackLayout Spacing="12">
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" Color="White" />
+                    <Label Text="{Binding MensagemEspera}" TextColor="White" FontSize="16" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+
+</ContentView>

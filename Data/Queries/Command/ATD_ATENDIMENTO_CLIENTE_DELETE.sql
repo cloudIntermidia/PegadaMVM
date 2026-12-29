@@ -1,0 +1,1 @@
+DELETE FROM TBT_ATENDIMENTO_CLIENTE WHERE CodAtendimento = @CodAtendimento;

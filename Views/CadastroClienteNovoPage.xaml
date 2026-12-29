@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
+             xmlns:models="clr-namespace:PegadaMVM.Models"
+             xmlns:controls="clr-namespace:PegadaMVM.Controls"
+             xmlns:behaviors="clr-namespace:PegadaMVM.Behaviors"
+             xmlns:converters="clr-namespace:PegadaMVM.Converters"
+             xmlns:idiomas="clr-namespace:PegadaMVM.Idiomas"
+             x:Class="PegadaMVM.Views.CadastroClienteNovoPage"
+             x:DataType="viewmodels:CadastroClienteNovoViewModel"
+             BackgroundColor="#F7F7F7">
+
+    <!--
+        Frames da cena CadastroClienteViewController do PegadaIOS (1024 de largura: barra de 44 e formulario de 660),
+        como na FormCadastroClienteView do PegadaMV. O code-behind amplia tudo no iPad grande (EscalaQuadro).
+    -->
+    <ContentPage.Resources>
+        <converters:BoolParaImagemConverter x:Key="BoolParaImagem" />
+        <Style x:Key="BotaoBarra" TargetType="Label">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="TextColor" Value="#007AFF" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="Rotulo" TargetType="Label">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="TextColor" Value="Black" />
+            <Setter Property="MaxLines" Value="1" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="Campo" TargetType="Entry">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="TextColor" Value="Black" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="IsTextPredictionEnabled" Value="False" />
+            <Setter Property="IsSpellCheckEnabled" Value="False" />
+        </Style>
+        <Style x:Key="Titulo" TargetType="Label">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="#555555" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="Quadro" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="Stroke" Value="#E0E0E0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 5" />
+        </Style>
+        <Style x:Key="TextoQuadro" TargetType="Label">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextColor" Value="#555555" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+            <Setter Property="MaxLines" Value="2" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid x:Name="raiz" RowDefinitions="Auto,*" BackgroundColor="White" SizeChanged="AoMudarTamanho">
+        <Grid BackgroundColor="#F7F7F7">
+            <AbsoluteLayout x:Name="barra" HorizontalOptions="Center">
+                <BoxView AbsoluteLayout.LayoutBounds="0,0,1024,44" Color="#F7F7F7" />
+                <BoxView AbsoluteLayout.LayoutBounds="0,43.5,1024,0.5" Color="#C8C7CC" />
+                <Label AbsoluteLayout.LayoutBounds="20,0,150,44" Style="{StaticResource BotaoBarra}" Text="{idiomas:Traduzir CatalogoImpressaoCancelar}">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding FecharCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label AbsoluteLayout.LayoutBounds="262,0,500,44" Style="{StaticResource BotaoBarra}" TextColor="Black" FontAttributes="Bold" HorizontalTextAlignment="Center" Text="{idiomas:Traduzir FormCadClienteTituloForm}" />
+                <Label AbsoluteLayout.LayoutBounds="854,0,150,44" Style="{StaticResource BotaoBarra}" HorizontalTextAlignment="End" Text="{idiomas:Traduzir GlobalBtnSalvar}" FontAttributes="Bold">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SalvarCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </AbsoluteLayout>
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <AbsoluteLayout x:Name="formulario" HorizontalOptions="Center" VerticalOptions="Start">
+                <!-- Dados do cliente -->
+                <Label AbsoluteLayout.LayoutBounds="13,15,332,20" Style="{StaticResource Titulo}" Text="{idiomas:Traduzir PegCadClienteLblDadosCliente}" />
+                <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="13,41,109,29" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteEntryRazaoSocial}" />
+                <Entry AbsoluteLayout.LayoutBounds="130,41,382,30" Style="{StaticResource Campo}" Text="{Binding Cliente.RazaoSocial}" MaxLength="99">
+                    <Entry.Behaviors>
+                        <behaviors:DigitacaoBehavior Tipo="Maiusculas" />
+                    </Entry.Behaviors>
+                </Entry>
+                <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="520,46,114,20" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteEntryNomeFantasia}" />
+                <Entry AbsoluteLayout.LayoutBounds="639,40,377,30" Style="{StaticResource Campo}" Text="{Binding Cliente.NomeFantasia}" MaxLength="99">
+                    <Entry.Behaviors>
+                        <behaviors:DigitacaoBehavior Tipo="Maiusculas" />
+                    </Entry.Behaviors>
+                </Entry>
+                <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="13,86,110,20" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblCNPJ}" />
+                <Entry AbsoluteLayout.LayoutBounds="130,81,133,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Cnpj}" Placeholder="999.999.999/9999-99">
+                    <Entry.Behaviors>
+                        <behaviors:DigitacaoBehavior Tipo="Cnpj" />
+                    </Entry.Behaviors>
+                </Entry>
+                <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="273,86,144,20" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblIE}" />
+                <Entry AbsoluteLayout.LayoutBounds="419,81,93,30" Style="{StaticResource Campo}" Text="{Binding Cliente.InscricaoEstadual}" MaxLength="25" IsEnabled="{Binding InscricaoEstadualHabilitada}" />
+                <Image AbsoluteLayout.LayoutBounds="519,81,30,30" Source="{Binding IsentoSelecionado, Converter={StaticResource BoolParaImagem}, ConverterParameter='icon_check_off.png,icon_check_on.png'}">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding AlternarIsentoCommand}" />
+                    </Image.GestureRecognizers>
+                </Image>
+                <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="553,86,82,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblIsento}" />
+                <controls:ComboFormulario AbsoluteLayout.LayoutBounds="639,76,377,40" Rotulo="{idiomas:Traduzir NegocioTitulosBtnGrupo}" Descricao="{Binding Grupo.Descricao}" Command="{Binding SelecionarGrupoCommand}" />
+                <controls:ComboFormulario AbsoluteLayout.LayoutBounds="13,124,499,40" Rotulo="{idiomas:Traduzir FormCadClienteLblRepresentante}" Descricao="{Binding Representante.Descricao}" Command="{Binding SelecionarRepresentanteCommand}" />
+                <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="520,123,110,20" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblEmailNFE}" />
+                <Border AbsoluteLayout.LayoutBounds="639,126,377,73" Style="{StaticResource Quadro}">
+                    <Editor FontSize="14" TextColor="Black" BackgroundColor="White" MaxLength="100" Keyboard="Email" Text="{Binding Cliente.EmailNFE}">
+                        <Editor.Behaviors>
+                            <behaviors:DigitacaoBehavior Tipo="Minusculas" />
+                        </Editor.Behaviors>
+                    </Editor>
+                </Border>
+                <Label AbsoluteLayout.LayoutBounds="639,200,377,21" FontSize="12" TextColor="Black" VerticalTextAlignment="Center" Text="{idiomas:Traduzir FormCadClienteMsgInstrucaoEmail}" />
+                <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="13,186,110,20" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblHomePage}" />
+                <Entry AbsoluteLayout.LayoutBounds="133,182,255,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Homepage}" />
+                <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="13,228,110,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblSuframa}" />
+                <Entry AbsoluteLayout.LayoutBounds="132,222,97,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Suframa}" MaxLength="9" />
+                <!-- O DatePicker, quase transparente, fica por cima so para receber o toque -->
+                <Border AbsoluteLayout.LayoutBounds="273,223,189,35" Style="{StaticResource Quadro}">
+                    <Grid RowDefinitions="*,*">
+                        <controls:RotuloAjustavel Style="{StaticResource TextoQuadro}" MaxLines="1" FontAttributes="Bold" TextColor="#007AFF" Text="{idiomas:Traduzir FormCadClienteLblValidadeSuframa}" />
+                        <controls:RotuloAjustavel Grid.Row="1" Style="{StaticResource TextoQuadro}" MaxLines="1" Text="{Binding TextoValidadeSuframa}" />
+                        <DatePicker Grid.RowSpan="2" Opacity="0.02" TextColor="Transparent" Format="dd/MM/yyyy" Date="{Binding DataValidadeSuframa}" />
+                    </Grid>
+                </Border>
+                <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="526,228,305,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblUtilizaFaturamento}" />
+                <Image AbsoluteLayout.LayoutBounds="835,223,30,30" Source="{Binding Cliente.FaturaContaOrdem, Converter={StaticResource BoolParaImagem}, ConverterParameter='icon_check_off.png,icon_check_on.png'}">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding AlternarContaOrdemCommand}" />
+                    </Image.GestureRecognizers>
+                </Image>
+
+                <!-- Enderecos e dados bancarios: um painel por aba -->
+                <Border AbsoluteLayout.LayoutBounds="0,290,1024,164" StrokeShape="RoundRectangle 8" Stroke="LightGray" BackgroundColor="White">
+                    <AbsoluteLayout>
+                        <AbsoluteLayout x:Name="painelPrincipal" AbsoluteLayout.LayoutBounds="0,34,1024,124">
+                            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="6,4,150,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblEndereco}" />
+                            <Entry AbsoluteLayout.LayoutBounds="6,25,422,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Endereco}" MaxLength="99" />
+                            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="440,4,100,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblNumero}" />
+                            <Entry AbsoluteLayout.LayoutBounds="440,25,104,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Numero}" MaxLength="19">
+                                <Entry.Behaviors>
+                                    <behaviors:DigitacaoBehavior Tipo="SemSimbolos" />
+                                </Entry.Behaviors>
+                            </Entry>
+                            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="552,4,160,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblComplemento}" />
+                            <Entry AbsoluteLayout.LayoutBounds="552,25,452,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Complemento}" MaxLength="60" />
+                            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="8,57,150,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblBairro}" />
+                            <Entry AbsoluteLayout.LayoutBounds="8,78,172,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Bairro}" MaxLength="50" />
+                            <Border AbsoluteLayout.LayoutBounds="188,70,167,40" Style="{StaticResource Quadro}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelecionarPaisCommand}" />
+                                </Border.GestureRecognizers>
+                                <controls:RotuloAjustavel Style="{StaticResource TextoQuadro}" Text="{Binding TextoPais}" />
+                            </Border>
+                            <Border AbsoluteLayout.LayoutBounds="363,72,72,36" Style="{StaticResource Quadro}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelecionarUfCommand}" />
+                                </Border.GestureRecognizers>
+                                <controls:RotuloAjustavel Style="{StaticResource TextoQuadro}" Text="{Binding TextoUf}" />
+                            </Border>
+                            <Border AbsoluteLayout.LayoutBounds="445,72,204,36" Style="{StaticResource Quadro}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelecionarCidadeCommand}" />
+                                </Border.GestureRecognizers>
+                                <controls:RotuloAjustavel Style="{StaticResource TextoQuadro}" Text="{Binding TextoCidade}" />
+                            </Border>
+                            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="659,57,166,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblCEP}" />
+                            <Entry AbsoluteLayout.LayoutBounds="659,78,166,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Cep}" Placeholder="99999-999" Keyboard="Numeric">
+                                <Entry.Behaviors>
+                                    <behaviors:DigitacaoBehavior Tipo="Cep" />
+                                </Entry.Behaviors>
+                            </Entry>
+                            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="834,57,170,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblTelefone}" />
+                            <Entry AbsoluteLayout.LayoutBounds="834,78,170,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Telefone}" Placeholder="(00) 0000-0000" Keyboard="Numeric">
+                                <Entry.Behaviors>
+                                    <behaviors:DigitacaoBehavior Tipo="Telefone" />
+                                </Entry.Behaviors>
+                            </Entry>
+                        </AbsoluteLayout>
+                        <AbsoluteLayout x:Name="painelCobranca" AbsoluteLayout.LayoutBounds="0,34,1024,124" IsVisible="False">
+                            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="6,34,250,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblCNPJ}" />
+                            <Entry AbsoluteLayout.LayoutBounds="6,55,255,30" Style="{StaticResource Campo}" Text="{Binding CnpjCobranca}" Placeholder="999.999.999/9999-99">
+                                <Entry.Behaviors>
+                                    <behaviors:DigitacaoBehavior Tipo="Cnpj" />
+                                </Entry.Behaviors>
+                            </Entry>
+                            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="293,34,350,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir PegCadClienteSegEnderecoCobranca}" />
+                            <Entry AbsoluteLayout.LayoutBounds="293,55,718,30" Style="{StaticResource Campo}" Text="{Binding RazaoSocialCobranca}" MaxLength="99" />
+                        </AbsoluteLayout>
+                        <AbsoluteLayout x:Name="painelEntrega" AbsoluteLayout.LayoutBounds="0,34,1024,124" IsVisible="False">
+                            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="6,34,250,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblCNPJ}" />
+                            <Entry AbsoluteLayout.LayoutBounds="6,55,255,30" Style="{StaticResource Campo}" Text="{Binding CnpjEntrega}" Placeholder="999.999.999/9999-99">
+                                <Entry.Behaviors>
+                                    <behaviors:DigitacaoBehavior Tipo="Cnpj" />
+                                </Entry.Behaviors>
+                            </Entry>
+                            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="293,34,350,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir PegCadClienteSegEnderecoEntrega}" />
+                            <Entry AbsoluteLayout.LayoutBounds="293,55,718,30" Style="{StaticResource Campo}" Text="{Binding RazaoSocialEntrega}" MaxLength="99" />
+                        </AbsoluteLayout>
+                        <AbsoluteLayout x:Name="painelBanco" AbsoluteLayout.LayoutBounds="0,34,1024,124" IsVisible="False">
+                            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="6,4,140,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblCodBancario}" />
+                            <Entry AbsoluteLayout.LayoutBounds="6,25,135,30" Style="{StaticResource Campo}" Text="{Binding Cliente.CodigoBanco}" />
+                            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="151,4,195,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblNomeBanco}" />
+                            <Entry AbsoluteLayout.LayoutBounds="151,25,195,30" Style="{StaticResource Campo}" Text="{Binding Cliente.NomeBanco}" />
+                            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="376,4,167,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblCodAgencia}" />
+                            <Entry AbsoluteLayout.LayoutBounds="376,25,167,30" Style="{StaticResource Campo}" Text="{Binding Cliente.CodigoAgencia}" />
+                            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="554,4,65,21" Style="{StaticResource Rotulo}" Text="Dígito" />
+                            <Entry AbsoluteLayout.LayoutBounds="554,25,65,30" Style="{StaticResource Campo}" Text="{Binding Cliente.DigitoAgencia}" />
+                            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="644,4,294,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblContaCorrente}" />
+                            <Entry AbsoluteLayout.LayoutBounds="644,25,294,30" Style="{StaticResource Campo}" Text="{Binding Cliente.ContaCorrente}" />
+                            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="949,4,65,21" Style="{StaticResource Rotulo}" Text="Dígito" />
+                            <Entry AbsoluteLayout.LayoutBounds="949,25,65,30" Style="{StaticResource Campo}" Text="{Binding Cliente.DigitoConta}" />
+                            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="8,63,301,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblNomeTitular}" />
+                            <Entry AbsoluteLayout.LayoutBounds="8,84,443,30" Style="{StaticResource Campo}" Text="{Binding Cliente.NomeTitularConta}" />
+                            <controls:ComboFormulario AbsoluteLayout.LayoutBounds="473,72,204,40" Rotulo="{idiomas:Traduzir FormCadClienteLblTipoChavePix}" Descricao="{Binding Cliente.TipoChavePix}" Command="{Binding SelecionarTipoChavePixCommand}" />
+                            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="691,63,200,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblChavePix}" />
+                            <Entry AbsoluteLayout.LayoutBounds="691,84,323,30" Style="{StaticResource Campo}" Text="{Binding Cliente.ChavePix}" />
+                        </AbsoluteLayout>
+                        <controls:ControleSegmentado x:Name="abas" AbsoluteLayout.LayoutBounds="7,3,999,32" />
+                    </AbsoluteLayout>
+                </Border>
+
+                <!-- Outros -->
+                <Label AbsoluteLayout.LayoutBounds="13,479,84,20" Style="{StaticResource Titulo}" Text="{idiomas:Traduzir PegCadClienteLblOutros}" />
+                <controls:ComboFormulario AbsoluteLayout.LayoutBounds="13,504,211,40" Rotulo="{idiomas:Traduzir FormCadClienteLblCondPgto}" Descricao="{Binding CondicaoPagamento.Descricao}" Command="{Binding SelecionarCondicaoPagamentoCommand}" />
+                <Image AbsoluteLayout.LayoutBounds="250,504,30,30" Source="{Binding Cliente.AceitaFaturamentoParcial, Converter={StaticResource BoolParaImagem}, ConverterParameter='icon_check_off.png,icon_check_on.png'}">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding AlternarFaturamentoParcialCommand}" />
+                    </Image.GestureRecognizers>
+                </Image>
+                <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="291,508,224,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblAceitaFatParcial}" />
+                <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="519,508,213,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblDiasFatAntecipado}" HorizontalTextAlignment="End" />
+                <Entry AbsoluteLayout.LayoutBounds="745,504,52,30" Style="{StaticResource Campo}" IsEnabled="False" />
+                <controls:ComboFormulario AbsoluteLayout.LayoutBounds="13,564,211,40" Rotulo="{idiomas:Traduzir FormCadClienteLblClasseRisco}" Descricao="{Binding ClasseRisco.Descricao}" Command="{Binding SelecionarClasseRiscoCommand}" />
+                <Image AbsoluteLayout.LayoutBounds="250,564,30,30" Source="{Binding Cliente.AceitaFaturamentoAntecipado, Converter={StaticResource BoolParaImagem}, ConverterParameter='icon_check_off.png,icon_check_on.png'}">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding AlternarFaturamentoAntecipadoCommand}" />
+                    </Image.GestureRecognizers>
+                </Image>
+                <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="291,568,261,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblAceitaFatAntecipado}" />
+                <Border AbsoluteLayout.LayoutBounds="586,564,211,40" Style="{StaticResource Quadro}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding CadastrarContatoCommand}" />
+                    </Border.GestureRecognizers>
+                    <controls:RotuloAjustavel Style="{StaticResource TextoQuadro}" Text="{idiomas:Traduzir FormCadClienteBtnCadastrarContato}" FontSize="15" FontAttributes="Bold" />
+                </Border>
+                <Label AbsoluteLayout.LayoutBounds="586,606,211,16" FontSize="11" TextColor="Gray" HorizontalTextAlignment="Center" Text="{Binding TextoContatos}" IsVisible="{Binding TemContatos}" />
+            </AbsoluteLayout>
+        </ScrollView>
+
+        <controls:SeletorOpcoesView Grid.RowSpan="2" Pedido="{Binding PedidoOpcoes}" />
+    </Grid>
+
+</ContentPage>

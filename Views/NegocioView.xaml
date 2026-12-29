@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PegadaMVM.Views.NegocioView">
+
+    <!--
+        Tela de Negocio: um seletor de segmento local (Pedidos / Titulos / Cadastro de
+        Clientes) troca o conteudo abaixo - equivalente ao SegmentedControl usado no
+        NegociosPage do Xamarin (MobiliVendas.Core), so que feito com Button + troca de
+        Content em vez do controle nativo por plataforma. Nao confundir com a tab bar
+        principal do app (Catalogo/Carrinho/Comunicacao/Negocio, essa fica fixa embaixo).
+    -->
+    <Grid RowDefinitions="Auto,*">
+
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,*,*"
+              Padding="12,10,12,0">
+            <Button x:Name="BotaoPedidos"
+                    Grid.Column="0"
+                    Text="Pedidos"
+                    Style="{StaticResource BotaoSegmentoAtivo}"
+                    Clicked="OnPedidosClicked" />
+            <Button x:Name="BotaoTitulos"
+                    Grid.Column="1"
+                    Text="Titulos"
+                    Style="{StaticResource BotaoSegmentoInativo}"
+                    Clicked="OnTitulosClicked" />
+            <Button x:Name="BotaoCadastroClientes"
+                    Grid.Column="2"
+                    Text="Cadastro de Clientes"
+                    Style="{StaticResource BotaoSegmentoInativo}"
+                    Clicked="OnCadastroClientesClicked" />
+        </Grid>
+
+        <ContentView x:Name="ConteudoSegmento"
+                     Grid.Row="1"
+                     HorizontalOptions="Fill"
+                     VerticalOptions="Fill" />
+
+    </Grid>
+
+</ContentView>

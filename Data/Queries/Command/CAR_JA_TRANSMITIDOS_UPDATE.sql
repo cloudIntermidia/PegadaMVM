@@ -1,0 +1,4 @@
+UPDATE TBT_CARRINHO
+SET CodSituacaoPedido = '98'
+WHERE CodSituacaoPedido = '1'
+  AND EXISTS (SELECT 1 FROM TBT_PEDIDO P WHERE P.CodPedido = TBT_CARRINHO.CodCarrinho);

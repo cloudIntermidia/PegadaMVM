@@ -1,0 +1,3 @@
+SELECT IFNULL(MAX(CAST(SUBSTR(CodCarrinho, LENGTH(@Prefixo) + 1) AS INTEGER)), 0) + 1
+FROM TBT_CARRINHO
+WHERE SUBSTR(CodCarrinho, 1, LENGTH(@Prefixo)) = @Prefixo;

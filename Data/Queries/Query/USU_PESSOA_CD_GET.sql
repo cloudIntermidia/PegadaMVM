@@ -1,0 +1,1 @@
+SELECT COUNT(*) FROM TBT_PESSOA_CD WHERE CodPessoa = @CodPessoa;

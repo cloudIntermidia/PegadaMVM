@@ -1,0 +1,72 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- iOS (iPad) por enquanto - mesma versao fixada (18.0) que builda certo nesta maquina.
+		     Android volta pra cima quando o workload estiver instalado (net9.0-android tambem
+		     precisa de um numero de API fixado, ex: net9.0-android35.0, senao o NuGet restore
+		     falha com NU1012 mesmo com o workload presente). -->
+		<TargetFrameworks>net9.0-ios18.0</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net9.0-windows10.0.19041.0</TargetFrameworks>
+		<OutputType>Exe</OutputType>
+		<RootNamespace>PegadaMVM</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<!-- Display name -->
+		<ApplicationTitle>PegadaMVM</ApplicationTitle>
+
+		<!-- App Identifier. Troque para o identificador real de cada cliente quando este projeto for replicado. -->
+		<ApplicationId>com.mobilivendas.pegadamvm</ApplicationId>
+
+		<!-- Versions -->
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+
+		<!-- Roda como app "solto" no Windows (sem empacotamento MSIX), mais simples pra desenvolver e testar. -->
+		<WindowsPackageType>None</WindowsPackageType>
+
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- App Icon -->
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#1C3F75" />
+
+		<!-- Splash Screen -->
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#1C3F75" BaseSize="256,256" />
+
+		<!-- Images -->
+		<MauiImage Include="Resources\Images\*" Exclude="Resources\Images\.gitkeep" />
+
+		<MauiFont Include="Resources\Fonts\*" />
+
+		<!-- Arquivos crus (scripts SQL de inicializacao do banco, etc) - FileSystem.OpenAppPackageFileAsync
+		     le por esse LogicalName (ex: "DDL/init.sql"), sem o prefixo "Resources\Raw\". -->
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- SQL das queries/comandos carregados por Data/Queries/ManagerQuery.cs (MakeSql) -
+		     embutido como recurso do assembly, lido via GetManifestResourceStream em runtime. -->
+		<EmbeddedResource Include="Data\Queries\**\*.sql" />
+		<!-- Fontes e imagens dos PDFs (Services/Pdf/RecursoPdf.cs). -->
+		<EmbeddedResource Include="Resources\Fonts\Roboto-*.ttf;Resources\Images\logo_cliente.png;Resources\Images\imagem_nao_disponivel.png;Resources\Images\icon_promocao.png;Resources\Images\icon_trofeu.png;Resources\Images\icon_tv.png;Resources\Images\icon_estoque_avulso.png;Resources\Images\icon_pronta_entrega.png;Resources\Images\icon_sope.png;Resources\Images\icon_caixa_azul.jpeg" LogicalName="Pdf.%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Maui" Version="12.3.0" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="9.0.120" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.0" />
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+		<PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
+		<PackageReference Include="SQLitePCLRaw.bundle_green" Version="2.1.11" />
+		<PackageReference Include="PDFsharp" Version="6.2.4" />
+	</ItemGroup>
+
+</Project>

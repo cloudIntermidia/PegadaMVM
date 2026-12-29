@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PegadaMVM.Views.PedidoView">
+
+    <!--
+        Layout do segmento "Pedidos" dentro da tela de Negocio: filtros (Vendedor/Cliente/
+        Grupo/Situacao, datas de emissao/entrega, Pedido/Nota Fiscal/Referencia, Consultar),
+        grade de Pedidos com totais, grade de Itens do pedido selecionado. Ainda sem dado
+        real - so a estrutura, pronta pra quando o modulo de Pedido existir.
+    -->
+    <Grid RowDefinitions="Auto,*,*"
+          RowSpacing="10"
+          Padding="12">
+
+        <!-- FILTROS -->
+        <Grid Grid.Row="0" ColumnDefinitions="340,*,Auto" ColumnSpacing="16">
+
+            <!-- Vendedor / Cliente / Grupo / Situacao -->
+            <Grid Grid.Column="0"
+                  RowDefinitions="Auto,Auto"
+                  ColumnDefinitions="*,*"
+                  RowSpacing="4"
+                  ColumnSpacing="4">
+                <Button Grid.Row="0" Grid.Column="0" Text="Vendedor" Style="{StaticResource BotaoFiltroClaro}" />
+                <Button Grid.Row="0" Grid.Column="1" Text="Cliente" Style="{StaticResource BotaoFiltroClaro}" />
+                <Button Grid.Row="1" Grid.Column="0" Text="Grupo" Style="{StaticResource BotaoFiltroClaro}" />
+                <Button Grid.Row="1" Grid.Column="1" Text="Situacao" Style="{StaticResource BotaoFiltroClaro}" />
+            </Grid>
+
+            <!-- Datas de emissao/entrega + Pedido/Nota Fiscal/Referencia -->
+            <Grid Grid.Column="1"
+                  RowDefinitions="Auto,Auto"
+                  ColumnDefinitions="*,*"
+                  RowSpacing="6"
+                  ColumnSpacing="24">
+
+                <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="4">
+                    <HorizontalStackLayout Spacing="6">
+                        <CheckBox IsEnabled="False" />
+                        <Label Text="Filtrar por data de emissao" Style="{StaticResource RotuloFiltroData}" />
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="6">
+                        <Button Text="Inicio" Style="{StaticResource BotaoFiltroClaro}" WidthRequest="110" />
+                        <Button Text="Fim" Style="{StaticResource BotaoFiltroClaro}" WidthRequest="110" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="4">
+                    <HorizontalStackLayout Spacing="6">
+                        <CheckBox IsEnabled="False" />
+                        <Label Text="Filtrar por data de entrega" Style="{StaticResource RotuloFiltroData}" />
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="6">
+                        <Button Text="Inicio" Style="{StaticResource BotaoFiltroClaro}" WidthRequest="110" />
+                        <Button Text="Fim" Style="{StaticResource BotaoFiltroClaro}" WidthRequest="110" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+                <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Spacing="10">
+                    <Entry Placeholder="Pedido" WidthRequest="120" HeightRequest="34" BackgroundColor="{StaticResource White}" HorizontalTextAlignment="Center" />
+                    <Entry Placeholder="Nota Fiscal" WidthRequest="120" HeightRequest="34" BackgroundColor="{StaticResource White}" HorizontalTextAlignment="Center" />
+                    <Entry Placeholder="Referencia" WidthRequest="120" HeightRequest="34" BackgroundColor="{StaticResource White}" HorizontalTextAlignment="Center" />
+                </HorizontalStackLayout>
+
+            </Grid>
+
+            <!-- Consultar -->
+            <Button Grid.Column="2" Text="CONSULTAR" Style="{StaticResource BotaoAcao}" VerticalOptions="End" />
+
+        </Grid>
+
+        <!-- GRADE DE PEDIDOS -->
+        <Grid Grid.Row="1" RowDefinitions="Auto,*,Auto" RowSpacing="4">
+
+            <Grid Grid.Row="0"
+                  ColumnDefinitions="1.5*,1.6*,4*,*,0.8*,0.8*,0.8*,1.5*,1.5*,1.5*,1.5*,*,2.3*,2.3*"
+                  BackgroundColor="{StaticResource Gray100}"
+                  HeightRequest="32">
+                <Label Grid.Column="0" Text="Pedido AFV" Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="1" Text="Pedido ERP" Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="2" Text="Cliente" Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="3" Text="Desc" Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="4" Text="Fat Antec." Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="5" Text="Fat Parc." Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="6" Text="Ped Mae" Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="7" Text="Cond Pgto" Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="8" Text="Situacao" Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="9" Text="Emissao" Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="10" Text="Data Entrega" Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="11" Text="Qtd Pedido" Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="12" Text="Valor Tot Liq Orig" Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="13" Text="Total Saldo" Style="{StaticResource CelulaCabecalhoTabela}" />
+            </Grid>
+
+            <CollectionView Grid.Row="1" />
+
+            <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto,*,Auto,Auto" ColumnSpacing="10">
+                <Button Grid.Column="0" Text="IMPRIMIR" Style="{StaticResource BotaoAcao}" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="COPIAR" Style="{StaticResource BotaoAcao}" VerticalOptions="Center" />
+
+                <!-- Grid.Column="2" fica vazia (espaco flexivel antes dos totais) -->
+
+                <VerticalStackLayout Grid.Column="3" VerticalOptions="Center" Spacing="4">
+                    <Label Text="Total:" Style="{StaticResource RotuloTotal}" HorizontalTextAlignment="End" />
+                    <Label Text="Total Itens:" Style="{StaticResource RotuloTotal}" HorizontalTextAlignment="End" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="4" VerticalOptions="Center" Spacing="4">
+                    <Label Text="0 / R$ 0,00" Style="{StaticResource RotuloTotal}" />
+                    <Label Text="0 / R$ 0,00" Style="{StaticResource RotuloTotal}" />
+                </VerticalStackLayout>
+            </Grid>
+
+        </Grid>
+
+        <!-- GRADE DE ITENS DO PEDIDO SELECIONADO -->
+        <Grid Grid.Row="2" RowDefinitions="Auto,*" RowSpacing="4">
+
+            <Grid Grid.Row="0"
+                  ColumnDefinitions="0.5*,2.5*,*,0.5*,0.5*,*,0.7*,0.7*,1*,1*,0.5*"
+                  BackgroundColor="{StaticResource Gray100}"
+                  HeightRequest="30">
+                <Label Grid.Column="0" Text="Item" Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="1" Text="Descricao" Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="2" Text="Entrega" Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="3" Text="Qtd" Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="4" Text="Saldo" Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="5" Text="Nota" Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="6" Text="Status" Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="7" Text="Desc Aplic." Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="8" Text="Valor Unit. Liq." Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="9" Text="Valor Total Liq" Style="{StaticResource CelulaCabecalhoTabela}" />
+                <Label Grid.Column="10" Text="Foto" Style="{StaticResource CelulaCabecalhoTabela}" />
+            </Grid>
+
+            <CollectionView Grid.Row="1" />
+
+        </Grid>
+
+    </Grid>
+
+</ContentView>

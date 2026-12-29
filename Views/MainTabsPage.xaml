@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
+             xmlns:shared="clr-namespace:PegadaMVM.Views.Shared"
+             x:Class="PegadaMVM.Views.MainTabsPage"
+             x:DataType="viewmodels:MainTabsViewModel"
+             BackgroundColor="{StaticResource White}"
+             Padding="0"
+             Shell.NavBarIsVisible="False">
+
+    <!--
+        Raiz da area logada: cabecalho e tab bar ficam fixos aqui, so o conteudo do meio
+        troca conforme a aba selecionada (ver MainTabsViewModel.SelecionarTabCommand). Os
+        popups do cabecalho cobrem a tela inteira, inclusive ele (Grid.RowSpan).
+    -->
+    <Grid x:Name="Quadro"
+          RowDefinitions="Auto,*,70"
+          HorizontalOptions="Fill"
+          VerticalOptions="Fill">
+
+        <shared:HeaderView Grid.Row="0" IsVisible="{Binding MostraCabecalho}" />
+
+        <ContentView Grid.Row="1"
+                     Content="{Binding ConteudoAtual}"
+                     HorizontalOptions="Fill"
+                     VerticalOptions="Fill" />
+
+        <shared:BottomTabBarView Grid.Row="2" />
+
+        <shared:SelecaoAtendimentoView Grid.RowSpan="3" IsVisible="{Binding IsSelecaoAtendimentoAberta}" />
+
+        <shared:NovidadesView Grid.RowSpan="3" IsVisible="{Binding IsNovidadesAberta}" />
+
+        <!-- Novo Atendimento: busca/selecao de cliente (ver NovoAtendimentoViewModel). -->
+        <ContentView Grid.Row="0" Grid.RowSpan="3"
+                     IsVisible="{Binding IsNovoAtendimentoAberto}"
+                     Content="{Binding NovoAtendimentoOverlay}"
+                     HorizontalOptions="Fill"
+                     VerticalOptions="Fill" />
+
+    </Grid>
+
+</ContentPage>

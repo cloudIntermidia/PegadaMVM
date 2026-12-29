@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
+             xmlns:models="clr-namespace:PegadaMVM.Models"
+             xmlns:shared="clr-namespace:PegadaMVM.Views.Shared"
+             xmlns:idiomas="clr-namespace:PegadaMVM.Idiomas"
+             x:Class="PegadaMVM.Views.Shared.SelecaoAtendimentoView"
+             x:DataType="viewmodels:MainTabsViewModel"
+             x:Name="RaizSelecao">
+
+    <!-- Popup do botao Atendimento. Usa o MainTabsViewModel da pagina. -->
+    <AbsoluteLayout>
+        <BoxView Color="#4D000000" AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All">
+            <BoxView.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding FecharSelecaoAtendimentoCommand}" />
+            </BoxView.GestureRecognizers>
+        </BoxView>
+
+        <Border AbsoluteLayout.LayoutBounds="0.5,0.3,0.45,400" AbsoluteLayout.LayoutFlags="PositionProportional,WidthProportional"
+                BackgroundColor="#E6EAF0" Stroke="Transparent" StrokeShape="RoundRectangle 8" Padding="2">
+            <Grid RowDefinitions="45,*">
+
+                <Grid ColumnDefinitions="*,2*,*" BackgroundColor="#F5F5F5" Padding="5">
+                    <Button Text="{idiomas:Traduzir PedidoTela_Global_Voltar}" Command="{Binding FecharSelecaoAtendimentoCommand}"
+                            BackgroundColor="Transparent" TextColor="#6589EB" FontFamily="RobotoRegular" FontSize="15" Padding="5,0" MinimumHeightRequest="0" HorizontalOptions="Start" />
+                    <Label Grid.Column="1" Text="{idiomas:Traduzir SelecaoAtendimentoTitulo}" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Grid>
+
+                <Grid Grid.Row="1" RowDefinitions="45,*,45" Padding="5">
+                    <Button Text="{idiomas:Traduzir SelecaoAtendimentoBtnNovo}" Command="{Binding NovoAtendimentoCommand}"
+                            BackgroundColor="Transparent" TextColor="#6589EB" FontFamily="RobotoRegular" FontSize="15" />
+
+                    <!-- Altura propria: dentro de um Border a lista nao rola no iOS sem HeightRequest -->
+                    <CollectionView Grid.Row="1" ItemsSource="{Binding Atendimentos}" BackgroundColor="White" HeightRequest="251" SelectionMode="None">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Vertical" ItemSpacing="5" />
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Atendimento">
+                                <Grid HeightRequest="30" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="5" BackgroundColor="White">
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding BindingContext.SelecionarAtendimentoCommand, Source={x:Reference RaizSelecao}, x:DataType='shared:SelecaoAtendimentoView'}" CommandParameter="{Binding .}" />
+                                    </Grid.GestureRecognizers>
+                                    <Label Text="{Binding Descricao}" TextColor="Black" FontFamily="RobotoRegular" FontSize="13" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" LineBreakMode="TailTruncation" />
+                                    <Image Grid.Column="1" Source="icon_lixeira.png" WidthRequest="20" HeightRequest="20" VerticalOptions="Center">
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding BindingContext.FecharAtendimentoCommand, Source={x:Reference RaizSelecao}, x:DataType='shared:SelecaoAtendimentoView'}" CommandParameter="{Binding .}" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+                                    <Image Grid.Column="2" Source="icon_limpar_favoritos.png" WidthRequest="22" HeightRequest="22" Margin="5,0" VerticalOptions="Center">
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding BindingContext.LimparFavoritosCommand, Source={x:Reference RaizSelecao}, x:DataType='shared:SelecaoAtendimentoView'}" CommandParameter="{Binding .}" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+            </Grid>
+        </Border>
+    </AbsoluteLayout>
+
+</ContentView>

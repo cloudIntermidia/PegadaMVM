@@ -1,0 +1,1 @@
+SELECT COUNT(*) FROM TBT_ENDERECO_CLIENTE WHERE CodPessoaCliente = @CodPessoaCliente AND UF = 'EX';

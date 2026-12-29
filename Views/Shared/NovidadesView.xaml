@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
+             xmlns:models="clr-namespace:PegadaMVM.Models"
+             xmlns:idiomas="clr-namespace:PegadaMVM.Idiomas"
+             x:Class="PegadaMVM.Views.Shared.NovidadesView"
+             x:DataType="viewmodels:MainTabsViewModel">
+
+    <!-- Popup de novidades: fontes e margens acompanham a largura do card (code-behind). -->
+    <AbsoluteLayout>
+        <BoxView Color="#80000000" AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All">
+            <BoxView.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding FecharNovidadesCommand}" />
+            </BoxView.GestureRecognizers>
+        </BoxView>
+
+        <Border AbsoluteLayout.LayoutBounds="0.5,0.5,0.6,0.74" AbsoluteLayout.LayoutFlags="All"
+                BackgroundColor="White" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="0">
+            <Grid RowDefinitions="Auto,*">
+                <Grid BackgroundColor="#F2F2F2" Padding="{DynamicResource MargemCabecalho}">
+                    <Label Text="{idiomas:Traduzir NovidadeTitulo}" FontAttributes="Bold" TextColor="Black" FontSize="{DynamicResource FonteTitulo}" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Label Text="OK" TextColor="#007AFF" FontSize="{DynamicResource FonteTitulo}" HorizontalOptions="End" VerticalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding FecharNovidadesCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </Grid>
+
+                <ScrollView Grid.Row="1">
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Novidades}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:Novidade">
+                                <Grid RowDefinitions="Auto,1">
+                                    <Label Text="{Binding Descricao}" TextColor="Black" FontSize="{DynamicResource FonteItem}" Margin="{DynamicResource MargemItem}" />
+                                    <BoxView Grid.Row="1" Color="#E0E0E0" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Grid>
+        </Border>
+    </AbsoluteLayout>
+
+</ContentView>

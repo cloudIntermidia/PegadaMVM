@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
+             xmlns:models="clr-namespace:PegadaMVM.Models"
+             xmlns:controls="clr-namespace:PegadaMVM.Controls"
+             xmlns:behaviors="clr-namespace:PegadaMVM.Behaviors"
+             xmlns:views="clr-namespace:PegadaMVM.Views"
+             xmlns:idiomas="clr-namespace:PegadaMVM.Idiomas"
+             x:Class="PegadaMVM.Views.CadastroContatoPage"
+             x:DataType="viewmodels:CadastroContatoViewModel"
+             x:Name="pagina"
+             BackgroundColor="#F7F7F7">
+
+    <!--
+        Frames da cena CadastroContatoViewController do PegadaIOS (1024 x 550), como na CadastroContatoClientePage do
+        PegadaMV. O code-behind amplia tudo no iPad grande (EscalaQuadro).
+    -->
+    <ContentPage.Resources>
+        <Style x:Key="BotaoBarra" TargetType="Label">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="TextColor" Value="#007AFF" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="Rotulo" TargetType="Label">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="TextColor" Value="Black" />
+            <Setter Property="MaxLines" Value="1" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="Campo" TargetType="Entry">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="TextColor" Value="Black" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="IsTextPredictionEnabled" Value="False" />
+            <Setter Property="IsSpellCheckEnabled" Value="False" />
+        </Style>
+        <Style x:Key="CabecalhoLista" TargetType="Label">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="BackgroundColor" Value="#7F7F7F" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="Celula" TargetType="Label">
+            <Setter Property="TextColor" Value="Black" />
+            <Setter Property="LineBreakMode" Value="TailTruncation" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid x:Name="raiz" BackgroundColor="White" SizeChanged="AoMudarTamanho">
+        <BoxView x:Name="fundoBarra" Color="#F7F7F7" VerticalOptions="Start" />
+        <AbsoluteLayout x:Name="formulario" HorizontalOptions="Center" VerticalOptions="Start">
+            <BoxView AbsoluteLayout.LayoutBounds="0,0,1024,44" Color="#F7F7F7" />
+            <BoxView AbsoluteLayout.LayoutBounds="0,43.5,1024,0.5" Color="#C8C7CC" />
+            <Label AbsoluteLayout.LayoutBounds="20,0,150,44" Style="{StaticResource BotaoBarra}" Text="{idiomas:Traduzir PedidoTela_Global_Voltar}">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding FecharCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+            <Label AbsoluteLayout.LayoutBounds="262,0,500,44" Style="{StaticResource BotaoBarra}" TextColor="Black" FontAttributes="Bold" HorizontalTextAlignment="Center" Text="{idiomas:Traduzir FormCadContatoTitulo}" />
+            <Label AbsoluteLayout.LayoutBounds="854,0,150,44" Style="{StaticResource BotaoBarra}" HorizontalTextAlignment="End" Text="{idiomas:Traduzir GlobalBtnSalvar}">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding SalvarCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="46,61,300,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadContatoLblNome}" />
+            <Entry AbsoluteLayout.LayoutBounds="46,90,560,30" Style="{StaticResource Campo}" Text="{Binding Nome}" MaxLength="79" />
+            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="46,128,140,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadContatoLblDataNasc}" />
+            <!-- O DatePicker, quase transparente, fica por cima so para receber o toque -->
+            <Border AbsoluteLayout.LayoutBounds="46,157,136,30" Padding="7,0" StrokeShape="RoundRectangle 5" Stroke="#CCCCCC" BackgroundColor="White">
+                <Label Text="{Binding TextoDataNascimento}" FontSize="14" TextColor="Black" VerticalTextAlignment="Center" />
+            </Border>
+            <DatePicker AbsoluteLayout.LayoutBounds="46,157,136,30" Opacity="0.02" TextColor="Transparent" Format="dd/MM/yyyy" Date="{Binding DataNascimento}" Unfocused="AoFecharData" />
+            <Label AbsoluteLayout.LayoutBounds="190,156,197,30" FontSize="17" TextColor="#AAAAAA" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" LineBreakMode="TailTruncation" Text="{Binding TextoCargo}">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding TemCargo}" Value="True">
+                        <Setter Property="TextColor" Value="Black" />
+                    </DataTrigger>
+                </Label.Triggers>
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding SelecionarCargoCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="395,128,60,21" Style="{StaticResource Rotulo}" Text="DDD" />
+            <Entry AbsoluteLayout.LayoutBounds="395,157,59,30" Style="{StaticResource Campo}" Text="{Binding Ddd}" MaxLength="2" Keyboard="Numeric">
+                <Entry.Behaviors>
+                    <behaviors:DigitacaoBehavior Tipo="SomenteNumeros" />
+                </Entry.Behaviors>
+            </Entry>
+            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="462,128,144,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadContatoLblTelefone}" />
+            <Entry AbsoluteLayout.LayoutBounds="462,157,144,30" Style="{StaticResource Campo}" Text="{Binding Telefone}" MaxLength="10" Keyboard="Numeric">
+                <Entry.Behaviors>
+                    <behaviors:DigitacaoBehavior Tipo="SomenteNumeros" />
+                </Entry.Behaviors>
+            </Entry>
+            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="46,195,200,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadContatoLblEmail}" />
+            <Entry AbsoluteLayout.LayoutBounds="46,224,560,30" Style="{StaticResource Campo}" Text="{Binding Email}" MaxLength="100" Keyboard="Email">
+                <Entry.Behaviors>
+                    <behaviors:DigitacaoBehavior Tipo="Email" />
+                </Entry.Behaviors>
+            </Entry>
+            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="696,84,192,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadContatoLblRecebeCopiaBoleto}" />
+            <Switch AbsoluteLayout.LayoutBounds="891,84,51,31" IsToggled="{Binding CopiaBoleto}" />
+            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="746,127,142,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadContatoLblAlertaPagamento}" />
+            <Switch AbsoluteLayout.LayoutBounds="891,127,51,31" IsToggled="{Binding AlertaPagamento}" />
+            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="746,171,142,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadContatoLblRecebeMarketing}" />
+            <Switch AbsoluteLayout.LayoutBounds="891,171,51,31" IsToggled="{Binding RecebeMarketing}" />
+            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="722,216,166,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadContatoLblRecebeCopiaPedido}" />
+            <Switch AbsoluteLayout.LayoutBounds="891,216,51,31" IsToggled="{Binding CopiaPedido}" />
+            <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="746,264,142,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadContatoLblAlertaVencimento}" />
+            <Switch AbsoluteLayout.LayoutBounds="891,264,51,31" IsToggled="{Binding AlertaVencimento}" />
+            <Label AbsoluteLayout.LayoutBounds="36,343,220,21" Style="{StaticResource CabecalhoLista}" Text="{idiomas:Traduzir PegCadClienteHeaderNome}" />
+            <Label AbsoluteLayout.LayoutBounds="257,343,240,21" Style="{StaticResource CabecalhoLista}" Text="{idiomas:Traduzir CatalogoImpressaoEmail}" />
+            <Label AbsoluteLayout.LayoutBounds="498,343,99,21" Style="{StaticResource CabecalhoLista}" Text="{idiomas:Traduzir FormCadContatoLblTelefone}" />
+            <Label AbsoluteLayout.LayoutBounds="598,343,184,21" Style="{StaticResource CabecalhoLista}" Text="{idiomas:Traduzir PegCadClienteHeaderCargo}" />
+            <Label AbsoluteLayout.LayoutBounds="783,343,87,21" Style="{StaticResource CabecalhoLista}" Text="{idiomas:Traduzir PegCadClienteHeaderDataNasc}" />
+            <Label AbsoluteLayout.LayoutBounds="871,343,115,21" Style="{StaticResource CabecalhoLista}" Text="{idiomas:Traduzir SelecaoClienteHeaderStatus}" />
+            <CollectionView AbsoluteLayout.LayoutBounds="36,364,950,150" ItemsSource="{Binding Contatos}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:ContatoCliente">
+                        <Grid ColumnDefinitions="220*,240*,99*,184*,87*,115*" ColumnSpacing="1" HeightRequest="{Binding AlturaCelula, Source={x:Reference pagina}, x:DataType=views:CadastroContatoPage}">
+                            <Label Grid.Column="0" Style="{StaticResource Celula}" FontSize="{Binding FonteCelula, Source={x:Reference pagina}, x:DataType=views:CadastroContatoPage}" Text="{Binding Nome}" />
+                            <Label Grid.Column="1" Style="{StaticResource Celula}" FontSize="{Binding FonteCelula, Source={x:Reference pagina}, x:DataType=views:CadastroContatoPage}" Text="{Binding Email}" />
+                            <Label Grid.Column="2" Style="{StaticResource Celula}" FontSize="{Binding FonteCelula, Source={x:Reference pagina}, x:DataType=views:CadastroContatoPage}" Text="{Binding TelefoneTexto}" HorizontalTextAlignment="Center" />
+                            <Label Grid.Column="3" Style="{StaticResource Celula}" FontSize="{Binding FonteCelula, Source={x:Reference pagina}, x:DataType=views:CadastroContatoPage}" Text="{Binding Cargo}" HorizontalTextAlignment="Center" />
+                            <Label Grid.Column="4" Style="{StaticResource Celula}" FontSize="{Binding FonteCelula, Source={x:Reference pagina}, x:DataType=views:CadastroContatoPage}" Text="{Binding DataNascimento, StringFormat='{0:dd/MM/yyyy}'}" HorizontalTextAlignment="Center" />
+                            <Label Grid.Column="5" Style="{StaticResource Celula}" FontSize="{Binding FonteCelula, Source={x:Reference pagina}, x:DataType=views:CadastroContatoPage}" Text="{Binding Status}" HorizontalTextAlignment="Center" />
+                            <BoxView Grid.ColumnSpan="6" HeightRequest="0.5" VerticalOptions="End" Color="#C8C7CC" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </AbsoluteLayout>
+
+        <controls:SeletorOpcoesView Pedido="{Binding PedidoOpcoes}" />
+    </Grid>
+
+</ContentPage>

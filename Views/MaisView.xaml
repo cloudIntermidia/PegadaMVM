@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:idiomas="clr-namespace:PegadaMVM.Idiomas"
+             x:Class="PegadaMVM.Views.MaisView"
+             BackgroundColor="White">
+
+    <!-- Porte de MaisNavegacaoBottomView.xaml (PegadaMV). -->
+    <VerticalStackLayout x:Name="Lista" Spacing="1" BackgroundColor="#E5E5E5" VerticalOptions="Start">
+        <Grid HeightRequest="80" BackgroundColor="#F2F2F2">
+            <Label Text="{idiomas:Traduzir NavegacaoMais}" FontSize="20" FontFamily="RobotoRegular" TextColor="Black"
+                   Margin="0,10,0,0" HorizontalOptions="Center" VerticalOptions="Start" />
+        </Grid>
+    </VerticalStackLayout>
+
+</ContentView>

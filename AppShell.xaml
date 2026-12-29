@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:PegadaMVM.Views"
+       Shell.FlyoutBehavior="Disabled"
+       Shell.NavBarIsVisible="False"
+       x:Class="PegadaMVM.AppShell">
+
+    <!--
+        O Shell so hospeda a tela de Login. A area logada (MainTabsPage) NAO entra aqui
+        como uma segunda rota: no Windows, qualquer ShellContent alem do primeiro faz o
+        Shell reservar um espaco vazio fixo embaixo da tela (a "tab bar" implicita do
+        Shell), e isso nao some nem com Shell.TabBarIsVisible="False" - e um bug conhecido
+        do MAUI (https://github.com/dotnet/maui/issues/12499). Por isso o login troca a
+        Page da janela direto pra MainTabsPage (ver LoginViewModel), sem passar pelo Shell.
+    -->
+    <ShellContent
+        Title="Login"
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        Route="LoginPage" />
+
+</Shell>

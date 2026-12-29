@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
+             xmlns:idiomas="clr-namespace:PegadaMVM.Idiomas"
+             x:Class="PegadaMVM.Views.SincronizacaoPage"
+             x:DataType="viewmodels:SincronizacaoViewModel"
+             Shell.NavBarIsVisible="False">
+
+    <!--
+        Porte de MobiliVendas.Core/Views/Tablet/Sincronizacao/SincronizacaoPage.xaml (PegadaMV): fundo
+        em tela cheia, barra branca no topo e as duas barras de progresso. Os textos da tela sao fixos em
+        portugues la tambem. O logo de cliente no canto foi omitido de proposito (pedido do usuario).
+    -->
+    <ContentPage.Resources>
+        <Style TargetType="Label" x:Key="TextoSync">
+            <Setter Property="FontFamily" Value="RobotoRegular" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextColor" Value="Black" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+        </Style>
+        <Style TargetType="Button" x:Key="BotaoBarra">
+            <Setter Property="FontFamily" Value="RobotoRegular" />
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="TextColor" Value="#007AFF" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid>
+        <Image Source="fundo_sincronizacao.png" Aspect="Fill" />
+
+        <Grid RowDefinitions="0.075*,0.925*">
+            <Grid ColumnDefinitions="*,*,*" BackgroundColor="White">
+                <Button Text="Cancelar"
+                        Command="{Binding CancelarCommand}"
+                        Style="{StaticResource BotaoBarra}"
+                        HorizontalOptions="Start" />
+                <Label Grid.Column="1"
+                       Text="Sincronização"
+                       Style="{StaticResource TextoSync}"
+                       FontSize="17"
+                       VerticalOptions="Center" />
+                <Button Grid.Column="2"
+                        Text="OK"
+                        Command="{Binding OkCommand}"
+                        Style="{StaticResource BotaoBarra}"
+                        HorizontalOptions="End" />
+            </Grid>
+
+            <VerticalStackLayout Grid.Row="1" HorizontalOptions="Center" Margin="0,24,0,0" Spacing="6">
+                <Label Text="Sincronizando" Style="{StaticResource TextoSync}" FontSize="17" />
+                <Label Text="{Binding TabelaAtual}" Style="{StaticResource TextoSync}" />
+
+                <!-- Colunas iguais dos dois lados: a barra fica parada e centralizada quando o contador muda. -->
+                <Grid ColumnDefinitions="100,400,100" ColumnSpacing="6">
+                    <ProgressBar Grid.Column="1" Progress="{Binding RemessaProgressValue}" ProgressColor="#007AFF" VerticalOptions="Center" />
+                    <Label Grid.Column="2" Text="{Binding Remessa}" Style="{StaticResource TextoSync}" HorizontalOptions="Start" />
+                </Grid>
+                <Label Text="{Binding PercentualTabela}" Style="{StaticResource TextoSync}" />
+
+                <Label Text="Completa" Style="{StaticResource TextoSync}" />
+                <Grid ColumnDefinitions="100,400,100" ColumnSpacing="6">
+                    <ProgressBar Grid.Column="1" Progress="{Binding ProgressTotalValue}" ProgressColor="#007AFF" VerticalOptions="Center" />
+                    <Label Grid.Column="2" Text="{Binding TotalTabelas}" Style="{StaticResource TextoSync}" HorizontalOptions="Start" />
+                </Grid>
+                <Label Text="{Binding PercentualTotal}" Style="{StaticResource TextoSync}" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Menu "O que deseja sincronizar?" (MenuAlertaPopup do PegadaMV, visual do UIAlertController) -->
+        <Grid IsVisible="{Binding MenuVisivel}" BackgroundColor="#4D000000">
+            <Border x:Name="menu"
+                    WidthRequest="270"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    BackgroundColor="#F9F9F9"
+                    StrokeShape="RoundRectangle 14"
+                    StrokeThickness="0">
+                <VerticalStackLayout>
+                    <Label Text="{idiomas:Traduzir SincronizacaoMenuTitulo}"
+                           FontSize="17"
+                           FontAttributes="Bold"
+                           TextColor="Black"
+                           HorizontalTextAlignment="Center"
+                           Margin="16,20,16,4" />
+                    <Label Text="{idiomas:Traduzir SincronizacaoMenuPergunta}"
+                           FontSize="13"
+                           TextColor="Black"
+                           HorizontalTextAlignment="Center"
+                           Margin="16,0,16,20" />
+
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding ItensMenu}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="viewmodels:ItemMenuSincronizacao">
+                                <VerticalStackLayout>
+                                    <BoxView HeightRequest="0.5" Color="#4B3C3C43" />
+                                    <Label Text="{Binding Texto}"
+                                           FontSize="17"
+                                           TextColor="#007AFF"
+                                           HeightRequest="44"
+                                           HorizontalTextAlignment="Center"
+                                           VerticalTextAlignment="Center">
+                                        <Label.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Comando}" />
+                                        </Label.GestureRecognizers>
+                                    </Label>
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+
+</ContentPage>
