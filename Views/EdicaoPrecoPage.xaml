@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
+             xmlns:models="clr-namespace:PegadaMVM.Models"
+             xmlns:controls="clr-namespace:PegadaMVM.Controls"
+             xmlns:behaviors="clr-namespace:PegadaMVM.Behaviors"
+             xmlns:idiomas="clr-namespace:PegadaMVM.Idiomas"
+             ios:Page.ModalPresentationStyle="OverFullScreen"
+             x:Class="PegadaMVM.Views.EdicaoPrecoPage"
+             x:DataType="viewmodels:EdicaoPrecoViewModel"
+             BackgroundColor="#4D000000">
+
+    <ContentPage.Resources>
+        <Style x:Key="Texto" TargetType="Label">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="TextColor" Value="Black" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
+
+    <!-- EdicaoPrecoItemView do PegadaMV (700 x 380). -->
+    <Border WidthRequest="700" HeightRequest="380" BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 10" HorizontalOptions="Center" VerticalOptions="Center">
+        <AbsoluteLayout>
+            <BoxView AbsoluteLayout.LayoutBounds="0,0,700,44" Color="#E1E3E6" />
+            <Label AbsoluteLayout.LayoutBounds="10,7,150,30" Style="{StaticResource Texto}" FontSize="17" TextColor="#007AFF" Text="{idiomas:Traduzir CarrinhoBtnCancelar}">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding CancelarCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+            <Label AbsoluteLayout.LayoutBounds="165,7,370,30" Style="{StaticResource Texto}" FontSize="17" FontAttributes="Bold" HorizontalTextAlignment="Center" Text="{idiomas:Traduzir EdicaoPrecoItemTitulo}" />
+            <Label AbsoluteLayout.LayoutBounds="540,7,150,30" Style="{StaticResource Texto}" FontSize="17" FontAttributes="Bold" TextColor="#007AFF" HorizontalTextAlignment="End" Text="{idiomas:Traduzir GlobalBtnSalvar}">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding SalvarCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Label AbsoluteLayout.LayoutBounds="20,58,300,63" Style="{StaticResource Texto}" VerticalTextAlignment="Start" MaxLines="3" LineBreakMode="TailTruncation" Text="{Binding Descricao}" />
+            <Label AbsoluteLayout.LayoutBounds="20,134,64,21" Style="{StaticResource Texto}" Text="{idiomas:Traduzir EdicaoPrecoItemLblPreco}" />
+            <Entry AbsoluteLayout.LayoutBounds="86,128,143,34" Text="{Binding Preco}" Keyboard="Numeric" FontSize="15" TextColor="Black" BackgroundColor="White" />
+            <Button AbsoluteLayout.LayoutBounds="139,168,90,34" Text="{idiomas:Traduzir EdicaoPrecoItemBtnAplicar}" Command="{Binding AplicarCommand}" BackgroundColor="#EDEDED" TextColor="#007AFF" FontSize="15" CornerRadius="6" Padding="0" MinimumHeightRequest="0" />
+
+            <Label AbsoluteLayout.LayoutBounds="348,58,205,21" Style="{StaticResource Texto}" Text="{idiomas:Traduzir EdicaoPrecoItemLblMarkup}" />
+            <Label AbsoluteLayout.LayoutBounds="560,58,120,21" Style="{StaticResource Texto}" Text="{Binding Markup}" />
+            <Label AbsoluteLayout.LayoutBounds="348,94,205,21" Style="{StaticResource Texto}" Text="{idiomas:Traduzir EdicaoPrecoItemLblPrecoBruto}" />
+            <Label AbsoluteLayout.LayoutBounds="560,94,120,21" Style="{StaticResource Texto}" Text="{Binding PrecoBruto}" />
+            <Label AbsoluteLayout.LayoutBounds="348,132,205,21" Style="{StaticResource Texto}" Text="{idiomas:Traduzir EdicaoPrecoItemLblPrecoLiqAntes}" />
+            <Label AbsoluteLayout.LayoutBounds="560,132,120,21" Style="{StaticResource Texto}" Text="{Binding LiquidoAntesAjuste}" />
+            <Label AbsoluteLayout.LayoutBounds="348,170,205,21" Style="{StaticResource Texto}" Text="{idiomas:Traduzir EdicaoPrecoItemLblAjuste}" />
+            <Label AbsoluteLayout.LayoutBounds="560,170,120,21" Style="{StaticResource Texto}" Text="{Binding Ajuste}" />
+            <Label AbsoluteLayout.LayoutBounds="348,207,205,21" Style="{StaticResource Texto}" Text="{idiomas:Traduzir EdicaoPrecoItemLblPrecoLiqApos}" />
+            <Label AbsoluteLayout.LayoutBounds="560,207,120,21" Style="{StaticResource Texto}" Text="{Binding LiquidoAposAjuste}" />
+            <Label AbsoluteLayout.LayoutBounds="348,245,205,21" Style="{StaticResource Texto}" Text="{idiomas:Traduzir EdicaoPrecoItemLblPrecoPVL}" />
+            <Label AbsoluteLayout.LayoutBounds="560,245,120,21" Style="{StaticResource Texto}" Text="{Binding PrecoPVL}" />
+
+            <controls:FaixaDescontos x:Name="Faixa" AbsoluteLayout.LayoutBounds="5,290,690,48" />
+        </AbsoluteLayout>
+    </Border>
+
+</ContentPage>

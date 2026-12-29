@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
+             xmlns:models="clr-namespace:PegadaMVM.Models"
+             xmlns:controls="clr-namespace:PegadaMVM.Controls"
+             xmlns:behaviors="clr-namespace:PegadaMVM.Behaviors"
+             xmlns:idiomas="clr-namespace:PegadaMVM.Idiomas"
+             ios:Page.ModalPresentationStyle="OverFullScreen"
+             x:Class="PegadaMVM.Views.DescontoItemPage"
+             BackgroundColor="#4D000000">
+
+    <!-- DescontoItemView do PegadaMV (700 x 150). -->
+    <Border WidthRequest="700" HeightRequest="150" BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 10" HorizontalOptions="Center" VerticalOptions="Center">
+        <AbsoluteLayout>
+            <Label AbsoluteLayout.LayoutBounds="5,14,690,26" Text="{idiomas:Traduzir DescontoItemTitulo}" FontSize="18" FontAttributes="Bold" TextColor="Black" HorizontalTextAlignment="Center" />
+            <controls:FaixaDescontos x:Name="Faixa" AbsoluteLayout.LayoutBounds="5,52,690,48" />
+            <Button AbsoluteLayout.LayoutBounds="590,106,100,38" Text="{idiomas:Traduzir PedidoTela_Global_Voltar}" Clicked="AoVoltar" BackgroundColor="Transparent" TextColor="#007AFF" FontSize="17" Padding="0" MinimumHeightRequest="0" />
+        </AbsoluteLayout>
+    </Border>
+
+</ContentPage>

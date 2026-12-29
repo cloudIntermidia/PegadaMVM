@@ -1,86 +1,66 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="PegadaMVM.Views.CarrinhoView">
+             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
+             xmlns:controls="clr-namespace:PegadaMVM.Controls"
+             xmlns:idiomas="clr-namespace:PegadaMVM.Idiomas"
+             x:Class="PegadaMVM.Views.CarrinhoView"
+             x:DataType="viewmodels:CarrinhoViewModel"
+             BackgroundColor="White">
 
-    <!--
-        Layout da tela de Carrinho: grade de Pedidos, acoes do pedido, grade de Itens
-        do pedido selecionado, acoes do item. Ainda sem dado real (CollectionViews sem
-        ItemsSource) - so a estrutura, pronta pra quando o modulo de Carrinho existir.
-    -->
-    <Grid RowDefinitions="Auto,*,Auto,Auto,*,Auto"
-          RowSpacing="8"
-          Padding="12">
+    <!-- CarrinhoPage do PegadaMV: carrinhos, botoes do carrinho, itens e, embaixo, botoes do item, grade e foto. As duas
+         tabelas e a grade sao montadas no code-behind, ja na escala do iPad. -->
+    <ContentView.Resources>
+        <Style x:Key="BotaoCarrinho" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="Black" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="Padding" Value="8,0" />
+            <Setter Property="LineBreakMode" Value="WordWrap" />
+            <Setter Property="MinimumHeightRequest" Value="0" />
+        </Style>
+    </ContentView.Resources>
 
-        <!-- Cabecalho da grade de Pedidos -->
-        <Grid Grid.Row="0"
-              ColumnDefinitions="50,130,3*,*,1.5*,1.5*,0.5*,0.8*,0.8*,1.5*,1.25*,1.25*,*,2*"
-              BackgroundColor="{StaticResource Gray100}"
-              HeightRequest="32">
-            <CheckBox Grid.Column="0" IsEnabled="False" HorizontalOptions="Center" VerticalOptions="Center" />
-            <Label Grid.Column="1" Text="Pedido AFV" Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="2" Text="Cliente" Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="3" Text="% Desc." Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="4" Text="Cond. Pgto" Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="5" Text="Tipo Pedido" Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="6" Text="Mao" Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="7" Text="Fat Antec." Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="8" Text="Fat Parc." Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="9" Text="Situacao" Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="10" Text="Emissao" Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="11" Text="Data de Faturamento" Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="12" Text="QTD" Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="13" Text="Valor Total Liq." Style="{StaticResource CelulaCabecalhoTabela}" />
+    <Grid>
+        <Grid x:Name="Corpo" RowDefinitions="*,Auto,1.3*,Auto">
+            <ContentView x:Name="AreaCarrinhos" />
+
+            <Grid Grid.Row="1" x:Name="BotoesCarrinho" ColumnDefinitions="*,*,*,*,*,*,*" ColumnSpacing="11" Padding="5" Margin="10,0">
+                <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir CarrinhoBtnCopiar}" Command="{Binding CopiarCommand}" IsVisible="{Binding Acoes.Copiar}" />
+                <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir PedidoTela_Global_VerCritica}" Command="{Binding VerCriticaCommand}" IsVisible="{Binding Acoes.VerCritica}" />
+                <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir CarrinhoBtnFechamento}" Command="{Binding FecharCommand}" IsVisible="{Binding Acoes.Fechamento}" />
+                <Button Style="{StaticResource BotaoCarrinho}" Text="{Binding Acoes.TextoTransmitir}" Command="{Binding TransmitirCommand}" IsVisible="{Binding Acoes.Transmitir}" />
+                <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir CarrinhoBtnCancelar}" Command="{Binding CancelarCommand}" IsVisible="{Binding Acoes.Cancelar}" />
+                <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir CarrinhoBtnImprimir}" Command="{Binding ImprimirCommand}" IsVisible="{Binding Acoes.Imprimir}" />
+                <Button Style="{StaticResource BotaoCarrinho}" x:Name="BotaoEmail" Command="{Binding EnviarEmailCommand}" IsVisible="{Binding Acoes.Email}" />
+            </Grid>
+
+            <ContentView Grid.Row="2" x:Name="AreaItens" />
+
+            <Grid Grid.Row="3" x:Name="Rodape" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="20" Padding="20,5">
+                <VerticalStackLayout x:Name="BotoesItem" VerticalOptions="End" Spacing="10">
+                    <HorizontalStackLayout Spacing="6">
+                        <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir CarrinhoBtnEditarPrecoLiq}" Command="{Binding EditarPrecoCommand}" IsVisible="{Binding AcoesItem.EditarPreco}" />
+                        <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir CarrinhoBtnVisualizarDesconto}" Command="{Binding VisualizarDescontoCommand}" IsVisible="{Binding AcoesItem.VisualizarDesconto}" />
+                        <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir CarrinhoBtnEditarLoja}" Command="{Binding EditarLojaCommand}" IsVisible="{Binding AcoesItem.EditarLoja}" />
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="6">
+                        <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir CarrinhoBtnExcluir}" Command="{Binding ExcluirItensCommand}" IsVisible="{Binding AcoesItem.Excluir}" />
+                        <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir CarrinhoBtnEditar}" Command="{Binding EditarItemCommand}" IsVisible="{Binding AcoesItem.Editar}" />
+                        <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir GlobalBtnDesmembrar}" Command="{Binding DesmembrarCommand}" IsVisible="{Binding AcoesItem.Desmembrar}" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+                <ScrollView Grid.Column="1" x:Name="RolagemGrade" Orientation="Horizontal" HorizontalScrollBarVisibility="Never" HorizontalOptions="End" VerticalOptions="End">
+                    <Grid x:Name="AreaGrade" />
+                </ScrollView>
+
+                <ContentView Grid.Column="2" x:Name="AreaFoto" />
+            </Grid>
         </Grid>
 
-        <!-- Corpo da grade de Pedidos (sem dado ainda) -->
-        <CollectionView Grid.Row="1" />
-
-        <!-- Acoes sobre o pedido selecionado -->
-        <HorizontalStackLayout Grid.Row="2" Spacing="8" HorizontalOptions="End">
-            <Button Text="CANCELAR" Style="{StaticResource BotaoAcao}" />
-            <Button Text="IMPRIMIR" Style="{StaticResource BotaoAcao}" />
-            <Button Text="COPIAR" Style="{StaticResource BotaoAcao}" />
-            <Button Text="BLOQUEAR/DESBLOQUEAR" Style="{StaticResource BotaoAcao}" />
-            <Button Text="AGRUPAR" Style="{StaticResource BotaoAcao}" />
-            <Button Text="FINALIZAR" Style="{StaticResource BotaoAcao}" />
-            <Button Text="TRANSMITIR" Style="{StaticResource BotaoAcao}" />
-        </HorizontalStackLayout>
-
-        <!-- Cabecalho da grade de Itens do pedido -->
-        <Grid Grid.Row="3"
-              ColumnDefinitions="50,50,4*,*,*,2*,2*,*,2*,2*,4*"
-              BackgroundColor="{StaticResource Gray100}"
-              HeightRequest="36">
-            <CheckBox Grid.Column="0" IsEnabled="False" HorizontalOptions="Center" VerticalOptions="Center" />
-            <Label Grid.Column="1" Text="Item" Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="2" Grid.ColumnSpan="2" Text="Descricao" Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="4" Text="Qtd" Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="5" Text="Estoque" Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="6" Text="Valor Unit." Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="7" Text="% Desc." Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="8" Text="Valor Unit. Liq." Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="9" Text="Valor Total Liq" Style="{StaticResource CelulaCabecalhoTabela}" />
-            <Label Grid.Column="10" Text="Foto" Style="{StaticResource CelulaCabecalhoTabela}" />
-        </Grid>
-
-        <!-- Corpo da grade de Itens (sem dado ainda) + botao Grade -->
-        <Grid Grid.Row="4">
-            <CollectionView />
-            <Button Text="GRADE"
-                    Style="{StaticResource BotaoSecundario}"
-                    HorizontalOptions="End"
-                    VerticalOptions="End"
-                    Margin="0,0,0,8" />
-        </Grid>
-
-        <!-- Acoes sobre o item selecionado -->
-        <HorizontalStackLayout Grid.Row="5" Spacing="8" HorizontalOptions="End">
-            <Button Text="EXCLUIR" Style="{StaticResource BotaoAcao}" />
-            <Button Text="EDITAR" Style="{StaticResource BotaoAcao}" />
-            <Button Text="DESMEMBRAR" Style="{StaticResource BotaoAcao}" />
-        </HorizontalStackLayout>
-
+        <controls:EsperaView BindingContext="{Binding Espera}" />
     </Grid>
 
 </ContentView>

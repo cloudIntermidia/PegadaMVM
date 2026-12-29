@@ -15,6 +15,12 @@ public class CalendarioView : ContentView
 	public static readonly BindableProperty DataProperty =
 		BindableProperty.Create(nameof(Data), typeof(DateTime?), typeof(CalendarioView));
 
+	public static readonly BindableProperty MinimaProperty =
+		BindableProperty.Create(nameof(Minima), typeof(DateTime?), typeof(CalendarioView));
+
+	public static readonly BindableProperty MaximaProperty =
+		BindableProperty.Create(nameof(Maxima), typeof(DateTime?), typeof(CalendarioView));
+
 	public static readonly BindableProperty EscolherCommandProperty =
 		BindableProperty.Create(nameof(EscolherCommand), typeof(ICommand), typeof(CalendarioView));
 
@@ -58,6 +64,19 @@ public class CalendarioView : ContentView
 		set => SetValue(DataProperty, value);
 	}
 
+	/// <summary>Os dias fora de Minima e Maxima aparecem apagados e nao podem ser escolhidos.</summary>
+	public DateTime? Minima
+	{
+		get => (DateTime?)GetValue(MinimaProperty);
+		set => SetValue(MinimaProperty, value);
+	}
+
+	public DateTime? Maxima
+	{
+		get => (DateTime?)GetValue(MaximaProperty);
+		set => SetValue(MaximaProperty, value);
+	}
+
 	public ICommand? EscolherCommand
 	{
 		get => (ICommand?)GetValue(EscolherCommandProperty);
@@ -67,7 +86,7 @@ public class CalendarioView : ContentView
 	/// <summary>Volta ao mes da data marcada; chamar ao abrir.</summary>
 	public void Abrir()
 	{
-		_mes = Data ?? DateTime.Today;
+		_mes = Data ?? Minima ?? DateTime.Today;
 		Preencher();
 	}
 
@@ -120,7 +139,10 @@ public class CalendarioView : ContentView
 
 			var data = primeiro.AddDays(dia);
 			var marcada = data == Data?.Date;
+			var permitida = !(data < Minima?.Date) && !(data > Maxima?.Date);
 			botao.BindingContext = data;
+			botao.InputTransparent = !permitida;
+			botao.Opacity = permitida ? 1 : 0.25;
 			botao.Text = data.Day.ToString();
 			botao.BackgroundColor = marcada ? CorDestaque : Colors.Transparent;
 			botao.TextColor = marcada ? Colors.White : data == DateTime.Today ? CorDestaque : Colors.Black;

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
+             xmlns:models="clr-namespace:PegadaMVM.Models"
+             xmlns:controls="clr-namespace:PegadaMVM.Controls"
+             xmlns:behaviors="clr-namespace:PegadaMVM.Behaviors"
+             xmlns:idiomas="clr-namespace:PegadaMVM.Idiomas"
+             ios:Page.ModalPresentationStyle="OverFullScreen"
+             x:Class="PegadaMVM.Views.FechamentoPage"
+             x:DataType="viewmodels:FechamentoViewModel"
+             BackgroundColor="#80000000">
+
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="Black" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        <Style TargetType="Entry">
+            <Setter Property="TextColor" Value="Black" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="HeightRequest" Value="34" />
+            <Setter Property="IsTextPredictionEnabled" Value="False" />
+        </Style>
+    </ContentPage.Resources>
+
+    <!-- CarrinhoFechamentoView do PegadaMV. -->
+    <Grid>
+        <Border WidthRequest="600" MaximumHeightRequest="650" BackgroundColor="#E6EAF0" StrokeThickness="0" StrokeShape="RoundRectangle 10" HorizontalOptions="Center" VerticalOptions="Center">
+            <Grid RowDefinitions="Auto,*">
+                <Grid ColumnDefinitions="Auto,*,Auto" Padding="25,7" BackgroundColor="#F5F5F5">
+                    <Button Text="{idiomas:Traduzir PedidoTela_Global_Voltar}" Command="{Binding VoltarCommand}" BackgroundColor="Transparent" TextColor="Black" Padding="0" />
+                    <Label Grid.Column="1" Text="{idiomas:Traduzir FechamentoTitulo}" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Button Grid.Column="2" Text="{idiomas:Traduzir GlobalBtnSalvar}" Command="{Binding SalvarCommand}" BackgroundColor="Transparent" TextColor="Black" Padding="0">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button" Binding="{Binding PodeSalvar}" Value="False">
+                                <Setter Property="Opacity" Value="0.35" />
+                                <Setter Property="InputTransparent" Value="True" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+                </Grid>
+
+                <ScrollView Grid.Row="1">
+                    <VerticalStackLayout Padding="35,10,35,20" Spacing="20">
+                        <Label Text="{idiomas:Traduzir GlobalTituloAtencao}" TextColor="Red" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                        <Label Text="{idiomas:Traduzir FechamentoLblAtualizacaoDados}" TextColor="Red" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding Codigos}" TextColor="Red" FontAttributes="Bold" MaxLines="3" LineBreakMode="TailTruncation" HeightRequest="64" HorizontalTextAlignment="Center" />
+
+                        <Grid ColumnDefinitions="0.85*,0.8*,1.4*" ColumnSpacing="10">
+                            <controls:ComboFormulario Rotulo="{idiomas:Traduzir FechamentoBtnPrazo}" Descricao="{Binding Condicao.Descricao}" Command="{Binding EscolherCondicaoCommand}" HeightRequest="50" VerticalOptions="End">
+                                <controls:ComboFormulario.Triggers>
+                                    <DataTrigger TargetType="controls:ComboFormulario" Binding="{Binding PermiteAlterarCondicao}" Value="False">
+                                        <Setter Property="Opacity" Value="0.5" />
+                                    </DataTrigger>
+                                </controls:ComboFormulario.Triggers>
+                            </controls:ComboFormulario>
+                            <VerticalStackLayout Grid.Column="1">
+                                <Label Text="{idiomas:Traduzir FechamentoLblDiasBonificacao}" />
+                                <Entry Text="{Binding DiasBonificacao}" Keyboard="Numeric" />
+                            </VerticalStackLayout>
+                            <controls:ComboFormulario Grid.Column="2" Rotulo="{idiomas:Traduzir ProdutoDetalheBtnSemana}" Descricao="{Binding Semana.Descricao}" Command="{Binding EscolherSemanaCommand}" IsVisible="{Binding MostraSemana}" HeightRequest="50" VerticalOptions="End" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="20">
+                            <controls:ComboFormulario Rotulo="{idiomas:Traduzir FechamentoBtnDiaFaturamento}" Descricao="{Binding DataEntregaTexto}" Command="{Binding EscolherDataCommand}" HeightRequest="50" VerticalOptions="End" />
+                            <VerticalStackLayout Grid.Column="1">
+                                <Label Text="{idiomas:Traduzir FechamentoLblPedidoCliente}" />
+                                <Entry Text="{Binding OrdemCompra}" MaxLength="29" />
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="20" RowSpacing="5" MinimumHeightRequest="62">
+                            <Label Text="{idiomas:Traduzir FechamentoLblAceitaFatParcial}" />
+                            <Label Grid.Column="1" Text="{idiomas:Traduzir FechamentoLblAceitaFatAntecipado}" />
+                            <Switch Grid.Row="1" IsToggled="{Binding FatParcial}" HorizontalOptions="End" />
+                            <Switch Grid.Row="1" Grid.Column="1" IsToggled="{Binding FatAntecipado}" HorizontalOptions="End" />
+                            <VerticalStackLayout Grid.Column="2" Grid.RowSpan="2" Spacing="2" IsVisible="{Binding FatAntecipado}">
+                                <controls:RotuloAjustavel Text="{idiomas:Traduzir FechamentoLblDiasFatAntecipado}" MaxLines="1" />
+                                <Entry Text="{Binding DiasFatAntecipado}" Keyboard="Numeric" MaxLength="3" WidthRequest="120" HorizontalOptions="Start">
+                                    <Entry.Behaviors>
+                                        <behaviors:DigitacaoBehavior Tipo="SomenteNumeros" />
+                                    </Entry.Behaviors>
+                                </Entry>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <controls:ComboFormulario Rotulo="{idiomas:Traduzir FechamentoBtnClienteEntrega}" Descricao="{Binding ClienteEntrega.Descricao}" Command="{Binding EscolherClienteEntregaCommand}" HeightRequest="50" />
+
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <HorizontalStackLayout Spacing="8" VerticalOptions="Center" IsVisible="{Binding MostraPrecoLiquido}">
+                                <HorizontalStackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding AlternarPrecoLiquidoCommand}" />
+                                </HorizontalStackLayout.GestureRecognizers>
+                                <Image Source="{Binding PrecoLiquido, Converter={StaticResource BoolParaImagemConverter}, ConverterParameter='icon_check_off.png,icon_check_on.png'}" WidthRequest="26" HeightRequest="26" />
+                                <Label Text="{idiomas:Traduzir FechamentoLblPrecoLiquido}" FontSize="20" TextColor="#333333" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Grid.Column="2" Spacing="10">
+                                <Label Text="{idiomas:Traduzir FechamentoLblContatoPendente}" TextColor="#FF2600" VerticalOptions="Center" IsVisible="{Binding ContatoPendente}" />
+                                <Button Text="{idiomas:Traduzir FechamentoBtnAtualizarContatos}" Command="{Binding AtualizarContatosCommand}" WidthRequest="204" HeightRequest="48" BackgroundColor="#EDEDED" TextColor="Black" CornerRadius="4" BorderColor="Red">
+                                    <Button.Triggers>
+                                        <DataTrigger TargetType="Button" Binding="{Binding ContatoPendente}" Value="True">
+                                            <Setter Property="BorderWidth" Value="2" />
+                                        </DataTrigger>
+                                    </Button.Triggers>
+                                </Button>
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Grid>
+        </Border>
+
+        <Grid IsVisible="{Binding CalendarioAberto}">
+            <BoxView Color="#40000000">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding FecharCalendarioCommand}" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+            <Border BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="12" HorizontalOptions="Center" VerticalOptions="Center">
+                <controls:CalendarioView x:Name="Calendario" Data="{Binding DataEntrega}" Minima="{Binding DataMinima}" Maxima="{Binding DataMaxima}" EscolherCommand="{Binding DefinirDataCommand}" />
+            </Border>
+        </Grid>
+
+        <controls:SeletorOpcoesView Pedido="{Binding Opcoes}" />
+    </Grid>
+
+</ContentPage>

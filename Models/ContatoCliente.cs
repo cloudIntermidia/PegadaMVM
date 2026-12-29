@@ -3,6 +3,8 @@ namespace PegadaMVM.Models;
 /// <summary>Um contato do cliente (TBT_CONTATO).</summary>
 public class ContatoCliente
 {
+	/// <summary>0 enquanto o contato nao foi gravado.</summary>
+	public int SeqContato { get; set; }
 	public string? Nome { get; set; }
 	public string? Cargo { get; set; }
 	public string? Email { get; set; }
@@ -14,6 +16,11 @@ public class ContatoCliente
 	public bool AlertaVencimento { get; set; }
 	public bool RecebeMarketing { get; set; }
 	public bool Excluido { get; set; }
+
+	public bool TelefonePendente => string.IsNullOrEmpty(Telefone);
+
+	/// <summary>Quem fecha pedido precisa de um contato que receba a copia do boleto ou do pedido.</summary>
+	public bool CopiaPendente => !CopiaBoleto && !CopiaPedido;
 
 	/// <summary>Fixo em portugues, como no PegadaMV.</summary>
 	public string Status => Excluido ? "Inativo" : "Ativo";

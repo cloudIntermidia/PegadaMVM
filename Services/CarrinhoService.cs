@@ -13,7 +13,7 @@ public class CarrinhoService
 	private const string NaoQuebra = "-1";
 	private const string PaisBrasil = "1";
 	private const string TipoPessoaPreposto = "3";
-	private const string InstalacaoPadrao = "1";
+	internal const string InstalacaoPadrao = "1";
 
 	/// <summary>Tipos que juntam agrupamentos de linha diferentes no mesmo carrinho.</summary>
 	private static readonly string[] TiposSemAgrupamento = ["23", "26", "27", "28"];
@@ -44,7 +44,7 @@ public class CarrinhoService
 	private static Task<List<GradeTamanho>> BuscarGradePaisAsync(SQLiteAsyncConnection conexao, string codProduto, string pais) =>
 		ConsultarAsync<GradeTamanho>(conexao, "CAR_GRADE_TAMANHOS_PRODUTO_GET", new { CodProduto = codProduto, CodPais = pais });
 
-	private static async Task<string> BuscarPaisAsync(SQLiteAsyncConnection conexao, string? codPessoaCliente) =>
+	internal static async Task<string> BuscarPaisAsync(SQLiteAsyncConnection conexao, string? codPessoaCliente) =>
 		await LerAsync<string>(conexao, "CAR_PAIS_CLIENTE_GET", new { CodPessoaCliente = codPessoaCliente }) ?? PaisBrasil;
 
 	/// <summary>Tipos que a pessoa pode usar na linha do produto.</summary>
@@ -192,16 +192,16 @@ public class CarrinhoService
 		return codCarrinho;
 	}
 
-	private record Destino(string CodAtendimento, string CodPessoaCliente, string? CodTabelaPreco, string? CodAgrupamentoLinha, bool ClienteBrasileiro, string CodInstalacao);
+	internal record Destino(string CodAtendimento, string CodPessoaCliente, string? CodTabelaPreco, string? CodAgrupamentoLinha, bool ClienteBrasileiro, string CodInstalacao);
 
 	/// <summary>O que e igual em todos os itens gravados. A pronta entrega nao tem semana e a grade vem da caixa.</summary>
-	private record Venda(string CodProduto, string CodTipoPedido, decimal Preco, string CodFabrica, string? CodSemana, DateTime? DataEntrega, string? CodGrade,
+	internal record Venda(string CodProduto, string CodTipoPedido, decimal Preco, string CodFabrica, string? CodSemana, DateTime? DataEntrega, string? CodGrade,
 		string? DataDisponibilidade = null, string? NomeLoja = null);
 
 	private static string PrepostoDaQuebra(Usuario usuario) =>
 		usuario.CodTipoPessoa == TipoPessoaPreposto ? usuario.CodPessoa : NaoQuebra;
 
-	private static string? Representante(Usuario usuario) =>
+	internal static string? Representante(Usuario usuario) =>
 		usuario.CodTipoPessoa == TipoPessoaPreposto ? usuario.CodRepresentantePreposto : usuario.CodPessoa;
 
 	/// <summary>
@@ -222,14 +222,14 @@ public class CarrinhoService
 			usuario.CodMarca,
 		});
 
-	private static string? LerCodigo(SQLiteConnection c, string nome, object valores)
+	internal static string? LerCodigo(SQLiteConnection c, string nome, object valores)
 	{
 		var (sql, parametros) = ManagerQuery.MakeSql(nome, "Query", valores);
 		var codCarrinho = c.ExecuteScalar<string>(sql, parametros);
 		return string.IsNullOrEmpty(codCarrinho) ? null : codCarrinho;
 	}
 
-	private static string CriarCarrinho(SQLiteConnection c, Destino destino, Usuario usuario, Venda venda)
+	internal static string CriarCarrinho(SQLiteConnection c, Destino destino, Usuario usuario, Venda venda)
 	{
 		// "usuario.instalacao.N": dois aparelhos do mesmo usuario nunca geram o mesmo codigo.
 		var prefixo = $"{usuario.CodUsuario}.{destino.CodInstalacao}.";
@@ -261,7 +261,7 @@ public class CarrinhoService
 		return codCarrinho;
 	}
 
-	private static void InserirItem(SQLiteConnection c, string codCarrinho, Destino destino, Venda venda, ItemInclusao item)
+	internal static void InserirItem(SQLiteConnection c, string codCarrinho, Destino destino, Venda venda, ItemInclusao item)
 	{
 		var (sql, parametros) = ManagerQuery.MakeSql("CAR_NOVO_ID_ITEM_CARRINHO_GET", "Query", new { CodCarrinho = codCarrinho });
 		var codItem = c.ExecuteScalar<int>(sql, parametros);
@@ -330,14 +330,14 @@ public class CarrinhoService
 	}
 
 	/// <summary>Descontos, markup e totais. Chamar depois de toda gravacao de item, na mesma transacao.</summary>
-	private static void AtualizarValores(SQLiteConnection c, string codCarrinho)
+	internal static void AtualizarValores(SQLiteConnection c, string codCarrinho)
 	{
 		var (sql, _) = ManagerQuery.MakeSql("CAR_VALORES_UPDATE", "Command", new { CodCarrinho = codCarrinho });
 		foreach (var comando in sql.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
 			c.Execute(comando, Enumerable.Repeat<object>(codCarrinho, comando.Count(letra => letra == '?')).ToArray());
 	}
 
-	private static int Executar(SQLiteConnection c, string nome, object valores)
+	internal static int Executar(SQLiteConnection c, string nome, object valores)
 	{
 		var (sql, parametros) = ManagerQuery.MakeSql(nome, "Command", valores);
 		return c.Execute(sql, parametros);

@@ -19,6 +19,21 @@ public static class Dialogo
 	public static Task<string?> PedirTextoAsync(string mensagem, Keyboard teclado) =>
 		Atual?.DisplayPromptAsync(NomeApp, mensagem, "OK", Idiomas.Traducao.Instancia["CatalogoImpressaoCancelar"], keyboard: teclado)! ?? Task.FromResult<string?>(null);
 
+	/// <summary>Null se cancelar. O exemplo aparece em cinza no campo vazio.</summary>
+	public static Task<string?> PedirTextoAsync(string titulo, string? exemplo, string cancelar) =>
+		Atual?.DisplayPromptAsync(titulo, string.Empty, "Ok", cancelar, exemplo)! ?? Task.FromResult<string?>(null);
+
+	/// <summary>Aviso que pode passar da altura da tela: o texto rola e so o OK fecha.</summary>
+	public static async Task AvisarLongoAsync(string mensagem, string titulo = NomeApp)
+	{
+		if (Raiz is null)
+			return;
+
+		var pagina = new Views.MensagemRolavelPage(titulo, mensagem);
+		await AbrirModalAsync(pagina);
+		await pagina.Fechada;
+	}
+
 	/// <summary>Erro de banco ou de rede vira aviso em vez de fechar o app.</summary>
 	public static async Task ProtegerAsync(Func<Task> acao)
 	{

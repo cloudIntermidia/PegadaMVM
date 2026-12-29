@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
+             xmlns:models="clr-namespace:PegadaMVM.Models"
+             xmlns:controls="clr-namespace:PegadaMVM.Controls"
+             xmlns:behaviors="clr-namespace:PegadaMVM.Behaviors"
+             xmlns:idiomas="clr-namespace:PegadaMVM.Idiomas"
+             ios:Page.ModalPresentationStyle="OverFullScreen"
+             x:Class="PegadaMVM.Views.ImpressaoCarrinhoPage"
+             x:DataType="viewmodels:ImpressaoCarrinhoViewModel"
+             BackgroundColor="#4D000000">
+
+    <Grid ColumnDefinitions="*,2*,*">
+        <BoxView Grid.ColumnSpan="3" Color="Transparent">
+            <BoxView.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding VoltarCommand}" />
+            </BoxView.GestureRecognizers>
+        </BoxView>
+
+        <Border Grid.Column="1" HeightRequest="600" VerticalOptions="Center" BackgroundColor="#E6EAF0" StrokeThickness="0" StrokeShape="RoundRectangle 8">
+            <Grid RowDefinitions="Auto,*">
+                <Grid ColumnDefinitions="Auto,*,Auto" Padding="30,20" BackgroundColor="#F5F5F5">
+                    <Label Text="{idiomas:Traduzir PedidoTela_Global_Voltar}" FontSize="20" TextColor="Black" VerticalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding VoltarCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                    <Label Grid.Column="1" Text="{idiomas:Traduzir CarrinhoImpressaoTitulo}" FontSize="22" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center" />
+                </Grid>
+
+                <VerticalStackLayout Grid.Row="1" Margin="40,30" Spacing="25">
+                    <Label FontSize="20" TextColor="Black" MaxLines="4" LineBreakMode="TailTruncation">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{idiomas:Traduzir CarrinhoImpressaoLblPedidos}" />
+                                <Span Text=" " />
+                                <Span Text="{Binding Codigos}" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Label Text="{idiomas:Traduzir CarrinhoImpressaoLblSelecioneOpcao}" FontSize="22" TextColor="Black" />
+
+                    <HorizontalStackLayout Spacing="12">
+                        <HorizontalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding EscolherImprimirCommand}" />
+                        </HorizontalStackLayout.GestureRecognizers>
+                        <Image Source="{Binding PorEmail, Converter={StaticResource BoolParaImagemConverter}, ConverterParameter='radio_on.png,radio_off.png'}" WidthRequest="28" HeightRequest="28" />
+                        <Label Text="{idiomas:Traduzir PedidoTela_Global_Imprimir}" FontSize="20" FontAttributes="Bold" TextColor="#5A5A5A" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="12">
+                        <HorizontalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding EscolherEmailCommand}" />
+                        </HorizontalStackLayout.GestureRecognizers>
+                        <Image Source="{Binding PorEmail, Converter={StaticResource BoolParaImagemConverter}, ConverterParameter='radio_off.png,radio_on.png'}" WidthRequest="28" HeightRequest="28" />
+                        <Label Text="{idiomas:Traduzir PedidoTela_Global_EnviarPEmail}" FontSize="20" FontAttributes="Bold" TextColor="#5A5A5A" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <Editor Text="{Binding Emails}" HeightRequest="60" Keyboard="Email" FontSize="16" TextColor="Black" BackgroundColor="White" />
+                    <Button Text="{Binding TextoBotao}" Command="{Binding ConfirmarCommand}" WidthRequest="200" HeightRequest="48" BackgroundColor="Black" TextColor="White" FontAttributes="Bold" CornerRadius="4" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+    </Grid>
+
+</ContentPage>

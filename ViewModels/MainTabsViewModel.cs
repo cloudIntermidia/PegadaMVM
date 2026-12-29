@@ -31,7 +31,7 @@ public partial class MainTabsViewModel : BaseViewModel
 	private readonly CabecalhoService _cabecalhoService;
 
 	private readonly CatalogoView _catalogoView;
-	private readonly CarrinhoView _carrinhoView = new();
+	private readonly CarrinhoView _carrinhoView;
 	private readonly ComunicacaoView _comunicacaoView;
 	private readonly NegocioView _negocioView = new();
 	private readonly ProntaEntregaView _prontaEntregaView;
@@ -126,8 +126,9 @@ public partial class MainTabsViewModel : BaseViewModel
 	[GeneratedRegex(@"\s+")]
 	private static partial Regex EspacosRepetidos();
 
-	public MainTabsViewModel(SessaoService sessaoService, ParametroSincronizacaoStore parametros, IServiceProvider serviceProvider, ConteudoNavegacaoService navegacaoConteudoService, AtendimentoService atendimentoService, CarrinhoService carrinhoService, CabecalhoService cabecalhoService, CatalogoView catalogoView, ComunicacaoView comunicacaoView, ProntaEntregaView prontaEntregaView)
+	public MainTabsViewModel(SessaoService sessaoService, ParametroSincronizacaoStore parametros, IServiceProvider serviceProvider, ConteudoNavegacaoService navegacaoConteudoService, AtendimentoService atendimentoService, CarrinhoService carrinhoService, CabecalhoService cabecalhoService, CatalogoView catalogoView, ComunicacaoView comunicacaoView, ProntaEntregaView prontaEntregaView, CarrinhoView carrinhoView)
 	{
+		_carrinhoView = carrinhoView;
 		_prontaEntregaView = prontaEntregaView;
 		_comunicacaoView = comunicacaoView;
 		_sessaoService = sessaoService;

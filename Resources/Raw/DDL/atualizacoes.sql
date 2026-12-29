@@ -75,3 +75,24 @@ CREATE TABLE IF NOT EXISTS SYNC_CARGO(
     ID                  real              NOT NULL PRIMARY KEY
 );
 
+-- Tamanho da grade no pais do cliente (Carrinho, Pronta Entrega e PDF). As consultas precisam da tabela
+-- mesmo antes da primeira sincronizacao.
+CREATE TABLE IF NOT EXISTS TBT_DERIVACAO_PAIS(
+    CodPais             varchar(20)       NOT NULL,
+    CodDerivacao        varchar(10)       NOT NULL,
+    DescricaoDerivacao  varchar(20)       NULL,
+    IndAtivo            int               NULL,
+    CtrlDataOperacao    datetime          NULL,
+    ID                  numeric(12, 0)    NULL,
+    CONSTRAINT PK_TBT_DERIVACAO_PAIS PRIMARY KEY (CodPais, CodDerivacao)
+);
+
+CREATE TABLE IF NOT EXISTS SYNC_DERIVACAO_PAIS(
+    CodPais             varchar(20)       NOT NULL,
+    CodDerivacao        varchar(10)       NOT NULL,
+    DescricaoDerivacao  varchar(20)       NULL,
+    IndAtivo            int               NULL,
+    CtrlDataOperacao    datetime          NULL,
+    ID                  numeric(12, 0)    NULL,
+    CONSTRAINT PK_SYNC_DERIVACAO_PAIS PRIMARY KEY (CodPais, CodDerivacao)
+);

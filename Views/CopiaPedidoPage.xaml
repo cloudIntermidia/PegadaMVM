@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
+             xmlns:models="clr-namespace:PegadaMVM.Models"
+             xmlns:controls="clr-namespace:PegadaMVM.Controls"
+             xmlns:behaviors="clr-namespace:PegadaMVM.Behaviors"
+             xmlns:idiomas="clr-namespace:PegadaMVM.Idiomas"
+             ios:Page.ModalPresentationStyle="OverFullScreen"
+             x:Class="PegadaMVM.Views.CopiaPedidoPage"
+             x:DataType="viewmodels:CopiaPedidoViewModel"
+             BackgroundColor="#4D000000">
+
+    <Grid RowDefinitions="0.075*,0.85*,0.075*" ColumnDefinitions="0.15*,0.7*,0.15*">
+        <BoxView Grid.RowSpan="3" Grid.ColumnSpan="3" Color="Transparent">
+            <BoxView.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CancelarCommand}" />
+            </BoxView.GestureRecognizers>
+        </BoxView>
+
+        <Border Grid.Row="1" Grid.Column="1" BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 10">
+            <Grid RowDefinitions="44,Auto,*">
+                <Grid ColumnDefinitions="120,*,120" BackgroundColor="#E1E3E6" Padding="10,0">
+                    <Label Text="{idiomas:Traduzir GlobalCancelarIOS}" FontSize="17" TextColor="#007AFF" VerticalTextAlignment="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CancelarCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                    <Label Grid.Column="1" Text="{idiomas:Traduzir CopiaPedidoLblCopia}" FontSize="17" FontAttributes="Bold" TextColor="Black" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    <Label Grid.Column="2" Text="{idiomas:Traduzir GlobalSalvarIOS}" FontSize="17" FontAttributes="Bold" TextColor="#007AFF" HorizontalTextAlignment="End" VerticalTextAlignment="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SalvarCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </Grid>
+
+                <Entry Grid.Row="1" Margin="10" HeightRequest="38" Placeholder="{idiomas:Traduzir CopiaPedidoEntryRazaoNomeCNPJ}" Text="{Binding Pesquisa}" ReturnType="Search" ReturnCommand="{Binding PesquisarCommand}" FontSize="16" TextColor="Black" BackgroundColor="White" IsTextPredictionEnabled="False" />
+
+                <CollectionView Grid.Row="2" x:Name="Lista" ItemsSource="{Binding Clientes}" ItemSizingStrategy="MeasureFirstItem">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Cliente">
+                            <Grid HeightRequest="72" RowDefinitions="*,*,*" ColumnDefinitions="*,Auto" Padding="15,4" BackgroundColor="White">
+                                <Grid.Triggers>
+                                    <DataTrigger TargetType="Grid" Binding="{Binding Selecionado}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="#D9D9D9" />
+                                    </DataTrigger>
+                                </Grid.Triggers>
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="AoTocarCliente" />
+                                </Grid.GestureRecognizers>
+                                <Label Text="{Binding Apelido}" FontSize="15" FontAttributes="Bold" TextColor="Black" LineBreakMode="TailTruncation" VerticalTextAlignment="Center">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding Liberado}" Value="False">
+                                            <Setter Property="TextColor" Value="Red" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                                <Label Grid.Column="1" Text="{Binding CodPessoaCliente}" FontSize="14" TextColor="Black" VerticalTextAlignment="Center" />
+                                <Label Grid.Row="1" Text="{Binding NomeFantasia}" FontSize="14" TextColor="#555555" LineBreakMode="TailTruncation" VerticalTextAlignment="Center" />
+                                <Label Grid.Row="2" Text="{Binding Localidade}" FontSize="14" TextColor="#555555" VerticalTextAlignment="Center" />
+                                <BoxView Grid.Row="2" Grid.ColumnSpan="2" Color="#C8C7CC" HeightRequest="0.5" VerticalOptions="End" InputTransparent="True" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </Border>
+
+        <controls:EsperaView Grid.RowSpan="3" Grid.ColumnSpan="3" BindingContext="{Binding Espera}" />
+    </Grid>
+
+</ContentPage>

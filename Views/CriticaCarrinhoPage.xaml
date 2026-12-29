@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
+             xmlns:models="clr-namespace:PegadaMVM.Models"
+             xmlns:controls="clr-namespace:PegadaMVM.Controls"
+             xmlns:behaviors="clr-namespace:PegadaMVM.Behaviors"
+             xmlns:idiomas="clr-namespace:PegadaMVM.Idiomas"
+             ios:Page.ModalPresentationStyle="OverFullScreen"
+             x:Class="PegadaMVM.Views.CriticaCarrinhoPage"
+             BackgroundColor="#4D000000">
+
+    <Grid RowDefinitions="*,2*,*" ColumnDefinitions="0.15*,0.7*,0.15*">
+        <Border Grid.Row="1" Grid.Column="1" BackgroundColor="#E6EAF0" StrokeThickness="0" StrokeShape="RoundRectangle 10">
+            <Grid RowDefinitions="Auto,Auto,Auto,*">
+                <Grid ColumnDefinitions="100,*,100" BackgroundColor="#F5F5F5" Padding="15,5">
+                    <Button Text="{idiomas:Traduzir PedidoTela_Global_Voltar}" Clicked="AoVoltar" BackgroundColor="Transparent" TextColor="Black" Padding="0" HorizontalOptions="Start" />
+                    <Label Grid.Column="1" Text="Crítica Carrinho" FontSize="20" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Grid>
+                <Label Grid.Row="1" x:Name="Identificacao" TextColor="Black" FontSize="15" Margin="15,10" />
+                <Grid Grid.Row="2" x:Name="Cabecalho" HeightRequest="40" ColumnDefinitions="70,*,80,120" ColumnSpacing="1" Margin="15,0" />
+                <ScrollView Grid.Row="3" Margin="15,1,15,15">
+                    <VerticalStackLayout x:Name="Linhas" Spacing="1" />
+                </ScrollView>
+            </Grid>
+        </Border>
+    </Grid>
+
+</ContentPage>

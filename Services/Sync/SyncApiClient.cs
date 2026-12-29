@@ -168,6 +168,13 @@ public class SyncApiClient
 	/// <summary>Cadastro de cliente novo (PutCliente), em JSON puro.</summary>
 	public Task<RetornoEnvio> EnviarClienteAsync(string urlEnvio, string json) => EnviarUmaVezAsync($"{urlEnvio}/PutCliente", json);
 
+	/// <summary>Pedido (PutPedido), em JSON puro. O resultado que vale e o do ConfirmarPedidoAsync.</summary>
+	public Task<RetornoEnvio> EnviarPedidoAsync(string urlEnvio, string json) => EnviarUmaVezAsync($"{urlEnvio}/PutPedido", json);
+
+	public Task<RetornoEnvio> ConfirmarPedidoAsync(string urlEnvio, string json) => EnviarUmaVezAsync($"{urlEnvio}/CheckPedido", json);
+
+	public Task<RetornoEnvio> EnviarDescontosAsync(string urlEnvio, string json) => EnviarUmaVezAsync($"{urlEnvio}/putEnviaDescontos", json);
+
 	/// <summary>Pede ao servidor o envio de um material de marketing por e-mail. Esta operacao so le o JSON compactado.</summary>
 	public Task<RetornoEnvio> EnviarMarketingAsync(string urlEnvio, string json) => EnviarUmaVezAsync($"{urlEnvio}/SendFileEmail", Compactar(json));
 
@@ -195,7 +202,7 @@ public class SyncApiClient
 			throw new SyncException($"HTTP {(int)resposta.StatusCode} ao chamar {url}: {ex.Message}", ex);
 		}
 
-		return new RetornoEnvio(envelope.IsSuccess, envelope.GetString("CODMENSAGEM"), envelope.GetString("CODIGO"), envelope.GetString("EXCEPTION"));
+		return new RetornoEnvio(envelope.IsSuccess, envelope.GetString("CODMENSAGEM"), envelope.GetString("CODIGO"), envelope.GetString("EXCEPTION"), envelope.GetString("SITUACAO"));
 	}
 
 	/// <summary>StringHelper.CompressString do PegadaMV: 4 bytes com o tamanho original, o gzip, e tudo em base64.</summary>

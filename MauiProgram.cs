@@ -82,6 +82,13 @@ public static class MauiProgram
 		builder.Services.AddSingleton<ProntaEntregaService>();
 		builder.Services.AddSingleton<ImagensRelatorioService>();
 		builder.Services.AddSingleton<RelatorioProntaEntregaService>();
+		builder.Services.AddSingleton<CarrinhoTelaService>();
+		builder.Services.AddSingleton<EdicaoItemCarrinhoService>();
+		builder.Services.AddSingleton<FechamentoService>();
+		builder.Services.AddSingleton<ContatoService>();
+		builder.Services.AddSingleton<TransmissaoPedidoService>();
+		builder.Services.AddSingleton<RelatorioPedidoService>();
+		builder.Services.AddSingleton<EmailPedidoService>();
 		builder.Services.AddSingleton<RelatorioCatalogoService>();
 
 		builder.Services.AddTransient<AppShell>();
@@ -103,6 +110,8 @@ public static class MauiProgram
 
 		builder.Services.AddTransient<ProntaEntregaViewModel>();
 		builder.Services.AddTransient<ProntaEntregaView>();
+		builder.Services.AddTransient<CarrinhoViewModel>();
+		builder.Services.AddTransient<CarrinhoView>();
 
 		builder.Services.AddTransient<NovoAtendimentoViewModel>();
 		builder.Services.AddTransient<NovoAtendimentoView>();
