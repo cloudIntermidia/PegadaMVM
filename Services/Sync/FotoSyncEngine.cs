@@ -45,7 +45,7 @@ public class FotoSyncEngine
 
 	public async Task<FotoSyncResult> SincronizarAsync(SyncTableConfig tabela, IProgress<SyncProgress>? progresso, CancellationToken cancellationToken)
 	{
-		var idsFaltando = await ListarIdsFaltantesAsync(tabela.NomeTabela, cancellationToken).ConfigureAwait(false);
+		var idsFaltando = await ListarIdsFaltantesAsync(tabela, cancellationToken).ConfigureAwait(false);
 
 		int total = idsFaltando.Count;
 		int tamanhoLote = Math.Max(tabela.MaxRegister, 1);
@@ -64,7 +64,7 @@ public class FotoSyncEngine
 
 			try
 			{
-				var bloco = await _apiClient.BuscarDadosPorIdsAsync(tabela.NomeTabela, string.Join(",", lote)).ConfigureAwait(false);
+				var bloco = await _apiClient.BuscarDadosPorIdsAsync(tabela.NomeTabelaServidor, string.Join(",", lote)).ConfigureAwait(false);
 
 				if (bloco.Linhas.Count > 0)
 				{
@@ -95,11 +95,11 @@ public class FotoSyncEngine
 	/// tem que eu nao tenho nesse intervalo" via GetBlocosIDsFotos. Sequencial de proposito
 	/// (cada iteracao depende do maior ID retornado pela anterior para avancar o cursor).
 	/// </summary>
-	private async Task<List<int>> ListarIdsFaltantesAsync(string nomeTabela, CancellationToken cancellationToken)
+	private async Task<List<int>> ListarIdsFaltantesAsync(SyncTableConfig tabela, CancellationToken cancellationToken)
 	{
 		var idsFaltando = new List<int>();
 
-		int totalLocal = await _schemaManager.ContarLinhasSeExistirAsync(nomeTabela).ConfigureAwait(false);
+		int totalLocal = await _schemaManager.ContarLinhasSeExistirAsync(tabela.NomeTabela).ConfigureAwait(false);
 		int iteracoes = Math.Max(1, (int)Math.Ceiling(totalLocal / (double)TamanhoBlocoIdsLocais));
 		int primeiroId = 0;
 
@@ -107,14 +107,14 @@ public class FotoSyncEngine
 		{
 			cancellationToken.ThrowIfCancellationRequested();
 
-			var idsLocais = await _schemaManager.ListarIdsAsync(nomeTabela, primeiroId, TamanhoBlocoIdsLocais).ConfigureAwait(false);
+			var idsLocais = await _schemaManager.ListarIdsAsync(tabela.NomeTabela, primeiroId, TamanhoBlocoIdsLocais).ConfigureAwait(false);
 			primeiroId = idsLocais.Count > 0 ? idsLocais[^1] - 1 : 0;
 
 			var listaIdsLocais = idsLocais.Count > 0 ? string.Join(",", idsLocais) : "0";
 			if (i == iteracoes - 1)
 				listaIdsLocais += ",-1";
 
-			var resultado = await _apiClient.BuscarBlocoIdsFotosAsync(nomeTabela, listaIdsLocais).ConfigureAwait(false);
+			var resultado = await _apiClient.BuscarBlocoIdsFotosAsync(tabela.NomeTabelaServidor, listaIdsLocais).ConfigureAwait(false);
 
 			if (resultado.RowCount > 0 && !string.IsNullOrWhiteSpace(resultado.Ids))
 			{

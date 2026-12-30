@@ -9,7 +9,7 @@ INSERT OR IGNORE INTO AFV_PARAMETRO_SINCRONIZACAO (CodParametro, Valor) VALUES (
 INSERT OR IGNORE INTO AFV_PARAMETRO_SINCRONIZACAO (CodParametro, Valor) VALUES ('VERSAOSISTEMA_XAM', '1.0');
 INSERT OR IGNORE INTO AFV_PARAMETRO_SINCRONIZACAO (CodParametro, Valor) VALUES ('DATAULTIMAATUALIZACAO', '2000-01-01T00:00:00');
 INSERT OR IGNORE INTO AFV_PARAMETRO_SINCRONIZACAO (CodParametro, Valor) VALUES ('UPLOADURL', 'http://externo.pegada.com.br:1234/Pegada_upload/Service.svc');
-INSERT OR IGNORE INTO AFV_PARAMETRO_SINCRONIZACAO (CodParametro, Valor) VALUES ('DOWNLOADURL', 'http://externo.pegada.com.br:1234/Pegada_download/export.svc');
+INSERT OR IGNORE INTO AFV_PARAMETRO_SINCRONIZACAO (CodParametro, Valor) VALUES ('DOWNLOADURL', 'http://externo.pegada.com.br:1234/WSIpad/Export.svc');
 INSERT OR IGNORE INTO AFV_PARAMETRO_SINCRONIZACAO (CodParametro, Valor) VALUES ('NOMEPROJETO', 'Pegada');
 
 -- Marketing nao sincroniza como tabela normal - e um espelho de arquivos via FTP (ver

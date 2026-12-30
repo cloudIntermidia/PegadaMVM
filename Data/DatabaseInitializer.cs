@@ -22,6 +22,9 @@ public class DatabaseInitializer
 	private const string ScriptSegredos = "DDL/segredos.sql";
 	private const string TabelaMarcadora = "TBT_USUARIO";
 
+	private const string DownloadUrlAntiga = "http://externo.pegada.com.br:1234/Pegada_download/export.svc";
+	private const string DownloadUrlAtual = "http://externo.pegada.com.br:1234/WSIpad/Export.svc";
+
 	/// <summary>Usadas pelo cadastro e pela transmissao de cliente; o servidor cria so as que envia.</summary>
 	private static readonly (string Tabela, string Coluna, string Tipo)[] ColunasCadastroCliente =
 	[
@@ -52,6 +55,7 @@ public class DatabaseInitializer
 		}
 
 		await AtualizarSchemaAsync();
+		await MigrarServidorDownloadAsync();
 
 		if (await FileSystem.AppPackageFileExistsAsync(ScriptSegredos))
 			await ExecutarScriptAsync(ScriptSegredos);
@@ -96,6 +100,23 @@ public class DatabaseInitializer
 
 		await ExecutarScriptAsync("DDL/atualizacoes.sql");
 	}
+
+	/// <summary>
+	/// Aparelho que ainda baixa do servico antigo passa para o do Pegada. A base la e outra, entao a
+	/// proxima sincronizacao pede tudo de novo; nada e apagado, para nao perder carrinho nem cliente
+	/// ainda nao transmitido.
+	/// </summary>
+	private Task MigrarServidorDownloadAsync() => _conexao.RunInTransactionAsync(conexao =>
+	{
+		var migrou = conexao.Execute(
+			"UPDATE AFV_PARAMETRO_SINCRONIZACAO SET Valor = ? WHERE CodParametro = 'DOWNLOADURL' AND LOWER(Valor) = LOWER(?);",
+			DownloadUrlAtual, DownloadUrlAntiga) > 0;
+		if (!migrou)
+			return;
+
+		conexao.Execute("UPDATE AFV_PARAMETRO_SINCRONIZACAO SET Valor = '2000-01-01T00:00:00' WHERE CodParametro = 'DATAULTIMAATUALIZACAO';");
+		conexao.Execute("DELETE FROM TBT_SINCRONIZACAO_USUARIO;");
+	});
 
 	private async Task GarantirColunaAsync(string tabela, string coluna, string tipo)
 	{

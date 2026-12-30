@@ -19,10 +19,14 @@ namespace PegadaMVM.Services.Sync;
 /// </summary>
 public class SyncOrchestrator
 {
-	// Servidor do Pegada (GetTablesConfiguration): A = estoque da Pronta Entrega, E = demais dados,
-	// M = fotos. O PegadaMV pede "I,V,M" desde 10/12/2026 por estar apontado para o banco de teste.
-	private const string TipoTodas = "A,E,M";
-	private const string TipoExpressa = "A";
+	// Servidor do Pegada (GetTablesConfiguration), os mesmos do PegadaMV: I = estoque da Pronta Entrega,
+	// V = demais dados (views TBT_MV_*), M = fotos. "A,E" sao as tabelas do PegadaIOS, sem os niveis.
+	private const string TipoTodas = "I,V,M";
+	private const string TipoExpressa = "I";
+
+	// Sobra na configuracao do servidor: o nome passa do limite do Oracle e ela sempre da erro. A que vale e
+	// a TBT_MV_CONFIG_NIVEL_IDIOMA.
+	private const string TabelaInvalidaNoServidor = "TBT_MV_CONFIGURACAO_NIVEL_IDIOMA";
 
 	private const string FiltroTabelaFoto = "FOTO_PRODUTO";
 	private const string TabelaControleFotoExtra = "TBT_FOTO_PRODUTO_EXTRA_CONTROLE";
@@ -44,8 +48,11 @@ public class SyncOrchestrator
 	public async Task<(List<SyncTableConfig> Dados, List<SyncTableConfig> Fotos)> ObterTabelasAsync(bool expressa)
 	{
 		var todas = (await _apiClient.BuscarTabelasParaSincronizarAsync(expressa ? TipoExpressa : TipoTodas, string.Empty).ConfigureAwait(false))
+			.Where(t => !t.NomeTabela.Equals(TabelaInvalidaNoServidor, StringComparison.OrdinalIgnoreCase))
 			.OrderBy(t => t.Ordem)
 			.ToList();
+
+		todas.ForEach(t => t.AjustarNomesMV());
 
 		return (todas.Where(t => !EhFoto(t)).ToList(), todas.Where(EhFoto).ToList());
 	}

@@ -9,8 +9,13 @@ public class SyncTableConfig
 {
 	public int Id { get; set; }
 
-	/// <summary>Nome real da tabela no servidor (ex: TBT_CLIENTE).</summary>
+	private string? _nomeTabelaServidor;
+
+	/// <summary>Nome da tabela real neste aparelho (ex: TBT_CLIENTE), depois do AjustarNomesMV.</summary>
 	public string NomeTabela { get; set; } = string.Empty;
+
+	/// <summary>Nome a usar nas chamadas ao servidor (ex: TBT_MV_CLIENTE).</summary>
+	public string NomeTabelaServidor => _nomeTabelaServidor ?? NomeTabela;
 
 	/// <summary>Ordem em que as tabelas devem ser sincronizadas.</summary>
 	public int Ordem { get; set; }
@@ -29,4 +34,21 @@ public class SyncTableConfig
 	public string NomeTabelaCliente { get; set; } = string.Empty;
 
 	public int IndDelete { get; set; }
+
+	/// <summary>
+	/// No Pegada as views do MV se chamam TBT_MV_x, mas neste aparelho a tabela continua TBT_x (mesma
+	/// traducao do AjustarNomesBancoTeste, SincronizacaoAction do PegadaMV).
+	/// </summary>
+	public void AjustarNomesMV()
+	{
+		var posicao = NomeTabela.IndexOf('_');
+		if (posicao > 0 && string.Compare(NomeTabela, posicao, "_MV_", 0, 4, StringComparison.OrdinalIgnoreCase) == 0)
+		{
+			_nomeTabelaServidor = NomeTabela;
+			NomeTabela = NomeTabela.Remove(posicao, 3);
+		}
+
+		if (NomeTabelaCliente.StartsWith("MV_", StringComparison.OrdinalIgnoreCase))
+			NomeTabelaCliente = NomeTabelaCliente[3..];
+	}
 }

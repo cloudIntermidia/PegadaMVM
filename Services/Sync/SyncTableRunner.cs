@@ -36,7 +36,7 @@ public class SyncTableRunner
 		IProgress<SyncProgress>? progresso,
 		CancellationToken cancellationToken)
 	{
-		var totalEsperado = await _apiClient.BuscarContagemDaTabelaAsync(tabela.NomeTabela, 0, codUsuario, dataUltimaAtualizacao)
+		var totalEsperado = await _apiClient.BuscarContagemDaTabelaAsync(tabela.NomeTabelaServidor, 0, codUsuario, dataUltimaAtualizacao)
 			.ConfigureAwait(false);
 
 		if (totalEsperado == 0)
@@ -55,7 +55,7 @@ public class SyncTableRunner
 		{
 			cancellationToken.ThrowIfCancellationRequested();
 
-			var bloco = await _apiClient.BuscarBlocoDeDadosAsync(tabela.NomeTabela, lastId, codUsuario, dataUltimaAtualizacao)
+			var bloco = await _apiClient.BuscarBlocoDeDadosAsync(tabela.NomeTabelaServidor, lastId, codUsuario, dataUltimaAtualizacao)
 				.ConfigureAwait(false);
 
 			// Cancelada durante a espera do servidor: nao grava mais nada.
