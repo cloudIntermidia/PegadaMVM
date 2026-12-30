@@ -1,14 +1,11 @@
--- Semeia AFV_PARAMETRO_SINCRONIZACAO com os parametros reais do Pegada. URLs confirmadas
--- direto contra o backend (respondem de verdade - testado com GetCurrentDateTime/
--- GetTablesConfiguration), achadas em MobiliVendas.Core.DataBase/ALTERACOES/
--- UPDATE_AFV_PARAMETRO_SINC_PROD (repo IntermidiaXamarin, so leitura) - o DATA_INIT original
--- (Pegada.Core/DataBase/DDL/DATA_INIT, repo PegadaMV) ficou desatualizado depois dessa troca de
--- servidor, nao usar como fonte pra essas duas chaves.
+-- Semeia AFV_PARAMETRO_SINCRONIZACAO com os parametros reais do Pegada. As URLs sao as mesmas do
+-- PegadaMV (Pegada.Core/DataBase/DDL/DATA_INIT). Ao trocar uma delas, tratar tambem os aparelhos ja
+-- instalados em DatabaseInitializer.MigrarServidoresAsync.
 INSERT OR IGNORE INTO AFV_PARAMETRO_SINCRONIZACAO (CodParametro, Valor) VALUES ('CODUSUARIO', '');
 INSERT OR IGNORE INTO AFV_PARAMETRO_SINCRONIZACAO (CodParametro, Valor) VALUES ('CODINSTALACAO', '');
 INSERT OR IGNORE INTO AFV_PARAMETRO_SINCRONIZACAO (CodParametro, Valor) VALUES ('VERSAOSISTEMA_XAM', '1.0');
 INSERT OR IGNORE INTO AFV_PARAMETRO_SINCRONIZACAO (CodParametro, Valor) VALUES ('DATAULTIMAATUALIZACAO', '2000-01-01T00:00:00');
-INSERT OR IGNORE INTO AFV_PARAMETRO_SINCRONIZACAO (CodParametro, Valor) VALUES ('UPLOADURL', 'http://externo.pegada.com.br:1234/Pegada_upload/Service.svc');
+INSERT OR IGNORE INTO AFV_PARAMETRO_SINCRONIZACAO (CodParametro, Valor) VALUES ('UPLOADURL', 'http://externo.pegada.com.br:1234/WSGenerico/Service.svc');
 INSERT OR IGNORE INTO AFV_PARAMETRO_SINCRONIZACAO (CodParametro, Valor) VALUES ('DOWNLOADURL', 'http://externo.pegada.com.br:1234/WSIpad/Export.svc');
 INSERT OR IGNORE INTO AFV_PARAMETRO_SINCRONIZACAO (CodParametro, Valor) VALUES ('NOMEPROJETO', 'Pegada');
 

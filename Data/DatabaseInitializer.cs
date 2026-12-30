@@ -24,6 +24,8 @@ public class DatabaseInitializer
 
 	private const string DownloadUrlAntiga = "http://externo.pegada.com.br:1234/Pegada_download/export.svc";
 	private const string DownloadUrlAtual = "http://externo.pegada.com.br:1234/WSIpad/Export.svc";
+	private const string UploadUrlAntiga = "http://externo.pegada.com.br:1234/Pegada_upload/Service.svc";
+	private const string UploadUrlAtual = "http://externo.pegada.com.br:1234/WSGenerico/Service.svc";
 
 	/// <summary>Usadas pelo cadastro e pela transmissao de cliente; o servidor cria so as que envia.</summary>
 	private static readonly (string Tabela, string Coluna, string Tipo)[] ColunasCadastroCliente =
@@ -55,7 +57,7 @@ public class DatabaseInitializer
 		}
 
 		await AtualizarSchemaAsync();
-		await MigrarServidorDownloadAsync();
+		await MigrarServidoresAsync();
 
 		if (await FileSystem.AppPackageFileExistsAsync(ScriptSegredos))
 			await ExecutarScriptAsync(ScriptSegredos);
@@ -102,16 +104,18 @@ public class DatabaseInitializer
 	}
 
 	/// <summary>
-	/// Aparelho que ainda baixa do servico antigo passa para o do Pegada. A base la e outra, entao a
-	/// proxima sincronizacao pede tudo de novo; nada e apagado, para nao perder carrinho nem cliente
-	/// ainda nao transmitido.
+	/// Aparelho que ainda usa os servicos antigos passa para os do PegadaMV. A base do download e outra,
+	/// entao a proxima sincronizacao pede tudo de novo; nada e apagado, para nao perder carrinho nem
+	/// cliente ainda nao transmitido.
 	/// </summary>
-	private Task MigrarServidorDownloadAsync() => _conexao.RunInTransactionAsync(conexao =>
+	private Task MigrarServidoresAsync() => _conexao.RunInTransactionAsync(conexao =>
 	{
-		var migrou = conexao.Execute(
-			"UPDATE AFV_PARAMETRO_SINCRONIZACAO SET Valor = ? WHERE CodParametro = 'DOWNLOADURL' AND LOWER(Valor) = LOWER(?);",
-			DownloadUrlAtual, DownloadUrlAntiga) > 0;
-		if (!migrou)
+		bool Trocar(string codParametro, string antiga, string atual) => conexao.Execute(
+			"UPDATE AFV_PARAMETRO_SINCRONIZACAO SET Valor = ? WHERE CodParametro = ? AND LOWER(Valor) = LOWER(?);",
+			atual, codParametro, antiga) > 0;
+
+		Trocar("UPLOADURL", UploadUrlAntiga, UploadUrlAtual);
+		if (!Trocar("DOWNLOADURL", DownloadUrlAntiga, DownloadUrlAtual))
 			return;
 
 		conexao.Execute("UPDATE AFV_PARAMETRO_SINCRONIZACAO SET Valor = '2000-01-01T00:00:00' WHERE CodParametro = 'DATAULTIMAATUALIZACAO';");
