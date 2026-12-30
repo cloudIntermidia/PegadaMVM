@@ -10,7 +10,7 @@
              x:Name="RaizSelecao">
 
     <!-- Popup do botao Atendimento. Usa o MainTabsViewModel da pagina. -->
-    <AbsoluteLayout>
+    <AbsoluteLayout IgnoreSafeArea="True">
         <BoxView Color="#4D000000" AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All">
             <BoxView.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding FecharSelecaoAtendimentoCommand}" />

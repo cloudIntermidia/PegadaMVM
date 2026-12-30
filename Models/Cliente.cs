@@ -35,6 +35,11 @@ public partial class Cliente : ObservableObject
 
 	public decimal Markup { get; set; }
 
+	/// <summary>Grupo do cliente.</summary>
+	public string? RedeCliente { get; set; }
+
+	public bool TemNomeFantasia => !string.IsNullOrWhiteSpace(NomeFantasia);
+
 	public string Apelido => $"{RazaoSocial} - {CNPJ}";
 
 	public string Localidade => $"{Cidade} - {UF}";

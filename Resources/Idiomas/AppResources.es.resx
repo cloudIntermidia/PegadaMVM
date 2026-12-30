@@ -550,7 +550,7 @@ Erro:</value>
     <value>BLOQUEAR/DESBLOQUEAR</value>
   </data>
   <data name="CarrinhoBtnCopiar" xml:space="preserve">
-    <value>Copia</value>
+    <value>Copiar</value>
   </data>
   <data name="CarrinhoBtnEditar" xml:space="preserve">
     <value>Editar</value>
@@ -1393,4 +1393,153 @@ por favor conéctese a internet para buscar el stock del pedido madre.</value>
   <data name="TransmissaoMsgTipoFrete" xml:space="preserve">
     <value>Es necesario informar el tipo de flete para el pedido.</value>
   </data>
+  <data name="CarrinhoColItemCodigo" xml:space="preserve"><value>Código</value></data>
+  <data name="EnvioPedidoExcelCancelar" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="EnvioPedidoExcelEmail" xml:space="preserve"><value>E-mail</value></data>
+  <data name="EnvioPedidoExcelEnviar" xml:space="preserve"><value>Enviar</value></data>
+  <data name="EnvioPedidoExcelErro" xml:space="preserve"><value>Ocorreu um erro ao enviar o pedido</value></data>
+  <data name="EnvioPedidoExcelSomenteDigitados" xml:space="preserve"><value>Enviar somente para o(s) e-mail(s) inseridos no campo.</value></data>
+  <data name="EnvioPedidoExcelSucesso" xml:space="preserve"><value>Enviado por E-mail com sucesso</value></data>
+  <data name="EnvioPedidoExcelTexto" xml:space="preserve"><value>O(s) Pedido(s) selecionado(s) serão enviados para o e-mail cadastrado no cliente do(s) pedido(s). Caso queira adicionar outro(s) remetente(s) de e-mail, insira no campo abaixo:</value></data>
+  <data name="EnvioPedidoExcelTitulo" xml:space="preserve"><value>Envio de Pedido</value></data>
+  <data name="GlobalMsgGerandoPdf" xml:space="preserve"><value>Generando PDF...</value></data>
+  <data name="NegociosSegCadastroClientes" xml:space="preserve"><value>Clientes</value></data>
+  <data name="NegociosSegNotas" xml:space="preserve"><value>Facturas</value></data>
+  <data name="NegociosSegPedidos" xml:space="preserve"><value>Pedido</value></data>
+  <data name="NegociosSegTitulos" xml:space="preserve"><value>Facturas</value></data>
+  <data name="PedidoBtnBuscarCriticados" xml:space="preserve"><value>Buscar Criticados</value></data>
+  <data name="PedidoBtnEnviarExcelEmail" xml:space="preserve"><value>Enviar como Excel por E-mail</value></data>
+  <data name="PedidoColDescTotal" xml:space="preserve"><value>Desc.Total</value></data>
+  <data name="PedidoColMarkupAplicado" xml:space="preserve"><value>Markup Aplicado</value></data>
+  <data name="PedidoColMarkupCliente" xml:space="preserve"><value>Markup Cliente</value></data>
+  <data name="PedidoMsgAlterarCriadoPorOutroUsuario" xml:space="preserve"><value>El carrito no puede modificarse porque fue creado por el usuario {0}</value></data>
+  <data name="PedidoMsgAlterarNaoCriadoUsuarioLogado" xml:space="preserve"><value>El carrito no puede modificarse porque no fue creado por el usuario conectado.</value></data>
+  <data name="PedidoMsgCarrinhoIncompletoSincronizacao" xml:space="preserve"><value>Ocurrió un error en la sincronización, el carrito {0} está incompleto, sincronice nuevamente antes de realizar esta operación.</value></data>
+  <data name="PedidoMsgErroBuscarCarrinhoServidor" xml:space="preserve"><value>Ocurrió un error al buscar el carrito {0}, intente nuevamente. Si el problema persiste, comuníquese con soporte.</value></data>
+  <data name="PedidoMsgSituacaoServidorNaoPermiteAlterar" xml:space="preserve"><value>El carrito en el servidor tiene una situación que no permite modificarlo.</value></data>
+  <data name="PedidoPageVMMessageCarrinhoAlterado" xml:space="preserve"><value>Carrito cambiado con éxito</value></data>
+  <data name="PedidoPageVMMessageSelecionarPedidoCriticado" xml:space="preserve"><value>Debe seleccionar un pedido criticado para cambiar</value></data>
+  <data name="PedidoPageVMMessageSelecionarPedidoCriticadoPAlterrar" xml:space="preserve"><value>Debe seleccionar un pedido criticado para cambiar</value></data>
+  <data name="PedidoPageVMMessageSelecionarUmPedidoCopia" xml:space="preserve"><value>Debe seleccionar un pedido para copiar</value></data>
+  <data name="PedidoPageVMMessgeNaoEncontradosFiltros" xml:space="preserve"><value>No se encontraron pedidos para los filtros informados</value></data>
+  <data name="PedidoTela_CadasClientes_Referencias" xml:space="preserve"><value>Referencias</value></data>
+  <data name="PedidoTela_CarrinhoTB_Faturamento" xml:space="preserve"><value>facturación</value></data>
+  <data name="PedidoTela_CarrinhoTB_Tipo" xml:space="preserve"><value>Tipo</value></data>
+  <data name="PedidoTela_FiltroPedido_cadastro" xml:space="preserve"><value>Catastro</value></data>
+  <data name="PedidoTela_FiltroPedido_grupoSegment" xml:space="preserve"><value>Grupo segmento</value></data>
+  <data name="PedidoTela_FiltroPedido_ordemCompra" xml:space="preserve"><value>Ord. Compra</value></data>
+  <data name="PedidoTela_Global_Copia" xml:space="preserve"><value>Copia </value></data>
+  <data name="PedidoTela_Global_Editar" xml:space="preserve"><value>Editar</value></data>
+  <data name="PedidoTela_Global_Situacao" xml:space="preserve"><value>Situación</value></data>
+  <data name="PedidoTela_IPedidoTVC_Comissao" xml:space="preserve"><value>% comisión</value></data>
+  <data name="PedidoTela_IPedidoTVC_Cxs" xml:space="preserve"><value>Cajas</value></data>
+  <data name="PedidoTela_IPedidoTVC_Descricao" xml:space="preserve"><value>Descripción</value></data>
+  <data name="PedidoTela_IPedidoTVC_EmissaoNF" xml:space="preserve"><value>Emisión de factura</value></data>
+  <data name="PedidoTela_IPedidoTVC_Fabrica" xml:space="preserve"><value>Fabrica</value></data>
+  <data name="PedidoTela_IPedidoTVC_Item" xml:space="preserve"><value>Artículo</value></data>
+  <data name="PedidoTela_IPedidoTVC_Modelo" xml:space="preserve"><value>Modelo</value></data>
+  <data name="PedidoTela_IPedidoTVC_NF" xml:space="preserve"><value>Factura</value></data>
+  <data name="PedidoTela_IPedidoTVC_Preco" xml:space="preserve"><value>Precio</value></data>
+  <data name="PedidoTela_IPedidoTVC_PrecoLiquido" xml:space="preserve"><value>Precio neto</value></data>
+  <data name="PedidoTela_IPedidoTVC_SituacaoItem" xml:space="preserve"><value>Situación del artículo</value></data>
+  <data name="PedidoTela_IPedidoTVC_TotalCxs" xml:space="preserve"><value>Total cajas</value></data>
+  <data name="PedidoTela_IPedidoTVC_ValorTotal" xml:space="preserve"><value>Valor Total</value></data>
+  <data name="PedidoTela_IPedidoTVC_ValorTotalLiq" xml:space="preserve"><value>Valor total neto</value></data>
+  <data name="PedidoTela_Info" xml:space="preserve"><value>Info</value></data>
+  <data name="PedidoTela_InfoPedido_DiasBonif" xml:space="preserve"><value>Dias de bonificación:</value></data>
+  <data name="PedidoTela_InfoPedido_DiasFatAntec" xml:space="preserve"><value>Días de factura anticipada:</value></data>
+  <data name="PedidoTela_InfoPedido_FatAntec" xml:space="preserve"><value>Factura anticipada</value></data>
+  <data name="PedidoTela_InfoPedido_FatParc" xml:space="preserve"><value>Factura parcial</value></data>
+  <data name="PedidoTela_InfoPedido_Info" xml:space="preserve"><value>Informaciones</value></data>
+  <data name="PedidoTela_InfoPedido_Obser" xml:space="preserve"><value>Observaciones PCP:</value></data>
+  <data name="PedidoTela_InfoPedido_PedCliente" xml:space="preserve"><value>Pedido del cliente:</value></data>
+  <data name="PedidoTela_InfoPedido_Prazo" xml:space="preserve"><value>Plazo:</value></data>
+  <data name="PedidoTela_InfoPedido_PrecoLiq" xml:space="preserve"><value>Precio neto</value></data>
+  <data name="PedidoTela_InfoPedido_Redesp" xml:space="preserve"><value>Redespacho:</value></data>
+  <data name="PedidoTela_InfoPedido_Semana" xml:space="preserve"><value>Semana:</value></data>
+  <data name="PedidoTela_InfoPedido_Transp" xml:space="preserve"><value>Transportista:</value></data>
+  <data name="PedidoTela_PDFNotaFiscalVC_Numero" xml:space="preserve"><value>Numero</value></data>
+  <data name="PedidoTela_PEVC_Filtros" xml:space="preserve"><value>+ Filtros</value></data>
+  <data name="PedidoTela_PEVC_FiltrosTitle" xml:space="preserve"><value>Filtros</value></data>
+  <data name="PedidoTela_PEVC_Genero" xml:space="preserve"><value>Género</value></data>
+  <data name="PedidoTela_PEVC_Publico" xml:space="preserve"><value>Público</value></data>
+  <data name="PedidoTela_PE_Linha" xml:space="preserve"><value>Línea</value></data>
+  <data name="PedidoTela_PE_Segmento" xml:space="preserve"><value>Segmento</value></data>
+  <data name="PedidoTela_PedidoVC_Cliente" xml:space="preserve"><value>Cliente</value></data>
+  <data name="PedidoTela_PedidoVC_CondPgto" xml:space="preserve"><value>Condición de pago</value></data>
+  <data name="PedidoTela_PedidoVC_Emissao" xml:space="preserve"><value>Emisión</value></data>
+  <data name="PedidoTela_PedidoVC_Entrega" xml:space="preserve"><value>Faturamento</value></data>
+  <data name="PedidoTela_PedidoVC_Grupo" xml:space="preserve"><value>Grupo</value></data>
+  <data name="PedidoTela_PedidoVC_HABBLOQ_CLIENTE" xml:space="preserve"><value>¡Debe seleccionar un cliente o grupo de clientes para realizar la consulta!</value></data>
+  <data name="PedidoTela_PedidoVC_OrdemCompra" xml:space="preserve"><value>Ordem Compra</value></data>
+  <data name="PedidoTela_PedidoVC_PedidoAFV" xml:space="preserve"><value>Pedido AFV</value></data>
+  <data name="PedidoTela_PedidoVC_PedidoERP" xml:space="preserve"><value>Ped. ERP</value></data>
+  <data name="PedidoTela_PedidoVC_Qtd" xml:space="preserve"><value>Cantidad</value></data>
+  <data name="PedidoTela_PedidoVC_QtdPedidos" xml:space="preserve"><value>Cant Pedidos:</value></data>
+  <data name="PedidoTela_PedidoVC_QtdTotalItens" xml:space="preserve"><value>Cant Total Itens:</value></data>
+  <data name="PedidoTela_PedidoVC_QtdTotalItensFiltrados" xml:space="preserve"><value>Cant Total Itens Filtrados</value></data>
+  <data name="PedidoTela_PedidoVC_Representante" xml:space="preserve"><value>Agente</value></data>
+  <data name="PedidoTela_PedidoVC_SelecPedidoPImprimir" xml:space="preserve"><value>¡Es necesario seleccionar por lo menos un pedido para imprimir!</value></data>
+  <data name="PedidoTela_PedidoVC_Situacao" xml:space="preserve"><value>Situación</value></data>
+  <data name="PedidoTela_PedidoVC_TipoPedido" xml:space="preserve"><value>Tipo Pedido</value></data>
+  <data name="PedidoTela_PedidoVC_Total" xml:space="preserve"><value>Total</value></data>
+  <data name="PedidoTela_PedidoVC_TotalLiq" xml:space="preserve"><value>Total neto</value></data>
+  <data name="PedidoTela_PedidoVC_ValorTotal" xml:space="preserve"><value>Valor Total:</value></data>
+  <data name="PedidoTela_PedidoVC_ValorTotalItensFiltrados" xml:space="preserve"><value>Valor Total Itens Filtrados</value></data>
+  <data name="PedidoTela_PedidoVC_Vendedor" xml:space="preserve"><value>gente de ventas</value></data>
+  <data name="PedidoTela_TituloVC_BtnFim" xml:space="preserve"><value>Final</value></data>
+  <data name="PedidoTela_TituloVC_BtnInicio" xml:space="preserve"><value>Primero</value></data>
+  <data name="PedidoTela_TituloVC_lblA" xml:space="preserve"><value>à</value></data>
+  <data name="PedidoTela_TituloVC_notaFiscal" xml:space="preserve"><value>Factura</value></data>
+  <data name="SelecaoClienteBtnFim" xml:space="preserve"><value>Final</value></data>
+  <data name="SelecaoClienteBtnInicio" xml:space="preserve"><value>Primero</value></data>
+  <data name="SelecaoClienteHeaderCNPJ" xml:space="preserve"><value>NUMERO DE IMPUESTO:</value></data>
+  <data name="SelecaoClienteHeaderCidadeUF" xml:space="preserve"><value>Ciudad/Estado</value></data>
+  <data name="SelecaoClienteHeaderEndereco" xml:space="preserve"><value>Dirección</value></data>
+  <data name="SelecaoClienteLblA" xml:space="preserve"><value>à</value></data>
+  <data name="SelecaoClienteLblCadastrados" xml:space="preserve"><value>Cadastrados em:</value></data>
+  <data name="SelecaoClienteRelatorioTitulo" xml:space="preserve"><value>Informe Clientes</value></data>
+  <data name="SelecaoClienteRelatorioTotal" xml:space="preserve"><value>Total</value></data>
+  <data name="SelecaoClienteTitulo" xml:space="preserve"><value>Selección del cliente</value></data>
+  <data name="TitulosHeaderRazaoSocial" xml:space="preserve"><value>Nombre Legal</value></data>
+  <data name="GlobalMsgCarregandoDados" xml:space="preserve"><value>Cargando datos</value></data>
+  <data name="NegocioTitulosBtnClietne" xml:space="preserve"><value>Cliente</value></data>
+  <data name="NegocioTitulosBtnPortador" xml:space="preserve"><value>Emisor</value></data>
+  <data name="NegocioTitulosBtnSituacao" xml:space="preserve"><value>Situación</value></data>
+  <data name="NegocioTitulosBtnTipoDocumento" xml:space="preserve"><value>Tipo de Documento</value></data>
+  <data name="NegocioTitulosBtnVendedor" xml:space="preserve"><value>Usuario</value></data>
+  <data name="NegociosTitulosBtnConsultar" xml:space="preserve"><value>Consultar</value></data>
+  <data name="NegociosTitulosEntrNumero" xml:space="preserve"><value>Numero</value></data>
+  <data name="NegociosTitulosEntryNotaFiscal" xml:space="preserve"><value>Factura</value></data>
+  <data name="NegociosTitulosLblCheckBoxData" xml:space="preserve"><value>Fecha de validez</value></data>
+  <data name="NegociosTitulosLblCheckBoxEmi" xml:space="preserve"><value>Emisión</value></data>
+  <data name="TitulosFooterAVencer" xml:space="preserve"><value>Valor a vencer:</value></data>
+  <data name="TitulosFooterEmAberto" xml:space="preserve"><value>Total em aberto:</value></data>
+  <data name="TitulosFooterLiquidado" xml:space="preserve"><value>Total liquidado:</value></data>
+  <data name="TitulosFooterQtdTotal" xml:space="preserve"><value>Cantidad total:</value></data>
+  <data name="TitulosFooterValorTotal" xml:space="preserve"><value>Valor total:</value></data>
+  <data name="TitulosFooterVencido" xml:space="preserve"><value>Valor vencido:</value></data>
+  <data name="TitulosHeaderDias" xml:space="preserve"><value>Días</value></data>
+  <data name="TitulosHeaderDtEmissao" xml:space="preserve"><value>Fecha de emisión</value></data>
+  <data name="TitulosHeaderDtPagto" xml:space="preserve"><value>Fecha de pago</value></data>
+  <data name="TitulosHeaderDtVenc" xml:space="preserve"><value>Fecha de validez</value></data>
+  <data name="TitulosHeaderNotaFiscal" xml:space="preserve"><value>Factura</value></data>
+  <data name="TitulosHeaderNumero" xml:space="preserve"><value>Numero</value></data>
+  <data name="TitulosHeaderPortador" xml:space="preserve"><value>Emisor</value></data>
+  <data name="TitulosHeaderValorSaldo" xml:space="preserve"><value>Saldo</value></data>
+  <data name="TitulosSituacaoAberto" xml:space="preserve"><value>Abierto</value></data>
+  <data name="NegocioPedidoEntryPedido" xml:space="preserve"><value>Pedido</value></data>
+  <data name="NotasBtnVerTitulos" xml:space="preserve"><value>Ver Facturas</value></data>
+  <data name="NotasFooterQtdTotal" xml:space="preserve"><value>Cantidad total:</value></data>
+  <data name="NotasHeaderDataEmissao" xml:space="preserve"><value>Emisión</value></data>
+  <data name="NotasHeaderEmpresa" xml:space="preserve"><value>Empresa</value></data>
+  <data name="NotasHeaderFilial" xml:space="preserve"><value>Rama</value></data>
+  <data name="NotasHeaderQtd" xml:space="preserve"><value>Ctd</value></data>
+  <data name="NotasHeaderSerie" xml:space="preserve"><value>Serie</value></data>
+  <data name="NotasHeaderValor" xml:space="preserve"><value>Valor</value></data>
+  <data name="NotasLblEncontradas" xml:space="preserve"><value>factura(s) encontrada(s)</value></data>
+  <data name="NotasMsgSelecioneNota" xml:space="preserve"><value>¡Es necesario seleccionar una factura!</value></data>
+  <data name="NotasMsgSemNotaImpressao" xml:space="preserve"><value>Es necesario tener al menos una factura para imprimir.</value></data>
+  <data name="PedidoTela_NotaFiscalTVC_PeriodoEmissao" xml:space="preserve"><value>Emisión</value></data>
+  <data name="PedidoTela_PedidoVC_Retor_Consulta" xml:space="preserve"><value>¡No se encontraron registros para la consulta realizada!</value></data>
 </root>

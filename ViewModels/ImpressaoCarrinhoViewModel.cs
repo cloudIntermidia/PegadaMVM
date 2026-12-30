@@ -18,7 +18,7 @@ public partial class ImpressaoCarrinhoViewModel(RelatorioPedidoService relatorio
 	[ObservableProperty]
 	private string? emails = carrinhos[0].Email;
 
-	public string Codigos { get; } = string.Join(" , ", carrinhos.Select(c => c.CodCarrinho));
+	public string Codigos { get; } = string.Join(" , ", carrinhos.Select(c => c is Pedido pedido ? pedido.Numero : c.CodCarrinho));
 
 	public string TextoBotao => Traducao.Instancia[PorEmail ? "CarrinhoImpressaoBtnEnviar" : "CarrinhoImpressaoBtnImprimir"];
 

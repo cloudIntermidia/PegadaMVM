@@ -1,0 +1,1 @@
+SELECT Login FROM TBT_USUARIO WHERE CodUsuario = @CodUsuario LIMIT 1;

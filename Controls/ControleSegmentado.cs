@@ -6,6 +6,7 @@ public class ControleSegmentado : Border, IEscalavel
 	private readonly Grid _linha = new();
 	private readonly List<Border> _abas = [];
 	private double _fator = 1;
+	private bool _cinza;
 
 	/// <summary>Posicao da aba tocada, a partir de zero. Nao dispara ao tocar na que ja esta escolhida.</summary>
 	public event Action<int>? AbaSelecionada;
@@ -20,6 +21,19 @@ public class ControleSegmentado : Border, IEscalavel
 	}
 
 	public int Selecionado { get; private set; }
+
+	/// <summary>Visual da aba Negocio: fundo cinza, texto preto sem negrito e uma linha entre as abas nao escolhidas.</summary>
+	public bool Cinza
+	{
+		get => _cinza;
+		set
+		{
+			_cinza = value;
+			BackgroundColor = Color.FromArgb(value ? "#C7C7C8" : "#EAEAEA");
+			Stroke = Color.FromArgb(value ? "#C5C5C6" : "#DCDCDC");
+			Atualizar();
+		}
+	}
 
 	public void DefinirAbas(params string[] textos)
 	{
@@ -50,6 +64,8 @@ public class ControleSegmentado : Border, IEscalavel
 
 			_abas.Add(aba);
 			_linha.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+			if (_cinza && indice > 0)
+				_linha.Add(new BoxView { Color = Color.FromArgb("#B9B9BC"), WidthRequest = 1, HorizontalOptions = LayoutOptions.Start, Margin = new Thickness(0, 5) }, indice);
 			_linha.Add(aba, indice);
 		}
 
@@ -62,7 +78,7 @@ public class ControleSegmentado : Border, IEscalavel
 		Atualizar();
 	}
 
-	private void Selecionar(int indice)
+	public void Selecionar(int indice)
 	{
 		if (indice == Selecionado)
 			return;
@@ -80,9 +96,12 @@ public class ControleSegmentado : Border, IEscalavel
 			_abas[i].BackgroundColor = ativa ? Colors.White : Colors.Transparent;
 
 			var texto = (Label)_abas[i].Content!;
-			texto.TextColor = ativa ? Colors.Black : Color.FromArgb("#555555");
-			texto.FontAttributes = ativa ? FontAttributes.Bold : FontAttributes.None;
+			texto.TextColor = ativa || _cinza ? Colors.Black : Color.FromArgb("#555555");
+			texto.FontAttributes = ativa && !_cinza ? FontAttributes.Bold : FontAttributes.None;
 			texto.FontSize = 13 * _fator;
 		}
+
+		foreach (var divisoria in _linha.Children.OfType<BoxView>())
+			divisoria.IsVisible = Grid.GetColumn(divisoria) - Selecionado is not (0 or 1);
 	}
 }

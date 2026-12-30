@@ -33,7 +33,7 @@ public partial class MainTabsViewModel : BaseViewModel
 	private readonly CatalogoView _catalogoView;
 	private readonly CarrinhoView _carrinhoView;
 	private readonly ComunicacaoView _comunicacaoView;
-	private readonly NegocioView _negocioView = new();
+	private readonly NegocioView _negocioView;
 	private readonly ProntaEntregaView _prontaEntregaView;
 	private readonly MaisView _maisView = new();
 
@@ -126,8 +126,9 @@ public partial class MainTabsViewModel : BaseViewModel
 	[GeneratedRegex(@"\s+")]
 	private static partial Regex EspacosRepetidos();
 
-	public MainTabsViewModel(SessaoService sessaoService, ParametroSincronizacaoStore parametros, IServiceProvider serviceProvider, ConteudoNavegacaoService navegacaoConteudoService, AtendimentoService atendimentoService, CarrinhoService carrinhoService, CabecalhoService cabecalhoService, CatalogoView catalogoView, ComunicacaoView comunicacaoView, ProntaEntregaView prontaEntregaView, CarrinhoView carrinhoView)
+	public MainTabsViewModel(SessaoService sessaoService, ParametroSincronizacaoStore parametros, IServiceProvider serviceProvider, ConteudoNavegacaoService navegacaoConteudoService, AtendimentoService atendimentoService, CarrinhoService carrinhoService, CabecalhoService cabecalhoService, CatalogoView catalogoView, ComunicacaoView comunicacaoView, ProntaEntregaView prontaEntregaView, CarrinhoView carrinhoView, NegocioView negocioView)
 	{
+		_negocioView = negocioView;
 		_carrinhoView = carrinhoView;
 		_prontaEntregaView = prontaEntregaView;
 		_comunicacaoView = comunicacaoView;
@@ -414,6 +415,8 @@ public partial class MainTabsViewModel : BaseViewModel
 		{
 			var sincronizacaoPage = _serviceProvider.GetRequiredService<SincronizacaoPage>();
 			await PaginaAtual.Navigation.PushModalAsync(sincronizacaoPage);
+			// Os pedidos mostrados podem mudar com a carga.
+			_negocioView.Recomecar();
 		}
 	}
 

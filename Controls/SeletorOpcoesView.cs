@@ -147,7 +147,7 @@ public class SeletorOpcoesView : ContentView
 			origem.Y + area.Height - campo.Y + folga);
 	}
 
-	private static Point PosicaoNaTela(VisualElement elemento)
+	public static Point PosicaoNaTela(VisualElement elemento)
 	{
 		var posicao = Point.Zero;
 		for (Element? e = elemento; e is VisualElement v; e = e.Parent)

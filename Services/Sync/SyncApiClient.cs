@@ -181,6 +181,33 @@ public class SyncApiClient
 	/// <summary>Pede ao servidor a planilha do catalogo por e-mail.</summary>
 	public Task<RetornoEnvio> EnviarCatalogoPlanilhaAsync(string urlEnvio, string json) => EnviarUmaVezAsync($"{urlEnvio}/PutCatalogoExcel", json);
 
+	/// <summary>Pede ao servidor a planilha dos pedidos por e-mail. O endereco e o completo da operacao.</summary>
+	public Task<RetornoEnvio> EnviarPedidoPlanilhaAsync(string url, string json) => EnviarUmaVezAsync(url, json);
+
+	/// <summary>Carrinho como esta no servidor, com Itens e Grades (GetCarrinhoNoServidor). Null se ele nao o devolver.</summary>
+	public async Task<JsonElement?> BuscarCarrinhoNoServidorAsync(string urlEnvio, string codCarrinho, int codUsuario)
+	{
+		var corpo = Compactar(JsonSerializer.Serialize(new { Usuario = (object?)null, Carrinho = new { CodCarrinho = codCarrinho, CodUsuario = codUsuario } }));
+		using var conteudo = new ByteArrayContent(Encoding.UTF8.GetBytes(corpo));
+		using var resposta = await _httpClient.PostAsync($"{urlEnvio}/GetCarrinhoNoServidor", conteudo);
+		var texto = await resposta.Content.ReadAsStringAsync();
+
+		// O servidor as vezes emenda uma pagina de erro depois do JSON.
+		var html = texto.IndexOf("<html>", StringComparison.OrdinalIgnoreCase);
+		if (html >= 0)
+			texto = texto[..html];
+
+		try
+		{
+			using var documento = JsonDocument.Parse(texto);
+			return documento.RootElement.ValueKind == JsonValueKind.Object ? documento.RootElement.Clone() : null;
+		}
+		catch (JsonException)
+		{
+			return null;
+		}
+	}
+
 	/// <summary>
 	/// Sem nova tentativa: se a resposta se perder depois de o servidor gravar, repetir duplicaria o envio. O
 	/// corpo vai sem Content-Type, como o PegadaMV manda.

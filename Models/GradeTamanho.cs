@@ -11,6 +11,9 @@ public partial class GradeTamanho : ObservableObject
 
 	public string CodGrade { get; set; } = string.Empty;
 
+	/// <summary>Posicao do tamanho no item do pedido.</summary>
+	public string? Sequencia { get; set; }
+
 	/// <summary>Tamanho no pais do cliente.</summary>
 	public string? Descricao { get; set; }
 

@@ -146,6 +146,9 @@ public partial class ItemCarrinho : ObservableObject
 public static class FormatoCarrinho
 {
 	public static readonly System.Globalization.CultureInfo PtBr = System.Globalization.CultureInfo.GetCultureInfo("pt-BR");
+
+	/// <summary>"R$ 1.234,56", sem arredondar; zero fica em branco.</summary>
+	public static string Moeda(decimal valor) => valor == 0 ? string.Empty : (Math.Truncate(valor * 100) / 100).ToString("C", PtBr);
 }
 
 /// <summary>TBT_ITEM_CARRINHO_DESC.</summary>

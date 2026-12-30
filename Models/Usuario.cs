@@ -25,6 +25,10 @@ public class Usuario
 
 	public int IndAtivo { get; set; }
 
+	/// <summary>Quem controla comissao nao ve a coluna de comissao dos pedidos.</summary>
+	public bool IndControleComissao { get; set; }
+
+
 	public string? CodTabelaPreco { get; set; }
 
 	public string? CodMarca { get; set; }

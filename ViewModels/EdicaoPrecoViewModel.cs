@@ -21,6 +21,15 @@ public class DescontosItem
 			.ToList();
 	}
 
+	/// <summary>Pedido do ERP: os percentuais do proprio item, sem o nivel 5; o total e a soma.</summary>
+	public DescontosItem(IReadOnlyList<decimal> percentuais)
+	{
+		Valores = Enumerable.Range(0, 5)
+			.Select(i => percentuais.ElementAtOrDefault(i).ToString("0.##", FormatoCarrinho.PtBr))
+			.Append(percentuais.Sum().ToString("N2", FormatoCarrinho.PtBr))
+			.ToList();
+	}
+
 	/// <summary>Financeiro, niveis 2 a 5 e total.</summary>
 	public IReadOnlyList<string> Valores { get; }
 }

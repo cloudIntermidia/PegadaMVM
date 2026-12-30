@@ -12,9 +12,11 @@
     <!--
         Raiz da area logada: cabecalho e tab bar ficam fixos aqui, so o conteudo do meio
         troca conforme a aba selecionada (ver MainTabsViewModel.SelecionarTabCommand). Os
-        popups do cabecalho cobrem a tela inteira, inclusive ele (Grid.RowSpan).
+        popups do cabecalho cobrem a tela inteira, inclusive ele (Grid.RowSpan). O azul do cabecalho
+        passa por tras do relogio, como no PegadaMV (IgnoreSafeArea aqui e nos layouts da borda).
     -->
     <Grid x:Name="Quadro"
+          IgnoreSafeArea="True"
           RowDefinitions="Auto,*,70"
           HorizontalOptions="Fill"
           VerticalOptions="Fill">

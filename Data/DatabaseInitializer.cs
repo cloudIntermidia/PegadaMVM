@@ -71,6 +71,10 @@ public class DatabaseInitializer
 		await GarantirColunaAsync("TBT_ITEM_PRONTA_ENTREGA", "IndEstoqueAvulso", "INT");
 		await GarantirColunaAsync("SYNC_ITEM_PRONTA_ENTREGA", "IndEstoqueAvulso", "INT");
 
+		// Esconde a comissao dos itens do pedido; os bancos antigos nao tem.
+		await GarantirColunaAsync("TBT_USUARIO", "IndControleComissao", "INT");
+		await GarantirColunaAsync("SYNC_USUARIO", "IndControleComissao", "INT");
+
 		// Usada na lista de prepostos; o servidor pode nao enviar.
 		await GarantirColunaAsync("TBT_MARCA_CLIENTE", "IndAtivo", "INT");
 		await GarantirColunaAsync("SYNC_MARCA_CLIENTE", "IndAtivo", "INT");

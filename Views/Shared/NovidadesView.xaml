@@ -8,7 +8,7 @@
              x:DataType="viewmodels:MainTabsViewModel">
 
     <!-- Popup de novidades: fontes e margens acompanham a largura do card (code-behind). -->
-    <AbsoluteLayout>
+    <AbsoluteLayout IgnoreSafeArea="True">
         <BoxView Color="#80000000" AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All">
             <BoxView.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding FecharNovidadesCommand}" />

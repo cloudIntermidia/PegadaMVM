@@ -32,6 +32,18 @@ public static class CnpjHelper
 		return mascarado.ToString();
 	}
 
+	/// <summary>CNPJ ou CPF com a mascara; outro tamanho sai como veio.</summary>
+	public static string Formatar(string? documento)
+	{
+		if (string.IsNullOrWhiteSpace(documento))
+			return string.Empty;
+		if (Limpar(documento).Length == Tamanho)
+			return Mascarar(documento);
+
+		var digitos = string.Concat(documento.Where(char.IsAsciiDigit));
+		return digitos.Length == 11 ? $"{digitos[..3]}.{digitos[3..6]}.{digitos[6..9]}-{digitos[9..]}" : documento;
+	}
+
 	public static bool Validar(string? cnpj)
 	{
 		var limpo = Limpar(cnpj);

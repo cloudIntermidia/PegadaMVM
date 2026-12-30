@@ -54,7 +54,8 @@ public class ClienteService
 	/// Clientes da carteira do usuario; o gerente, ou qualquer um com a feira liberada
 	/// (LIBERACLIENTEFEIRA), ve todos. A pesquisa por texto e feita na tela, sobre esta lista.
 	/// </summary>
-	public async Task<List<Cliente>> BuscarClientesAsync(Usuario usuario, string? uf, string? cidade, string? situacao, string? classeRisco, string? status)
+	public async Task<List<Cliente>> BuscarClientesAsync(Usuario usuario, string? uf, string? cidade, string? situacao, string? classeRisco, string? status,
+		string? codGrupoCliente = null, DateTime? cadastroInicial = null, DateTime? cadastroFinal = null)
 	{
 		var conexao = await _databaseService.ObterConexaoAsync();
 
@@ -69,6 +70,9 @@ public class ClienteService
 			Situacao = situacao ?? "-1",
 			ClasseRisco = classeRisco ?? "-1",
 			Status = status ?? "-1",
+			CodGrupoCliente = codGrupoCliente ?? "-1",
+			CadastroInicial = cadastroInicial?.ToString("yyyy-MM-ddT00:00:00"),
+			CadastroFinal = cadastroFinal?.ToString("yyyy-MM-ddT00:00:00"),
 		}, veTodos ? TodosClientes : SomenteCarteira);
 
 		return await conexao.QueryAsync<Cliente>(sql, parametros);

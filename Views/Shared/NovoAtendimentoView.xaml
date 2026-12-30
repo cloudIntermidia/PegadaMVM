@@ -33,7 +33,7 @@
         </Style>
     </ContentView.Resources>
 
-    <Grid x:Name="Raiz" BackgroundColor="#80000000">
+    <Grid x:Name="Raiz" IgnoreSafeArea="True" BackgroundColor="#80000000">
 
         <Border BackgroundColor="LightGray" Stroke="#DADADA" StrokeShape="RoundRectangle 15" Padding="0"
                 MaximumWidthRequest="900" MaximumHeightRequest="750" WidthRequest="900" HeightRequest="750" HorizontalOptions="Center" VerticalOptions="Center">

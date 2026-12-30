@@ -8,7 +8,7 @@
 
     <!-- Cabecalho do PegadaMV. LayoutBounds e FontSize sao os da tela de 1024 pontos; o code-behind os
          multiplica pela largura real. Usa o MainTabsViewModel da pagina. -->
-    <AbsoluteLayout x:Name="Quadro" BackgroundColor="#1C3F84">
+    <AbsoluteLayout x:Name="Quadro" IgnoreSafeArea="True" BackgroundColor="#1C3F84">
         <AbsoluteLayout.Resources>
             <Style TargetType="Label">
                 <Setter Property="TextColor" Value="White" />
@@ -41,7 +41,7 @@
         </Image>
 
         <Image x:Name="BotaoAtendimento" AbsoluteLayout.LayoutBounds="698.5,0,125,39" Source="{Binding ImagemAtendimento}" Aspect="AspectFit" />
-        <Label AbsoluteLayout.LayoutBounds="670,39,182,15" Text="{Binding NomeAtendimento}" HorizontalTextAlignment="Center" />
+        <Label AbsoluteLayout.LayoutBounds="670,33,182,15" Text="{Binding NomeAtendimento}" HorizontalTextAlignment="Center" />
         <!-- Area de toque: o botao e o nome juntos -->
         <Grid AbsoluteLayout.LayoutBounds="665,0,192,54" BackgroundColor="Transparent">
             <Grid.GestureRecognizers>

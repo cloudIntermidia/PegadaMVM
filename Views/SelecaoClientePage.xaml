@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
+             xmlns:models="clr-namespace:PegadaMVM.Models"
+             xmlns:controls="clr-namespace:PegadaMVM.Controls"
+             xmlns:shared="clr-namespace:PegadaMVM.Views.Shared"
+             xmlns:idiomas="clr-namespace:PegadaMVM.Idiomas"
+             ios:Page.ModalPresentationStyle="OverFullScreen"
+             x:Class="PegadaMVM.Views.SelecaoClientePage"
+             x:DataType="viewmodels:SelecaoClienteViewModel"
+             BackgroundColor="#59000000">
+
+    <ContentPage.Resources>
+        <Style x:Key="BotaoFiltro" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="#F7F7F7" />
+            <Setter Property="Stroke" Value="#E0E0E0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 5" />
+            <Setter Property="Padding" Value="6" />
+        </Style>
+        <Style x:Key="BotaoLink" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="TextColor" Value="#007AFF" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="Padding" Value="0" />
+        </Style>
+        <Style x:Key="TextoLinha" TargetType="Label">
+            <Setter Property="TextColor" Value="Black" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="LineBreakMode" Value="TailTruncation" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+            <Style.Triggers>
+                <DataTrigger TargetType="Label" Binding="{Binding Liberado, x:DataType='models:Cliente'}" Value="False">
+                    <Setter Property="TextColor" Value="Red" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="0.06*,0.88*,0.06*" ColumnDefinitions="0.07*,0.86*,0.07*">
+        <BoxView Grid.RowSpan="3" Grid.ColumnSpan="3" Color="Transparent">
+            <BoxView.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CancelarCommand}" />
+            </BoxView.GestureRecognizers>
+        </BoxView>
+
+        <Grid Grid.Row="1" Grid.Column="1" BackgroundColor="#F2F2F7" RowDefinitions="60,135,60,*,60">
+            <Grid BackgroundColor="#E5E5EA" Padding="20,0" ColumnDefinitions="120,*,120">
+                <Button Grid.Column="0" Text="{idiomas:Traduzir CarrinhoBtnCancelar}" TextTransform="Uppercase" Command="{Binding CancelarCommand}" Style="{StaticResource BotaoLink}" HorizontalOptions="Start" />
+                <Label Grid.Column="1" Text="{idiomas:Traduzir SelecaoClienteTitulo}" FontSize="20" FontAttributes="Bold" TextColor="Black" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                <Button Grid.Column="2" Text="OK" Command="{Binding ConfirmarCommand}" Style="{StaticResource BotaoLink}" HorizontalOptions="End" />
+            </Grid>
+
+            <Grid Grid.Row="1" BackgroundColor="#CBCBCB" Padding="15,10" ColumnSpacing="10" RowSpacing="10" ColumnDefinitions="*,*,*,1.5*" RowDefinitions="55,55">
+                <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource BotaoFiltro}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AbrirUfCommand}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                            <Label Text="{idiomas:Traduzir SelecaoClienteHeaderUF}" FontSize="13" TextColor="Black" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding Uf.Descricao}" FontSize="12" TextColor="Black" HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
+                        </VerticalStackLayout>
+                    </Border>
+                <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource BotaoFiltro}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AbrirCidadeCommand}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                            <Label Text="{idiomas:Traduzir SelecaoClienteHeaderCidade}" FontSize="13" TextColor="Black" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding Cidade.Descricao}" FontSize="12" TextColor="Black" HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
+                        </VerticalStackLayout>
+                    </Border>
+                <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource BotaoFiltro}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AbrirSituacaoCommand}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                            <Label Text="{idiomas:Traduzir CarrinhoHeaderSituacao}" FontSize="13" TextColor="Black" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding Situacao.Descricao}" FontSize="12" TextColor="Black" HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
+                        </VerticalStackLayout>
+                    </Border>
+                <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource BotaoFiltro}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AbrirClasseRiscoCommand}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                            <Label Text="{idiomas:Traduzir SelecaoClienteHeaderClasseRisco}" FontSize="13" TextColor="Black" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding ClasseRisco.Descricao}" FontSize="12" TextColor="Black" HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
+                        </VerticalStackLayout>
+                    </Border>
+                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource BotaoFiltro}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AbrirStatusCommand}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                            <Label Text="{idiomas:Traduzir SelecaoClienteHeaderStatus}" FontSize="13" TextColor="Black" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding Status.Descricao}" FontSize="12" TextColor="Black" HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
+                        </VerticalStackLayout>
+                    </Border>
+                <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource BotaoFiltro}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AbrirGrupoCommand}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                            <Label Text="{idiomas:Traduzir SelecaoClienteHeaderGrupo}" FontSize="13" TextColor="Black" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding Grupo.Descricao}" FontSize="12" TextColor="Black" HorizontalTextAlignment="Center" LineBreakMode="TailTruncation" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="3" Grid.RowSpan="2" BackgroundColor="#F7F7F7" Stroke="#C7C7CC" StrokeShape="RoundRectangle 8" Padding="10,6">
+                        <VerticalStackLayout Spacing="3">
+                            <Label Text="{idiomas:Traduzir SelecaoClienteLblCadastrados}" FontSize="16" FontAttributes="Bold" TextColor="Black" HorizontalTextAlignment="Center" />
+                            <Grid ColumnDefinitions="*,30,*" ColumnSpacing="6">
+                                <Border x:Name="CampoInicio" Grid.Column="0" BackgroundColor="White" StrokeThickness="0" HeightRequest="35">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="AoTocarInicio" />
+                                    </Border.GestureRecognizers>
+                                    <Label Text="{Binding TextoInicio}" FontSize="16" TextColor="{Binding CorInicio}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"></Label>
+                                </Border>
+                                <Label Grid.Column="1" Text="{idiomas:Traduzir SelecaoClienteLblA}" FontSize="16" TextColor="Black" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                <Border x:Name="CampoFim" Grid.Column="2" BackgroundColor="White" StrokeThickness="0" HeightRequest="35">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="AoTocarFim" />
+                                    </Border.GestureRecognizers>
+                                    <Label Text="{Binding TextoFim}" FontSize="16" TextColor="{Binding CorFim}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"></Label>
+                                </Border>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+            </Grid>
+
+            <Grid Grid.Row="2" BackgroundColor="#CBCBCB" Padding="15,0,15,10">
+                <Border BackgroundColor="#E5E5EA" Stroke="#D1D1D6" StrokeShape="RoundRectangle 10" Padding="10,0">
+                    <controls:EntrySemBorda Text="{Binding Pesquisa}" Placeholder="{idiomas:Traduzir SelecaoClientePlaceholderPesquisa}" FontSize="18" TextColor="Black" PlaceholderColor="#A0A0A5"
+                                            ReturnType="Search" IsTextPredictionEnabled="False" IsSpellCheckEnabled="False" />
+                </Border>
+            </Grid>
+
+            <CollectionView Grid.Row="3" ItemsSource="{Binding Clientes}" SelectionMode="None" ItemSizingStrategy="MeasureFirstItem" BackgroundColor="White" Margin="20,0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Cliente">
+                        <Grid HeightRequest="72" BackgroundColor="White" ColumnDefinitions="*,Auto,36" RowDefinitions="*,0.5">
+                            <Grid.Triggers>
+                                <DataTrigger TargetType="Grid" Binding="{Binding Selecionado}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="LightGray" />
+                                </DataTrigger>
+                            </Grid.Triggers>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="AoTocarCliente" />
+                            </Grid.GestureRecognizers>
+                            <VerticalStackLayout Grid.ColumnSpan="3" Margin="6,4,0,0">
+                                <Grid ColumnDefinitions="*,Auto,41" HeightRequest="20">
+                                    <Label Text="{Binding Apelido}" FontSize="14" FontAttributes="Bold" Style="{StaticResource TextoLinha}" />
+                                    <Label Grid.Column="1" Text="{Binding CodPessoaCliente}" FontSize="13" Style="{StaticResource TextoLinha}" />
+                                    <Image Grid.Column="2" Source="icon_info.png" WidthRequest="20" HeightRequest="20" HorizontalOptions="End" Margin="0,0,5,0">
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="AoTocarInfo" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+                                </Grid>
+                                <Label Text="{Binding NomeFantasia}" IsVisible="{Binding TemNomeFantasia}" FontSize="14" FontAttributes="Bold" HeightRequest="20" Margin="0,2,0,-2" Style="{StaticResource TextoLinha}" />
+                                <Grid ColumnDefinitions="*,Auto,41" HeightRequest="16" Margin="0,4,0,0">
+                                    <Label Text="{Binding EnderecoPrincipalCompleto}" Margin="0,0,10,0" Style="{StaticResource TextoLinha}" />
+                                    <Label Grid.Column="1" Text="{Binding Cidade}" Style="{StaticResource TextoLinha}" />
+                                    <Label Grid.Column="2" Text="{Binding UF}" HorizontalTextAlignment="Center" Margin="11,0,0,0" Style="{StaticResource TextoLinha}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                            <BoxView Grid.Row="1" Grid.ColumnSpan="3" Color="Black" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Grid Grid.Row="4" BackgroundColor="White" Padding="30,0" ColumnDefinitions="*,*,*">
+                <Button Grid.Column="0" Text="{idiomas:Traduzir PedidoTela_Global_Limpar}" Command="{Binding LimparCommand}" Style="{StaticResource BotaoLink}" HorizontalOptions="Center" />
+                <Button Grid.Column="1" Text="{idiomas:Traduzir CarrinhoBtnImprimir}" TextTransform="Uppercase" Command="{Binding ImprimirCommand}" Style="{StaticResource BotaoLink}" HorizontalOptions="Center" />
+                <Button Grid.Column="2" Text="{idiomas:Traduzir SelecaoClienteBtnNovoCliente}" Command="{Binding NovoClienteCommand}" Style="{StaticResource BotaoLink}" HorizontalOptions="Center" />
+            </Grid>
+        </Grid>
+
+        <shared:InfoClienteView Grid.RowSpan="3" Grid.ColumnSpan="3" Info="{Binding Info}" FecharCommand="{Binding FecharInfoCommand}" />
+        <controls:EsperaView Grid.RowSpan="3" Grid.ColumnSpan="3" BindingContext="{Binding Espera}" />
+    </Grid>
+
+</ContentPage>

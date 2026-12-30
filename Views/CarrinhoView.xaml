@@ -9,26 +9,26 @@
              BackgroundColor="White">
 
     <!-- CarrinhoPage do PegadaMV: carrinhos, botoes do carrinho, itens e, embaixo, botoes do item, grade e foto. As duas
-         tabelas e a grade sao montadas no code-behind, ja na escala do iPad. -->
+         tabelas, a grade e as medidas ficam no code-behind, ja na escala do iPad. -->
     <ContentView.Resources>
         <Style x:Key="BotaoCarrinho" TargetType="Button">
             <Setter Property="BackgroundColor" Value="Black" />
             <Setter Property="TextColor" Value="White" />
-            <Setter Property="FontAttributes" Value="Bold" />
-            <Setter Property="CornerRadius" Value="3" />
-            <Setter Property="Padding" Value="8,0" />
+            <Setter Property="FontFamily" Value="RobotoRegular" />
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Padding" Value="0" />
             <Setter Property="LineBreakMode" Value="WordWrap" />
             <Setter Property="MinimumHeightRequest" Value="0" />
         </Style>
     </ContentView.Resources>
 
     <Grid>
-        <Grid x:Name="Corpo" RowDefinitions="*,Auto,1.3*,Auto">
+        <Grid x:Name="Corpo" RowDefinitions="0.98*,Auto,*,Auto">
             <ContentView x:Name="AreaCarrinhos" />
 
-            <Grid Grid.Row="1" x:Name="BotoesCarrinho" ColumnDefinitions="*,*,*,*,*,*,*" ColumnSpacing="11" Padding="5" Margin="10,0">
+            <Grid Grid.Row="1" x:Name="BotoesCarrinho" ColumnDefinitions="*,*,*,*,*,*,*">
                 <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir CarrinhoBtnCopiar}" Command="{Binding CopiarCommand}" IsVisible="{Binding Acoes.Copiar}" />
-                <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir PedidoTela_Global_VerCritica}" Command="{Binding VerCriticaCommand}" IsVisible="{Binding Acoes.VerCritica}" />
+                <Button Style="{StaticResource BotaoCarrinho}" x:Name="BotaoVerCritica" Command="{Binding VerCriticaCommand}" IsVisible="{Binding Acoes.VerCritica}" />
                 <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir CarrinhoBtnFechamento}" Command="{Binding FecharCommand}" IsVisible="{Binding Acoes.Fechamento}" />
                 <Button Style="{StaticResource BotaoCarrinho}" Text="{Binding Acoes.TextoTransmitir}" Command="{Binding TransmitirCommand}" IsVisible="{Binding Acoes.Transmitir}" />
                 <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir CarrinhoBtnCancelar}" Command="{Binding CancelarCommand}" IsVisible="{Binding Acoes.Cancelar}" />
@@ -38,23 +38,25 @@
 
             <ContentView Grid.Row="2" x:Name="AreaItens" />
 
-            <Grid Grid.Row="3" x:Name="Rodape" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="20" Padding="20,5">
-                <VerticalStackLayout x:Name="BotoesItem" VerticalOptions="End" Spacing="10">
-                    <HorizontalStackLayout Spacing="6">
+            <Grid Grid.Row="3" x:Name="Rodape" ColumnDefinitions="Auto,*,Auto">
+                <VerticalStackLayout x:Name="BotoesItem" VerticalOptions="End">
+                    <HorizontalStackLayout>
                         <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir CarrinhoBtnEditarPrecoLiq}" Command="{Binding EditarPrecoCommand}" IsVisible="{Binding AcoesItem.EditarPreco}" />
                         <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir CarrinhoBtnVisualizarDesconto}" Command="{Binding VisualizarDescontoCommand}" IsVisible="{Binding AcoesItem.VisualizarDesconto}" />
                         <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir CarrinhoBtnEditarLoja}" Command="{Binding EditarLojaCommand}" IsVisible="{Binding AcoesItem.EditarLoja}" />
                     </HorizontalStackLayout>
-                    <HorizontalStackLayout Spacing="6">
+                    <HorizontalStackLayout>
                         <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir CarrinhoBtnExcluir}" Command="{Binding ExcluirItensCommand}" IsVisible="{Binding AcoesItem.Excluir}" />
                         <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir CarrinhoBtnEditar}" Command="{Binding EditarItemCommand}" IsVisible="{Binding AcoesItem.Editar}" />
                         <Button Style="{StaticResource BotaoCarrinho}" Text="{idiomas:Traduzir GlobalBtnDesmembrar}" Command="{Binding DesmembrarCommand}" IsVisible="{Binding AcoesItem.Desmembrar}" />
                     </HorizontalStackLayout>
                 </VerticalStackLayout>
 
-                <ScrollView Grid.Column="1" x:Name="RolagemGrade" Orientation="Horizontal" HorizontalScrollBarVisibility="Never" HorizontalOptions="End" VerticalOptions="End">
-                    <Grid x:Name="AreaGrade" />
-                </ScrollView>
+                <Grid Grid.Column="1" x:Name="EspacoGrade">
+                    <ScrollView x:Name="RolagemGrade" Orientation="Horizontal" HorizontalScrollBarVisibility="Never" HorizontalOptions="End" VerticalOptions="End">
+                        <Grid x:Name="AreaGrade" />
+                    </ScrollView>
+                </Grid>
 
                 <ContentView Grid.Column="2" x:Name="AreaFoto" />
             </Grid>
