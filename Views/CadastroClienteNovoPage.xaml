@@ -79,7 +79,7 @@
                 <!-- Dados do cliente -->
                 <Label AbsoluteLayout.LayoutBounds="13,15,332,20" Style="{StaticResource Titulo}" Text="{idiomas:Traduzir PegCadClienteLblDadosCliente}" />
                 <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="13,41,109,29" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteEntryRazaoSocial}" />
-                <Entry AbsoluteLayout.LayoutBounds="130,41,382,30" Style="{StaticResource Campo}" Text="{Binding Cliente.RazaoSocial}" MaxLength="99">
+                <Entry AbsoluteLayout.LayoutBounds="130,41,382,30" Style="{StaticResource Campo}" Text="{Binding Cliente.RazaoSocial}" IsEnabled="{Binding CamposLiberados}" MaxLength="99">
                     <Entry.Behaviors>
                         <behaviors:DigitacaoBehavior Tipo="Maiusculas" />
                     </Entry.Behaviors>
@@ -91,7 +91,7 @@
                     </Entry.Behaviors>
                 </Entry>
                 <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="13,86,110,20" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblCNPJ}" />
-                <Entry AbsoluteLayout.LayoutBounds="130,81,133,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Cnpj}" Placeholder="999.999.999/9999-99">
+                <Entry AbsoluteLayout.LayoutBounds="130,81,133,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Cnpj}" IsEnabled="{Binding CamposLiberados}" Placeholder="999.999.999/9999-99">
                     <Entry.Behaviors>
                         <behaviors:DigitacaoBehavior Tipo="Cnpj" />
                     </Entry.Behaviors>
@@ -116,15 +116,15 @@
                 </Border>
                 <Label AbsoluteLayout.LayoutBounds="639,200,377,21" FontSize="12" TextColor="Black" VerticalTextAlignment="Center" Text="{idiomas:Traduzir FormCadClienteMsgInstrucaoEmail}" />
                 <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="13,186,110,20" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblHomePage}" />
-                <Entry AbsoluteLayout.LayoutBounds="133,182,255,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Homepage}" />
+                <Entry AbsoluteLayout.LayoutBounds="133,182,255,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Homepage}" IsEnabled="{Binding CamposLiberados}" />
                 <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="13,228,110,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblSuframa}" />
-                <Entry AbsoluteLayout.LayoutBounds="132,222,97,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Suframa}" MaxLength="9" />
+                <Entry AbsoluteLayout.LayoutBounds="132,222,97,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Suframa}" IsEnabled="{Binding CamposLiberados}" MaxLength="9" />
                 <!-- O DatePicker, quase transparente, fica por cima so para receber o toque -->
                 <Border AbsoluteLayout.LayoutBounds="273,223,189,35" Style="{StaticResource Quadro}">
                     <Grid RowDefinitions="*,*">
                         <controls:RotuloAjustavel Style="{StaticResource TextoQuadro}" MaxLines="1" FontAttributes="Bold" TextColor="#007AFF" Text="{idiomas:Traduzir FormCadClienteLblValidadeSuframa}" />
                         <controls:RotuloAjustavel Grid.Row="1" Style="{StaticResource TextoQuadro}" MaxLines="1" Text="{Binding TextoValidadeSuframa}" />
-                        <DatePicker Grid.RowSpan="2" Opacity="0.02" TextColor="Transparent" Format="dd/MM/yyyy" Date="{Binding DataValidadeSuframa}" />
+                        <DatePicker Grid.RowSpan="2" Opacity="0.02" TextColor="Transparent" Format="dd/MM/yyyy" Date="{Binding DataValidadeSuframa}" IsEnabled="{Binding CamposLiberados}" />
                     </Grid>
                 </Border>
                 <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="526,228,305,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblUtilizaFaturamento}" />
@@ -139,17 +139,17 @@
                     <AbsoluteLayout>
                         <AbsoluteLayout x:Name="painelPrincipal" AbsoluteLayout.LayoutBounds="0,34,1024,124">
                             <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="6,4,150,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblEndereco}" />
-                            <Entry AbsoluteLayout.LayoutBounds="6,25,422,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Endereco}" MaxLength="99" />
+                            <Entry AbsoluteLayout.LayoutBounds="6,25,422,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Endereco}" IsEnabled="{Binding CamposLiberados}" MaxLength="99" />
                             <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="440,4,100,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblNumero}" />
-                            <Entry AbsoluteLayout.LayoutBounds="440,25,104,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Numero}" MaxLength="19">
+                            <Entry AbsoluteLayout.LayoutBounds="440,25,104,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Numero}" IsEnabled="{Binding CamposLiberados}" MaxLength="19">
                                 <Entry.Behaviors>
                                     <behaviors:DigitacaoBehavior Tipo="SemSimbolos" />
                                 </Entry.Behaviors>
                             </Entry>
                             <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="552,4,160,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblComplemento}" />
-                            <Entry AbsoluteLayout.LayoutBounds="552,25,452,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Complemento}" MaxLength="60" />
+                            <Entry AbsoluteLayout.LayoutBounds="552,25,452,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Complemento}" IsEnabled="{Binding CamposLiberados}" MaxLength="60" />
                             <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="8,57,150,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblBairro}" />
-                            <Entry AbsoluteLayout.LayoutBounds="8,78,172,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Bairro}" MaxLength="50" />
+                            <Entry AbsoluteLayout.LayoutBounds="8,78,172,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Bairro}" IsEnabled="{Binding CamposLiberados}" MaxLength="50" />
                             <Border AbsoluteLayout.LayoutBounds="188,70,167,40" Style="{StaticResource Quadro}">
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer Command="{Binding SelecionarPaisCommand}" />
@@ -169,11 +169,12 @@
                                 <controls:RotuloAjustavel Style="{StaticResource TextoQuadro}" Text="{Binding TextoCidade}" />
                             </Border>
                             <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="659,57,166,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblCEP}" />
-                            <Entry AbsoluteLayout.LayoutBounds="659,78,166,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Cep}" Placeholder="99999-999" Keyboard="Numeric">
+                            <Entry AbsoluteLayout.LayoutBounds="659,78,166,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Cep}" IsVisible="{Binding CamposLiberados}" Placeholder="99999-999" Keyboard="Numeric">
                                 <Entry.Behaviors>
                                     <behaviors:DigitacaoBehavior Tipo="Cep" />
                                 </Entry.Behaviors>
                             </Entry>
+                            <Entry AbsoluteLayout.LayoutBounds="659,78,166,30" Style="{StaticResource Campo}" Text="{Binding CepEdicao}" IsVisible="{Binding EmEdicao}" IsEnabled="False" />
                             <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="834,57,170,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblTelefone}" />
                             <Entry AbsoluteLayout.LayoutBounds="834,78,170,30" Style="{StaticResource Campo}" Text="{Binding Cliente.Telefone}" Placeholder="(00) 0000-0000" Keyboard="Numeric">
                                 <Entry.Behaviors>
@@ -183,23 +184,23 @@
                         </AbsoluteLayout>
                         <AbsoluteLayout x:Name="painelCobranca" AbsoluteLayout.LayoutBounds="0,34,1024,124" IsVisible="False">
                             <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="6,34,250,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblCNPJ}" />
-                            <Entry AbsoluteLayout.LayoutBounds="6,55,255,30" Style="{StaticResource Campo}" Text="{Binding CnpjCobranca}" Placeholder="999.999.999/9999-99">
+                            <Entry AbsoluteLayout.LayoutBounds="6,55,255,30" Style="{StaticResource Campo}" Text="{Binding CnpjCobranca}" IsEnabled="{Binding CamposLiberados}" Placeholder="999.999.999/9999-99">
                                 <Entry.Behaviors>
                                     <behaviors:DigitacaoBehavior Tipo="Cnpj" />
                                 </Entry.Behaviors>
                             </Entry>
                             <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="293,34,350,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir PegCadClienteSegEnderecoCobranca}" />
-                            <Entry AbsoluteLayout.LayoutBounds="293,55,718,30" Style="{StaticResource Campo}" Text="{Binding RazaoSocialCobranca}" MaxLength="99" />
+                            <Entry AbsoluteLayout.LayoutBounds="293,55,718,30" Style="{StaticResource Campo}" Text="{Binding RazaoSocialCobranca}" IsEnabled="{Binding CamposLiberados}" MaxLength="99" />
                         </AbsoluteLayout>
                         <AbsoluteLayout x:Name="painelEntrega" AbsoluteLayout.LayoutBounds="0,34,1024,124" IsVisible="False">
                             <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="6,34,250,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblCNPJ}" />
-                            <Entry AbsoluteLayout.LayoutBounds="6,55,255,30" Style="{StaticResource Campo}" Text="{Binding CnpjEntrega}" Placeholder="999.999.999/9999-99">
+                            <Entry AbsoluteLayout.LayoutBounds="6,55,255,30" Style="{StaticResource Campo}" Text="{Binding CnpjEntrega}" IsEnabled="{Binding CamposLiberados}" Placeholder="999.999.999/9999-99">
                                 <Entry.Behaviors>
                                     <behaviors:DigitacaoBehavior Tipo="Cnpj" />
                                 </Entry.Behaviors>
                             </Entry>
                             <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="293,34,350,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir PegCadClienteSegEnderecoEntrega}" />
-                            <Entry AbsoluteLayout.LayoutBounds="293,55,718,30" Style="{StaticResource Campo}" Text="{Binding RazaoSocialEntrega}" MaxLength="99" />
+                            <Entry AbsoluteLayout.LayoutBounds="293,55,718,30" Style="{StaticResource Campo}" Text="{Binding RazaoSocialEntrega}" IsEnabled="{Binding CamposLiberados}" MaxLength="99" />
                         </AbsoluteLayout>
                         <AbsoluteLayout x:Name="painelBanco" AbsoluteLayout.LayoutBounds="0,34,1024,124" IsVisible="False">
                             <controls:RotuloAjustavel AbsoluteLayout.LayoutBounds="6,4,140,21" Style="{StaticResource Rotulo}" Text="{idiomas:Traduzir FormCadClienteLblCodBancario}" />

@@ -33,7 +33,7 @@ public class RelatorioPedidoService(
 		var fotos = imagensService.LerFotos(pedidos.SelectMany(p => p.Itens).Select(i => i.CodProdutoFoto), LadoFoto);
 		var dados = new ImpressaoPedido
 		{
-			Versao = await parametros.ObterValorAsync("VERSAOSISTEMA_XAM") ?? string.Empty,
+			Versao = await parametros.ObterVersaoSistemaAsync(),
 			Logo = await imagensService.BuscarLogoAsync(),
 			Pedidos = pedidos,
 			BuscarFotoAsync = codigo => fotos[codigo],

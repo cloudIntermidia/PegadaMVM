@@ -20,6 +20,7 @@ public enum TipoDigitacao
 	/// <summary>(99) 999999999, so enquanto se digita no fim do campo.</summary>
 	Telefone,
 
+	/// <summary>Filtra so o trecho digitado: o valor gravado, como "2287-6000", fica como esta.</summary>
 	SomenteNumeros,
 
 	/// <summary>Letras sem acento, numeros e espaco.</summary>
@@ -68,6 +69,9 @@ public partial class DigitacaoBehavior : Behavior<InputView>
 			return;
 		}
 
+		if (Tipo == TipoDigitacao.SomenteNumeros && !campo.IsFocused)
+			return;
+
 		var texto = Aplicar(e.OldTextValue ?? string.Empty, e.NewTextValue);
 		if (texto != e.NewTextValue)
 			campo.Text = texto;
@@ -80,12 +84,26 @@ public partial class DigitacaoBehavior : Behavior<InputView>
 		TipoDigitacao.Cnpj => CnpjHelper.Mascarar(novo),
 		TipoDigitacao.Cep => MascararCep(novo),
 		TipoDigitacao.Telefone => MascararTelefone(antigo, novo),
-		TipoDigitacao.SomenteNumeros => Digitos(novo),
+		TipoDigitacao.SomenteNumeros => FiltrarInserido(antigo, novo),
 		TipoDigitacao.SemSimbolos => Simbolos().Replace(novo, string.Empty),
 		_ => novo,
 	};
 
 	private static string Digitos(string texto) => string.Concat(texto.Where(char.IsAsciiDigit));
+
+	private static string FiltrarInserido(string antigo, string novo)
+	{
+		var menor = Math.Min(antigo.Length, novo.Length);
+		var inicio = 0;
+		while (inicio < menor && antigo[inicio] == novo[inicio])
+			inicio++;
+
+		var fim = 0;
+		while (fim < menor - inicio && antigo[^(fim + 1)] == novo[^(fim + 1)])
+			fim++;
+
+		return novo[..inicio] + Digitos(novo[inicio..^fim]) + novo[^fim..];
+	}
 
 	private static string MascararCep(string texto)
 	{

@@ -12,7 +12,6 @@ namespace PegadaMVM.ViewModels;
 public partial class LoginViewModel : BaseViewModel
 {
 	private const string NomeApp = "Pegada";
-	private const string ChaveVersaoSistema = "VERSAOSISTEMA_XAM";
 
 	/// <summary>
 	/// Login e senha do ultimo usuario que entrou, pra pre-preencher a tela na proxima
@@ -98,7 +97,7 @@ public partial class LoginViewModel : BaseViewModel
 
 		try
 		{
-			NumeroVersao = await _parametros.ObterValorAsync(ChaveVersaoSistema) ?? string.Empty;
+			NumeroVersao = await _parametros.ObterVersaoSistemaAsync();
 		}
 		catch (Exception ex)
 		{

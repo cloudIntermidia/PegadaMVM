@@ -1542,4 +1542,59 @@ please connect to the internet to fetch the parent order stock.</value>
   <data name="NotasMsgSemNotaImpressao" xml:space="preserve"><value>Please select at least one Invoice to print!</value></data>
   <data name="PedidoTela_NotaFiscalTVC_PeriodoEmissao" xml:space="preserve"><value>Date of issue </value></data>
   <data name="PedidoTela_PedidoVC_Retor_Consulta" xml:space="preserve"><value>No records were found for the query carried out!</value></data>
+  <data name="PegCadClienteBtnEditarCadastro" xml:space="preserve"><value>EDIT REGISTRATION</value></data>
+  <data name="PegCadClienteBtnInativarContato" xml:space="preserve"><value>inactivate</value></data>
+  <data name="PegCadClienteBtnNovaReferencia" xml:space="preserve"><value>NEW REFERENCE</value></data>
+  <data name="PegCadClienteBtnNovoContato" xml:space="preserve"><value>NEW CONTACT</value></data>
+  <data name="PegCadClienteBtnSelecionarCliente" xml:space="preserve"><value>Select Customer</value></data>
+  <data name="PegCadClienteChkCreditoLiberado" xml:space="preserve"><value>Credit Released</value></data>
+  <data name="PegCadClienteChkFatAntecipado" xml:space="preserve"><value>Advance Billing</value></data>
+  <data name="PegCadClienteChkFatParcial" xml:space="preserve"><value>Partial Billing</value></data>
+  <data name="PegCadClienteChkPermiteAjustePreco" xml:space="preserve"><value>Allows Price Adjustment</value></data>
+  <data name="PegCadClienteChkPermiteDigitacao" xml:space="preserve"><value>Allows Manual Entry</value></data>
+  <data name="PegCadClienteChkPrecoLiquido" xml:space="preserve"><value>Net Price</value></data>
+  <data name="PegCadClienteHeaderContato" xml:space="preserve"><value>Contact</value></data>
+  <data name="PegCadClienteHeaderReferencia" xml:space="preserve"><value>Reference</value></data>
+  <data name="PegCadClienteLblAgencia" xml:space="preserve"><value>Branch: </value></data>
+  <data name="PegCadClienteLblBairro" xml:space="preserve"><value>Neighborhood: </value></data>
+  <data name="PegCadClienteLblCEP" xml:space="preserve"><value>ZIP Code: </value></data>
+  <data name="PegCadClienteLblCNPJ" xml:space="preserve"><value>Tax purpose number: </value></data>
+  <data name="PegCadClienteLblChavePix" xml:space="preserve"><value>Pix Key: </value></data>
+  <data name="PegCadClienteLblCidade" xml:space="preserve"><value>City: </value></data>
+  <data name="PegCadClienteLblClasseRisco" xml:space="preserve"><value>Risk class: </value></data>
+  <data name="PegCadClienteLblCodBancario" xml:space="preserve"><value>Bank Code: </value></data>
+  <data name="PegCadClienteLblComplemento" xml:space="preserve"><value>Complement: </value></data>
+  <data name="PegCadClienteLblCondPagamentos" xml:space="preserve"><value>Payment terms: </value></data>
+  <data name="PegCadClienteLblContaCorrente" xml:space="preserve"><value>Checking Account: </value></data>
+  <data name="PegCadClienteLblEmailNFE" xml:space="preserve"><value>NFE Email: </value></data>
+  <data name="PegCadClienteLblFax" xml:space="preserve"><value>Fax: </value></data>
+  <data name="PegCadClienteLblHomePage" xml:space="preserve"><value>Website: </value></data>
+  <data name="PegCadClienteLblIE" xml:space="preserve"><value>Inscrição Estadual: </value></data>
+  <data name="PegCadClienteLblLimiteCredClienteFat" xml:space="preserve"><value>Customer Credit Limit - Billing: </value></data>
+  <data name="PegCadClienteLblLimiteCredClientePed" xml:space="preserve"><value>Customer Credit Limit - Order: </value></data>
+  <data name="PegCadClienteLblLimiteCredGrupoFat" xml:space="preserve"><value>Group Credit Limit - Billing: </value></data>
+  <data name="PegCadClienteLblLimiteCredGrupoPed" xml:space="preserve"><value>Group Credit Limit - Order: </value></data>
+  <data name="PegCadClienteLblNomeBanco" xml:space="preserve"><value>Bank Name: </value></data>
+  <data name="PegCadClienteLblNomeFantasia" xml:space="preserve"><value>Trading name: </value></data>
+  <data name="PegCadClienteLblNomeTitular" xml:space="preserve"><value>Account Holder: </value></data>
+  <data name="PegCadClienteLblPais" xml:space="preserve"><value>Country: </value></data>
+  <data name="PegCadClienteLblRazaoSocial" xml:space="preserve"><value>Company Name: </value></data>
+  <data name="PegCadClienteLblRede" xml:space="preserve"><value>Network: </value></data>
+  <data name="PegCadClienteLblRepresentante" xml:space="preserve"><value>Agent: </value></data>
+  <data name="PegCadClienteLblRuaAv" xml:space="preserve"><value>Address: </value></data>
+  <data name="PegCadClienteLblSitComercial" xml:space="preserve"><value>Business Status: </value></data>
+  <data name="PegCadClienteLblSuframa" xml:space="preserve"><value>Suframa: </value></data>
+  <data name="PegCadClienteLblTelefone" xml:space="preserve"><value>Phone: </value></data>
+  <data name="PegCadClienteLblTipoChavePix" xml:space="preserve"><value>Pix Key Type: </value></data>
+  <data name="PegCadClienteLblUF" xml:space="preserve"><value>State: </value></data>
+  <data name="PegCadClienteLblValidadeSuframa" xml:space="preserve"><value>Suframa Expiry: </value></data>
+  <data name="PegCadClienteMsgConfirmTransmitir" xml:space="preserve"><value>This action will transmit all new customer registrations, do you want to proceed?</value></data>
+  <data name="PegCadClienteMsgInativarContato" xml:space="preserve"><value>Do you really want to exclude the selected contact?</value></data>
+  <data name="PegCadClienteMsgSelecioneClientePrimeiro" xml:space="preserve"><value>Select a customer first.</value></data>
+  <data name="PegCadClienteSegContatos" xml:space="preserve"><value>Contacts</value></data>
+  <data name="PegCadClienteSegContatosGrupo" xml:space="preserve"><value>Group Contacts</value></data>
+  <data name="PegCadClienteSegReferencias" xml:space="preserve"><value>References</value></data>
+  <data name="PegCadClienteSitBloqueado" xml:space="preserve"><value>Blocked</value></data>
+  <data name="PegCadClienteSitEmDigitacao" xml:space="preserve"><value>Typing status</value></data>
+  <data name="PegCadClienteSitLiberado" xml:space="preserve"><value>Released</value></data>
 </root>

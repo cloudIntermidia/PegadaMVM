@@ -9,8 +9,8 @@ using PegadaMVM.Services;
 namespace PegadaMVM.ViewModels;
 
 /// <summary>
-/// Cadastro de cliente novo (FormCadastroClienteViewModel do PegadaMV, CadastroClienteViewController do PegadaIOS).
-/// O cliente fica em digitacao no aparelho ate ser transmitido.
+/// Cadastro de cliente (FormCadastroClienteViewModel do PegadaMV, CadastroClienteViewController do PegadaIOS). Novo por
+/// padrao; EditarAsync abre um que ja existe, com poucos campos liberados. Fica em digitacao ate ser transmitido.
 /// </summary>
 public partial class CadastroClienteNovoViewModel : BaseViewModel
 {
@@ -22,6 +22,7 @@ public partial class CadastroClienteNovoViewModel : BaseViewModel
 			.Select(t => new OpcaoFiltro { Codigo = t, Descricao = t }).ToList();
 
 	private readonly CadastroClienteService _cadastroService;
+	private readonly ContatoService _contatoService;
 	private readonly SessaoService _sessaoService;
 	private readonly IServiceProvider _serviceProvider;
 
@@ -29,11 +30,30 @@ public partial class CadastroClienteNovoViewModel : BaseViewModel
 	private List<OpcaoFiltro> _grupos = [];
 	private List<OpcaoFiltro> _classesRisco = [];
 	private string? _descricaoUf;
+	private string? _telefoneGravado;
+	private string? _telefoneExibido;
+
+	/// <summary>Codigo do cliente em edicao; null no cadastro novo.</summary>
+	private string? _codEmEdicao;
 
 	/// <summary>A tela saiu, com ou sem cliente gravado.</summary>
 	public event Func<Task>? Fechada;
 
-	public CadastroCliente Cliente { get; } = new();
+	[ObservableProperty]
+	[NotifyPropertyChangedFor(nameof(TextoUf), nameof(TextoCidade), nameof(TextoValidadeSuframa), nameof(DataValidadeSuframa))]
+	private CadastroCliente cliente = new();
+
+	/// <summary>Falso ao editar: so ficam livres os campos que o servidor aceita alterar.</summary>
+	[ObservableProperty]
+	[NotifyPropertyChangedFor(nameof(InscricaoEstadualHabilitada), nameof(EmEdicao))]
+	private bool camposLiberados = true;
+
+	/// <summary>Ao editar, a cidade so pode ser escolhida se estiver vazia.</summary>
+	[ObservableProperty] private bool cidadeHabilitada = true;
+
+	[ObservableProperty] private string? cepEdicao;
+
+	public bool EmEdicao => !CamposLiberados;
 
 	/// <summary>Ficam em memoria ate o cliente ser gravado.</summary>
 	public ObservableCollection<ContatoCliente> Contatos { get; } = [];
@@ -59,9 +79,10 @@ public partial class CadastroClienteNovoViewModel : BaseViewModel
 	[ObservableProperty] private string? cnpjEntrega;
 	[ObservableProperty] private string? razaoSocialEntrega;
 
-	public CadastroClienteNovoViewModel(CadastroClienteService cadastroService, SessaoService sessaoService, IServiceProvider serviceProvider)
+	public CadastroClienteNovoViewModel(CadastroClienteService cadastroService, ContatoService contatoService, SessaoService sessaoService, IServiceProvider serviceProvider)
 	{
 		_cadastroService = cadastroService;
+		_contatoService = contatoService;
 		_sessaoService = sessaoService;
 		_serviceProvider = serviceProvider;
 		Contatos.CollectionChanged += (_, _) =>
@@ -71,7 +92,7 @@ public partial class CadastroClienteNovoViewModel : BaseViewModel
 		};
 	}
 
-	public bool InscricaoEstadualHabilitada => !IsentoSelecionado;
+	public bool InscricaoEstadualHabilitada => CamposLiberados && !IsentoSelecionado;
 	public bool TemContatos => Contatos.Count > 0;
 	public string TextoContatos => string.Format(T("FormCadClienteMsgContatosAdicionados"), Contatos.Count);
 	public string TextoUf => $"{T("FormCadClienteBtnUF")}\n{(string.IsNullOrEmpty(_descricaoUf) ? Cliente.Uf : _descricaoUf)}";
@@ -105,9 +126,89 @@ public partial class CadastroClienteNovoViewModel : BaseViewModel
 		_representantes = await _cadastroService.BuscarRepresentantesAsync(Usuario);
 		_classesRisco = await _cadastroService.BuscarClassesRiscoAsync();
 		_grupos = await _cadastroService.BuscarGruposAsync(Usuario);
+		if (EmEdicao)
+			return;
+
 		Representante ??= _representantes.FirstOrDefault();
 		ClasseRisco ??= _classesRisco.FirstOrDefault();
 	});
+
+	/// <summary>Carrega o cliente gravado. Cancelar nao altera nada: os dados sao uma copia.</summary>
+	public async Task EditarAsync(FichaCliente ficha)
+	{
+		_codEmEdicao = ficha.CodPessoaCliente;
+		CamposLiberados = false;
+
+		var endereco = ficha.Principal ?? new EnderecoFicha();
+		CidadeHabilitada = string.IsNullOrEmpty(endereco.Cidade);
+		CepEdicao = endereco.CEP is { Length: 8 } cep ? $"{cep[..2]}.{cep[2..5]}-{cep[5..]}" : endereco.CEP;
+		_telefoneGravado = endereco.Telefone;
+		_telefoneExibido = FormatarTelefone(endereco.Telefone);
+		_descricaoUf = null;
+
+		Cliente = new CadastroCliente
+		{
+			RazaoSocial = ficha.RazaoSocial,
+			NomeFantasia = ficha.NomeFantasia,
+			Cnpj = CnpjHelper.Formatar(ficha.CNPJ),
+			InscricaoEstadual = ficha.InscricaoEstadual,
+			EmailNFE = ficha.EmailTexto,
+			Homepage = ficha.Homepage,
+			Suframa = ficha.Suframa,
+			DataValidadeSuframa = ficha.DataValidadeSuframa,
+			FaturaContaOrdem = ficha.FaturaContaOrdem,
+			Endereco = endereco.Endereco,
+			Numero = endereco.Numero,
+			Complemento = endereco.Complemento,
+			Bairro = endereco.Bairro,
+			Cep = endereco.CEP,
+			Uf = endereco.UF,
+			Cidade = endereco.Cidade,
+			Telefone = _telefoneExibido,
+			Fax = endereco.Fax,
+			CodPais = ficha.CodPais ?? string.Empty,
+			CodigoBanco = ficha.CodigoBanco,
+			NomeBanco = ficha.NomeBanco,
+			CodigoAgencia = ficha.CodigoAgencia,
+			DigitoAgencia = ficha.DigitoAgencia,
+			ContaCorrente = ficha.ContaCorrente,
+			DigitoConta = ficha.DigitoConta,
+			NomeTitularConta = ficha.NomeTitularConta,
+			TipoChavePix = ficha.TipoChavePix,
+			ChavePix = ficha.ChavePix,
+			CodClienteCobranca = ficha.CodClienteCobranca,
+			AceitaFaturamentoParcial = ficha.FaturamentoParcial,
+			AceitaFaturamentoAntecipado = ficha.FaturamentoAntecipado,
+		};
+		IsentoSelecionado = ficha.InscricaoEstadual == Isento;
+		TextoPais = $"{T("FormCadClienteLblPais")}\n{ficha.Pais}";
+
+		var representantes = await _cadastroService.BuscarRepresentantesAsync(Usuario);
+		Representante = Usuario.CodTipoPessoa == TipoPessoaPreposto
+			? representantes.FirstOrDefault()
+			: representantes.FirstOrDefault(r => r.Codigo == ficha.CodPessoaVendedor);
+		Grupo = Opcao(ficha.CodGrupoCliente, ficha.Rede);
+		ClasseRisco = Opcao(ficha.CodClasseRisco, ficha.ClasseRisco);
+		CondicaoPagamento = Opcao(ficha.CodCondicaoPagamento, ficha.CondicaoPagamento);
+
+		if (!string.IsNullOrEmpty(ficha.CodClienteCobranca) && await _cadastroService.BuscarCnpjRazaoAsync(ficha.CodClienteCobranca) is { } cobranca)
+			(CnpjCobranca, RazaoSocialCobranca) = (CnpjHelper.Formatar(cobranca.Codigo), cobranca.Descricao);
+		if (!string.IsNullOrEmpty(ficha.CodClienteEntrega) && await _cadastroService.BuscarCnpjRazaoAsync(ficha.CodClienteEntrega) is { } entrega)
+			(CnpjEntrega, RazaoSocialEntrega) = (CnpjHelper.Formatar(entrega.Codigo), entrega.Descricao);
+	}
+
+	private static OpcaoFiltro Opcao(string? codigo, string? descricao) => new() { Codigo = codigo ?? string.Empty, Descricao = descricao ?? string.Empty };
+
+	/// <summary>Pelo tamanho gravado, como no PegadaIOS.</summary>
+	private static string FormatarTelefone(string? telefone) => telefone switch
+	{
+		null => string.Empty,
+		{ Length: 9 } t when t.Replace(" ", "") is { Length: >= 8 } n => $"{n[..4]}-{n[4..8]}",
+		{ Length: 11 } t => $"({t[..2]}) {t[3..8]}-{t[8..]}",
+		{ Length: 12 } t => $"({t[..2]}) {t[3..8]}-{t[8..]}",
+		{ Length: 13 } t => $"({t[2..4]}) {t[4..9]}-{t[9..]}",
+		_ => telefone,
+	};
 
 	// ------------------------------------------------------------------ Combos
 
@@ -120,13 +221,13 @@ public partial class CadastroClienteNovoViewModel : BaseViewModel
 	}
 
 	[RelayCommand]
-	private Task SelecionarRepresentanteAsync() => EscolherAsync(_representantes, "FormCadClienteMsgNenhumRepresentante", o => Representante = o);
+	private Task SelecionarRepresentanteAsync() => EmEdicao ? Task.CompletedTask : EscolherAsync(_representantes, "FormCadClienteMsgNenhumRepresentante", o => Representante = o);
 
 	[RelayCommand]
-	private Task SelecionarGrupoAsync() => EscolherAsync(_grupos, "FormCadClienteMsgNenhumGrupo", o => Grupo = o);
+	private Task SelecionarGrupoAsync() => EmEdicao ? Task.CompletedTask : EscolherAsync(_grupos, "FormCadClienteMsgNenhumGrupo", o => Grupo = o);
 
 	[RelayCommand]
-	private Task SelecionarClasseRiscoAsync() => EscolherAsync(_classesRisco, "FormCadClienteMsgNenhumaClasseRisco", o => ClasseRisco = o);
+	private Task SelecionarClasseRiscoAsync() => EmEdicao ? Task.CompletedTask : EscolherAsync(_classesRisco, "FormCadClienteMsgNenhumaClasseRisco", o => ClasseRisco = o);
 
 	[RelayCommand]
 	private Task SelecionarTipoChavePixAsync() => EscolherAsync(TiposChavePix, null, o => Cliente.TipoChavePix = o.Descricao);
@@ -137,7 +238,7 @@ public partial class CadastroClienteNovoViewModel : BaseViewModel
 
 	/// <summary>Trocar de pais limpa UF e cidade, para nao gravar as de um pais no endereco de outro.</summary>
 	[RelayCommand]
-	private Task SelecionarPaisAsync() => Dialogo.ProtegerAsync(async () =>
+	private Task SelecionarPaisAsync() => EmEdicao ? Task.CompletedTask : Dialogo.ProtegerAsync(async () =>
 		await EscolherAsync(await _cadastroService.BuscarPaisesAsync(), null, pais =>
 		{
 			TextoPais = $"{T("FormCadClienteLblPais")}\n{pais.Descricao}";
@@ -149,7 +250,7 @@ public partial class CadastroClienteNovoViewModel : BaseViewModel
 		}));
 
 	[RelayCommand]
-	private Task SelecionarUfAsync() => Dialogo.ProtegerAsync(async () =>
+	private Task SelecionarUfAsync() => EmEdicao ? Task.CompletedTask : Dialogo.ProtegerAsync(async () =>
 		await EscolherAsync(await _cadastroService.BuscarUfsAsync(Cliente.CodPais), null, uf => DefinirUf(uf.Codigo, uf.Descricao)));
 
 	private void DefinirUf(string? sigla, string? descricao)
@@ -164,6 +265,15 @@ public partial class CadastroClienteNovoViewModel : BaseViewModel
 	[RelayCommand]
 	private Task SelecionarCidadeAsync() => Dialogo.ProtegerAsync(async () =>
 	{
+		if (!CidadeHabilitada)
+			return;
+
+		if (string.IsNullOrWhiteSpace(Cliente.CodPais))
+		{
+			await Dialogo.AvisarAsync(T("FormCadClienteMsgSelecionePaisMunicipio"));
+			return;
+		}
+
 		if (string.IsNullOrEmpty(Cliente.Uf))
 		{
 			await Dialogo.AvisarAsync(T("FormCadClienteMsgSelecioneEstadoPrimeiro"));
@@ -183,12 +293,15 @@ public partial class CadastroClienteNovoViewModel : BaseViewModel
 	[RelayCommand]
 	private void AlternarIsento()
 	{
+		if (EmEdicao)
+			return;
+
 		IsentoSelecionado = !IsentoSelecionado;
 		Cliente.InscricaoEstadual = IsentoSelecionado ? Isento : string.Empty;
 	}
 
 	[RelayCommand]
-	private void AlternarContaOrdem() => Cliente.FaturaContaOrdem = !Cliente.FaturaContaOrdem;
+	private void AlternarContaOrdem() => Cliente.FaturaContaOrdem = CamposLiberados ? !Cliente.FaturaContaOrdem : Cliente.FaturaContaOrdem;
 
 	[RelayCommand]
 	private void AlternarFaturamentoParcial() => Cliente.AceitaFaturamentoParcial = !Cliente.AceitaFaturamentoParcial;
@@ -201,6 +314,9 @@ public partial class CadastroClienteNovoViewModel : BaseViewModel
 	/// <summary>O CNPJ de um cliente ja cadastrado preenche a razao social de cobranca.</summary>
 	private async Task BuscarClienteCobrancaAsync()
 	{
+		if (EmEdicao)
+			return;
+
 		var cnpj = CnpjHelper.Limpar(CnpjCobranca);
 		if (cnpj.Length != 14)
 		{
@@ -230,7 +346,7 @@ public partial class CadastroClienteNovoViewModel : BaseViewModel
 	private Task CadastrarContatoAsync() => Dialogo.ProtegerAsync(async () =>
 	{
 		var pagina = _serviceProvider.GetRequiredService<Views.CadastroContatoPage>();
-		pagina.ViewModel.Contatos = Contatos;
+		await pagina.ViewModel.AcumularAsync(Contatos, _codEmEdicao);
 		await Dialogo.AbrirModalAsync(pagina);
 	});
 
@@ -243,13 +359,47 @@ public partial class CadastroClienteNovoViewModel : BaseViewModel
 	}
 
 	[RelayCommand]
-	private Task SalvarAsync() => Dialogo.ProtegerAsync(async () =>
+	private Task SalvarAsync() => Dialogo.ProtegerAsync(() => _codEmEdicao is null ? SalvarNovoAsync() : SalvarEdicaoAsync(_codEmEdicao));
+
+	private async Task SalvarEdicaoAsync(string codPessoaCliente)
 	{
-		if (Usuario.CodTipoPessoa == TipoPessoaPreposto && string.IsNullOrEmpty(Usuario.CodRepresentantePreposto))
+		Cliente.NomeFantasia = SemAspas(Cliente.NomeFantasia);
+		var gravados = await _contatoService.BuscarContatosAsync(codPessoaCliente);
+		var problema = ValidarNomeTelefone() ?? ValidarPix() ?? Exigir(gravados.Count > 0 || TemContatos, "FormCadClienteMsgCadastreContato");
+		if (problema is not null)
 		{
-			await Dialogo.AvisarAsync(T("FormCadClienteMsgErroRelacaoPrepostoRepresentante"), T("FormCadClienteTituloErroRelacao"));
+			await Dialogo.AvisarAsync(problema);
 			return;
 		}
+
+		if (await AvisarPrepostoSemRepresentanteAsync())
+			return;
+
+		// O formato exibido pode perder digitos: o telefone que nao foi alterado volta como estava gravado.
+		Cliente.Telefone = Cliente.Telefone == _telefoneExibido ? _telefoneGravado : SemMascara(Cliente.Telefone);
+		Cliente.CodCondicaoPagamento = CondicaoPagamento?.Codigo;
+		await _cadastroService.AlterarAsync(codPessoaCliente, Cliente);
+
+		foreach (var contato in Contatos.Where(c => gravados.All(g => g.Email != c.Email)))
+			await _contatoService.SalvarAsync(codPessoaCliente, contato);
+
+		await FecharAsync();
+	}
+
+	/// <summary>Verdadeiro se avisou: o preposto so grava cliente em nome do representante dele.</summary>
+	private async Task<bool> AvisarPrepostoSemRepresentanteAsync()
+	{
+		if (Usuario.CodTipoPessoa != TipoPessoaPreposto || !string.IsNullOrEmpty(Usuario.CodRepresentantePreposto))
+			return false;
+
+		await Dialogo.AvisarAsync(T("FormCadClienteMsgErroRelacaoPrepostoRepresentante"), T("FormCadClienteTituloErroRelacao"));
+		return true;
+	}
+
+	private async Task SalvarNovoAsync()
+	{
+		if (await AvisarPrepostoSemRepresentanteAsync())
+			return;
 
 		Cliente.NomeFantasia = SemAspas(Cliente.NomeFantasia);
 		Cliente.RazaoSocial = SemAspas(Cliente.RazaoSocial);
@@ -264,22 +414,34 @@ public partial class CadastroClienteNovoViewModel : BaseViewModel
 		Cliente.CodCondicaoPagamento = CondicaoPagamento!.Codigo;
 		Cliente.CodGrupoCliente = Grupo?.Codigo;
 		Cliente.CodClasseRisco = ClasseRisco?.Codigo;
-		Cliente.Telefone = Cliente.Telefone!.Replace("(", "").Replace(")", "").Replace("-", "");
+		Cliente.Telefone = SemMascara(Cliente.Telefone);
 
 		await _cadastroService.CriarAsync(Cliente, Contatos, Usuario);
 		await Dialogo.AvisarAsync(T("FormCadClienteMsgClienteCadastrado"));
 		await FecharAsync();
-	});
+	}
+
+	private static string? SemMascara(string? telefone) => telefone?.Replace("(", "").Replace(")", "").Replace("-", "");
 
 	private static string? SemAspas(string? texto) => texto?.Replace("'", " ");
+
+	private string? ValidarNomeTelefone() =>
+		Obrigatorio(Cliente.NomeFantasia, "FormCadClienteEntryNomeFantasia")
+		?? Tamanho(Cliente.NomeFantasia, 99, "FormCadClienteEntryNomeFantasia")
+		?? Tamanho(Cliente.Telefone, 15, "FormCadClienteFieldTelefone");
+
+	private string? ValidarPix() => (string.IsNullOrEmpty(Cliente.TipoChavePix), string.IsNullOrEmpty(Cliente.ChavePix)) switch
+	{
+		(false, true) => "Preencha o campo Chave Pix!",
+		(true, false) => "Preencha o campo Tipo Chave Pix!",
+		_ => null,
+	};
 
 	/// <summary>Primeiro problema, na ordem em que o PegadaIOS verifica; null se estiver tudo certo.</summary>
 	private async Task<string?> ValidarAsync()
 	{
 		var c = Cliente;
-		return Obrigatorio(c.NomeFantasia, "FormCadClienteEntryNomeFantasia")
-			?? Tamanho(c.NomeFantasia, 99, "FormCadClienteEntryNomeFantasia")
-			?? Tamanho(c.Telefone, 15, "FormCadClienteFieldTelefone")
+		return ValidarNomeTelefone()
 			?? Obrigatorio(c.RazaoSocial, "FormCadClienteEntryRazaoSocial")
 			?? Obrigatorio(c.InscricaoEstadual, "FormCadClienteFieldIE")
 			?? (PaisBrasil ? Obrigatorio(c.Cnpj, "FormCadClienteFieldCNPJ") : null)
@@ -302,8 +464,7 @@ public partial class CadastroClienteNovoViewModel : BaseViewModel
 			?? Tamanho(c.Suframa, 9, "FormCadClienteLblSuframa")
 			?? Exigir(!PaisBrasil || CnpjHelper.Validar(c.Cnpj), "FormCadClienteMsgCnpjInvalido")
 			?? Exigir(!PaisBrasil || await _cadastroService.BuscarPorCnpjAsync(CnpjHelper.Limpar(c.Cnpj)) is null, "FormCadClienteMsgCnpjJaExiste")
-			?? (!string.IsNullOrEmpty(c.TipoChavePix) && string.IsNullOrEmpty(c.ChavePix) ? "Preencha o campo Chave Pix!" : null)
-			?? (string.IsNullOrEmpty(c.TipoChavePix) && !string.IsNullOrEmpty(c.ChavePix) ? "Preencha o campo Tipo Chave Pix!" : null)
+			?? ValidarPix()
 			?? Exigir(TemContatos, "FormCadClienteMsgCadastreContato");
 	}
 

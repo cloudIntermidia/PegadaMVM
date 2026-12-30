@@ -8,17 +8,22 @@ namespace PegadaMVM.Services;
 /// <summary>Contatos e e-mail de um cliente ja gravado (ContatoRepository do PegadaMV).</summary>
 public class ContatoService(DatabaseService databaseService)
 {
-	private async Task<T> LerAsync<T>(string nome, string codPessoaCliente)
+	private Task<T> LerAsync<T>(string nome, string codPessoaCliente) => LerAsync<T>(nome, new { CodPessoaCliente = codPessoaCliente });
+
+	private async Task<T> LerAsync<T>(string nome, object filtro)
 	{
 		var conexao = await databaseService.ObterConexaoAsync();
-		var (sql, valores) = ManagerQuery.MakeSql(nome, "Query", new { CodPessoaCliente = codPessoaCliente });
+		var (sql, valores) = ManagerQuery.MakeSql(nome, "Query", filtro);
 		return await conexao.ExecuteScalarAsync<T>(sql, valores);
 	}
 
-	private async Task<List<T>> ConsultarAsync<T>(string nome, string codPessoaCliente) where T : new()
+	private Task<List<T>> ConsultarAsync<T>(string nome, string codPessoaCliente) where T : new() =>
+		ConsultarAsync<T>(nome, new { CodPessoaCliente = codPessoaCliente });
+
+	private async Task<List<T>> ConsultarAsync<T>(string nome, object filtro) where T : new()
 	{
 		var conexao = await databaseService.ObterConexaoAsync();
-		var (sql, valores) = ManagerQuery.MakeSql(nome, "Query", new { CodPessoaCliente = codPessoaCliente });
+		var (sql, valores) = ManagerQuery.MakeSql(nome, "Query", filtro);
 		return await conexao.QueryAsync<T>(sql, valores);
 	}
 
@@ -29,7 +34,31 @@ public class ContatoService(DatabaseService databaseService)
 		await conexao.ExecuteAsync(sql, valoresSql);
 	}
 
+	/// <summary>Altera o contato e devolve o cliente para "em digitacao", tudo ou nada.</summary>
+	private async Task GravarContatoAsync(string nome, string codPessoaCliente, object valores)
+	{
+		var conexao = await databaseService.ObterConexaoAsync();
+		var (sql, valoresSql) = ManagerQuery.MakeSql(nome, "Command", valores);
+		var (sqlCliente, valoresCliente) = ManagerQuery.MakeSql("CLI_EM_DIGITACAO_UPDATE", "Command", new { CodPessoaCliente = codPessoaCliente });
+		await conexao.RunInTransactionAsync(c =>
+		{
+			c.Execute(sql, valoresSql);
+			c.Execute(sqlCliente, valoresCliente);
+		});
+	}
+
 	public Task<List<ContatoCliente>> BuscarContatosAsync(string codPessoaCliente) => ConsultarAsync<ContatoCliente>("CLI_CONTATOS_GET", codPessoaCliente);
+
+	/// <summary>Contatos de toda a rede, inclusive os inativos.</summary>
+	public Task<List<ContatoCliente>> BuscarContatosDoGrupoAsync(string codGrupoCliente) =>
+		ConsultarAsync<ContatoCliente>("CLI_CONTATOS_GRUPO_GET", new { CodGrupoCliente = codGrupoCliente });
+
+	/// <summary>Outro contato do cliente ja usa o e-mail.</summary>
+	public async Task<bool> EmailJaExisteAsync(string codPessoaCliente, string email, int seqContato) =>
+		await LerAsync<int>("CLI_CONTATO_EMAIL_EXISTE_GET", new { CodPessoaCliente = codPessoaCliente, Email = email, SeqContato = seqContato }) > 0;
+
+	public Task InativarAsync(ContatoCliente contato) =>
+		GravarContatoAsync("CLI_CONTATO_INATIVAR", contato.CodPessoaCliente, new { contato.CodPessoaCliente, contato.SeqContato });
 
 	/// <summary>
 	/// O cliente do Brasil so fecha pedido com um contato que receba copia do boleto ou do pedido e tenha telefone.
@@ -53,7 +82,7 @@ public class ContatoService(DatabaseService databaseService)
 	public async Task SalvarAsync(string codPessoaCliente, ContatoCliente contato)
 	{
 		var novo = contato.SeqContato == 0;
-		await GravarAsync(novo ? "CLI_CAD_CONTATO_INSERT" : "CLI_CAD_CONTATO_UPDATE", new
+		await GravarContatoAsync(novo ? "CLI_CAD_CONTATO_INSERT" : "CLI_CAD_CONTATO_UPDATE", codPessoaCliente, new
 		{
 			CodPessoaCliente = codPessoaCliente,
 			SeqContato = novo ? await LerAsync<int>("CLI_PROXIMO_CONTATO_GET", codPessoaCliente) : contato.SeqContato,

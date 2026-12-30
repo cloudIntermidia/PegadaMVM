@@ -14,12 +14,13 @@ namespace PegadaMVM.Data;
 ///     depois da primeira versao, para alcancar tambem os bancos que ja existem.
 ///   3) Resources/Raw/DDL/segredos.sql - credenciais (token do backup), se o arquivo existir. Ele
 ///      fica fora do git porque o repositorio e publico; copiar para cada maquina que compila.
-///   4) VERSAOSISTEMA_XAM passa a ser a versao do app (ATUALIZA_VERSAO do PegadaMV) - a versao
-///      so precisa ser trocada em ApplicationDisplayVersion, no csproj.
+///   4) Resources/Raw/ALTERACOES/ATUALIZA_VERSAO - grava a versao do sistema em VERSAOSISTEMA_XAM, como no
+///      PegadaMV. E o unico lugar para trocar a versao; a do csproj e so a da loja.
 /// </summary>
 public class DatabaseInitializer
 {
 	private const string ScriptSegredos = "DDL/segredos.sql";
+	private const string ScriptVersao = "ALTERACOES/ATUALIZA_VERSAO";
 	private const string TabelaMarcadora = "TBT_USUARIO";
 
 	private const string DownloadUrlAntiga = "http://externo.pegada.com.br:1234/Pegada_download/export.svc";
@@ -35,6 +36,9 @@ public class DatabaseInitializer
 		("CLIENTE", "NomeBanco", "TEXT"), ("CLIENTE", "CodigoAgencia", "TEXT"), ("CLIENTE", "DigitoAgencia", "TEXT"),
 		("CLIENTE", "ContaCorrente", "TEXT"), ("CLIENTE", "DigitoConta", "TEXT"), ("CLIENTE", "NomeTitularConta", "TEXT"),
 		("CLIENTE", "TipoChavePix", "TEXT"), ("CLIENTE", "ChavePix", "TEXT"), ("CLIENTE", "Markup", "NUMERIC(10,2)"),
+		("CLIENTE", "Homepage", "TEXT"), ("CLIENTE", "IndFaturaContaOrdem", "TEXT"), ("CLIENTE", "CodClienteEntrega", "TEXT"),
+		("CLIENTE", "CompraPrecoLiquido", "INT"), ("CLIENTE", "LimiteCreditoGrupo", "REAL"), ("CLIENTE", "LimiteTotal", "REAL"),
+		("CLIENTE", "LimiteFaturamento", "REAL"),
 		("CONTATO", "CopiaPedido", "INT"), ("CONTATO", "CopiaBoleto", "INT"), ("CONTATO", "IndExcluido", "INT"),
 		("CONTATO", "IndEditado", "INT"), ("CONTATO", "AlertaPagamento", "TEXT"), ("CONTATO", "AlertaVencimento", "TEXT"),
 		("CONTATO", "RecebeMarketing", "TEXT"),
@@ -62,9 +66,7 @@ public class DatabaseInitializer
 		if (await FileSystem.AppPackageFileExistsAsync(ScriptSegredos))
 			await ExecutarScriptAsync(ScriptSegredos);
 
-		await _conexao.ExecuteAsync(
-			"UPDATE AFV_PARAMETRO_SINCRONIZACAO SET Valor = ? WHERE CodParametro = 'VERSAOSISTEMA_XAM';",
-			AppInfo.Current.VersionString);
+		await ExecutarScriptAsync(ScriptVersao);
 	}
 
 	public async Task<bool> TabelaExisteAsync(string tabela) =>

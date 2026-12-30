@@ -19,11 +19,13 @@ public class AtualizacaoService
 
 	private readonly SyncApiClient _syncApiClient;
 	private readonly SyncSettingsLoader _syncSettingsLoader;
+	private readonly ParametroSincronizacaoStore _parametros;
 
-	public AtualizacaoService(SyncApiClient syncApiClient, SyncSettingsLoader syncSettingsLoader)
+	public AtualizacaoService(SyncApiClient syncApiClient, SyncSettingsLoader syncSettingsLoader, ParametroSincronizacaoStore parametros)
 	{
 		_syncApiClient = syncApiClient;
 		_syncSettingsLoader = syncSettingsLoader;
+		_parametros = parametros;
 	}
 
 	/// <summary>Versao publicada, se for mais nova que a instalada; senao null.</summary>
@@ -39,7 +41,8 @@ public class AtualizacaoService
 
 			// O PegadaMV avisa quando as versoes sao diferentes; aqui so quando a do servidor e maior,
 			// senao quem testa uma versao ainda nao publicada seria mandado de volta para a antiga.
-			return Version.TryParse(versaoServidor, out var servidor) && servidor > AppInfo.Current.Version ? versaoServidor : null;
+			return Version.TryParse(versaoServidor, out var servidor)
+				&& Version.TryParse(await _parametros.ObterVersaoSistemaAsync(), out var local) && servidor > local ? versaoServidor : null;
 		}
 		catch (SyncException ex)
 		{

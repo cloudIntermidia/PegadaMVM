@@ -25,6 +25,9 @@ public class ParametroSincronizacaoStore
 		return parametro?.Valor;
 	}
 
+	/// <summary>Versao do sistema, gravada pelo script ATUALIZA_VERSAO.</summary>
+	public async Task<string> ObterVersaoSistemaAsync() => await ObterValorAsync("VERSAOSISTEMA_XAM") ?? string.Empty;
+
 	public async Task SalvarValorAsync(string codParametro, string valor)
 	{
 		var conexao = await _databaseService.ObterConexaoAsync();

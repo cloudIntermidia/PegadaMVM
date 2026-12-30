@@ -8,9 +8,12 @@ using PegadaMVM.Views;
 
 namespace PegadaMVM.ViewModels;
 
-/// <summary>"Selecao de Cliente" do filtro de Pedidos. aoEscolher recebe null no Limpar.</summary>
+/// <summary>
+/// "Selecao de Cliente". No filtro de outra tela, Limpar fecha e aoEscolher recebe null; com limparSoFiltros a lista
+/// continua aberta, so sem os filtros.
+/// </summary>
 public partial class SelecaoClienteViewModel(ClienteService clienteService, PedidoService pedidoService, IServiceProvider serviceProvider, Usuario usuario,
-	Action<Cliente?> aoEscolher) : ObservableObject
+	Action<Cliente?> aoEscolher, bool limparSoFiltros = false) : ObservableObject
 {
 	private List<Cliente> _todos = [];
 	private Cliente? _selecionado;
@@ -154,6 +157,14 @@ public partial class SelecaoClienteViewModel(ClienteService clienteService, Pedi
 	[RelayCommand]
 	private async Task LimparAsync()
 	{
+		if (limparSoFiltros)
+		{
+			Uf = Cidade = Situacao = ClasseRisco = Status = Grupo = null;
+			CadastroInicial = CadastroFinal = null;
+			CarregarCommand.Execute(null);
+			return;
+		}
+
 		aoEscolher(null);
 		await Dialogo.FecharModalAsync();
 	}

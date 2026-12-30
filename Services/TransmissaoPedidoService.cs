@@ -36,7 +36,8 @@ public class TransmissaoPedidoService(
 	SyncApiClient syncApiClient,
 	CarrinhoTelaService carrinhoTelaService,
 	FechamentoService fechamentoService,
-	TransmissaoClienteService transmissaoClienteService)
+	TransmissaoClienteService transmissaoClienteService,
+	SessaoService sessaoService)
 {
 	private const string ChaveUploadUrl = "UPLOADURL";
 	private const string ClienteEmDigitacao = "50";
@@ -193,7 +194,11 @@ public class TransmissaoPedidoService(
 		var cliente = (await ConsultarAsync<ClienteTransmissao>("CLI_SITUACAO_TRANSMISSAO_GET", new { carrinho.CodPessoaCliente })).FirstOrDefault();
 		var clienteNovo = cliente?.CodSituacaoCliente == ClienteEmDigitacao;
 		if (clienteNovo)
+		{
+			if (sessaoService.UsuarioLogado is { } usuario)
+				await transmissaoClienteService.PrepararAsync(usuario);
 			await transmissaoClienteService.TransmitirAsync([new OpcaoFiltro { Codigo = carrinho.CodPessoaCliente, Descricao = cliente!.RazaoSocial ?? string.Empty }]);
+		}
 
 		var (envio, retorno) = await EnviarAsync(cod);
 		await EnviarDescontosAsync(cod);

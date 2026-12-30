@@ -2,7 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace PegadaMVM.Models;
 
-/// <summary>O que foi digitado no cadastro de um cliente novo (TBT_CLIENTE e endereco principal).</summary>
+/// <summary>O que foi digitado no cadastro de um cliente (TBT_CLIENTE e endereco principal).</summary>
 public partial class CadastroCliente : ObservableObject
 {
 	public string? RazaoSocial { get; set; }
@@ -19,6 +19,7 @@ public partial class CadastroCliente : ObservableObject
 	public string? Bairro { get; set; }
 	public string? Cep { get; set; }
 	public string? Telefone { get; set; }
+	public string? Fax { get; set; }
 
 	/// <summary>Fora do Brasil e sempre "EX"; quem identifica o estado e a descricao dele.</summary>
 	public string? Uf { get; set; }

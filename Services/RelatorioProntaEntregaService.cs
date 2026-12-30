@@ -1,3 +1,4 @@
+using PegadaMVM.Services.Sync;
 using PegadaMVM.Idiomas;
 using PegadaMVM.Models;
 using PegadaMVM.Services.Pdf;
@@ -17,7 +18,8 @@ public record PedidoRelatorioPE(
 /// <summary>Imprimir da Pronta Entrega: junta grades, fotos e logo e gera o PDF.</summary>
 public class RelatorioProntaEntregaService(
 	ProntaEntregaService prontaEntregaService,
-	ImagensRelatorioService imagensService)
+	ImagensRelatorioService imagensService,
+	ParametroSincronizacaoStore parametros)
 {
 	/// <summary>A foto sai com 100x75 pontos: 250 pixels bastam para o zoom e deixam o PDF leve.</summary>
 	private const int LadoFoto = 250;
@@ -30,7 +32,7 @@ public class RelatorioProntaEntregaService(
 
 		var dados = new ImpressaoProntaEntrega
 		{
-			Versao = AppInfo.Current.VersionString,
+			Versao = await parametros.ObterVersaoSistemaAsync(),
 			Logo = await imagensService.BuscarLogoAsync(),
 			Consulta = pedido.Consulta,
 			Segmento = pedido.Segmento,

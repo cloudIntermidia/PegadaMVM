@@ -6,7 +6,7 @@ using PegadaMVM.Services.Sync;
 
 namespace PegadaMVM.Services;
 
-/// <summary>Combos e gravacao do cadastro de cliente novo - porte do ClienteRepository e do ContatoRepository do PegadaMV.</summary>
+/// <summary>Combos e gravacao do cadastro de cliente - porte do ClienteRepository e do ContatoRepository do PegadaMV.</summary>
 public class CadastroClienteService
 {
 	public const string CodPaisBrasil = "1";
@@ -58,6 +58,42 @@ public class CadastroClienteService
 	/// <summary>Codigo e razao social do cliente com este CNPJ, ou null.</summary>
 	public async Task<OpcaoFiltro?> BuscarPorCnpjAsync(string cnpj) =>
 		(await BuscarOpcoesAsync("CLI_CAD_CLIENTE_POR_CNPJ_GET", new { Cnpj = cnpj })).FirstOrDefault();
+
+	/// <summary>CNPJ (Codigo) e razao social (Descricao) de um cliente, ou null.</summary>
+	public async Task<OpcaoFiltro?> BuscarCnpjRazaoAsync(string codPessoaCliente) =>
+		(await BuscarOpcoesAsync("CLI_CAD_CNPJ_RAZAO_GET", new { CodPessoaCliente = codPessoaCliente })).FirstOrDefault();
+
+	/// <summary>Sem o parametro o cadastro fica liberado.</summary>
+	public async Task<bool> MantemCadastroAsync()
+	{
+		var conexao = await _databaseService.ObterConexaoAsync();
+		var (sql, _) = ManagerQuery.MakeSql("CLI_MANTEM_CADASTRO_GET", "Query");
+		return await conexao.ExecuteScalarAsync<string?>(sql) is null or "" or "S";
+	}
+
+	/// <summary>O cliente com os enderecos, ou null se ele nao existir mais.</summary>
+	public async Task<FichaCliente?> BuscarFichaAsync(string codPessoaCliente, Usuario usuario)
+	{
+		var conexao = await _databaseService.ObterConexaoAsync();
+		var (sql, parametros) = ManagerQuery.MakeSql("CLI_CADASTRO_GET", "Query",
+			new { CodPessoaCliente = codPessoaCliente, usuario.CodPessoa, usuario.CodTipoPessoa, usuario.CodMarca });
+		var ficha = (await conexao.QueryAsync<FichaCliente>(sql, parametros)).FirstOrDefault();
+		if (ficha is null)
+			return null;
+
+		ficha.Principal = await BuscarEnderecoAsync(codPessoaCliente, false);
+		ficha.Cobranca = await BuscarEnderecoAsync(codPessoaCliente, true);
+		if (!string.IsNullOrEmpty(ficha.CodClienteEntrega))
+			ficha.Entrega = await BuscarEnderecoAsync(ficha.CodClienteEntrega, false);
+		return ficha;
+	}
+
+	private async Task<EnderecoFicha?> BuscarEnderecoAsync(string codPessoaCliente, bool cobranca)
+	{
+		var conexao = await _databaseService.ObterConexaoAsync();
+		var (sql, parametros) = ManagerQuery.MakeSql("CLI_CADASTRO_ENDERECO_GET", "Query", new { CodPessoaCliente = codPessoaCliente, Cobranca = cobranca ? 1 : 0 });
+		return (await conexao.QueryAsync<EnderecoFicha>(sql, parametros)).FirstOrDefault();
+	}
 
 	private static string? CodRepresentante(Usuario usuario) =>
 		usuario.CodTipoPessoa == "3" ? usuario.CodRepresentantePreposto : usuario.CodPessoa;
@@ -113,6 +149,8 @@ public class CadastroClienteService
 				cliente.NomeTitularConta,
 				cliente.TipoChavePix,
 				cliente.ChavePix,
+				cliente.Homepage,
+				IndFaturaContaOrdem = cliente.FaturaContaOrdem ? "1" : "0",
 			});
 			Gravar("CLI_CAD_MARCA_INSERT", new
 			{
@@ -165,6 +203,62 @@ public class CadastroClienteService
 		});
 
 		return codigo;
+	}
+
+	/// <summary>Grava so o que o formulario deixa alterar num cliente que ja existe, e o devolve para "em digitacao".</summary>
+	public async Task AlterarAsync(string codPessoaCliente, CadastroCliente cliente)
+	{
+		var conexao = await _databaseService.ObterConexaoAsync();
+		await conexao.RunInTransactionAsync(c =>
+		{
+			int Gravar(string comando, object valores)
+			{
+				var (sql, parametros) = ManagerQuery.MakeSql(comando, "Command", valores);
+				return c.Execute(sql, parametros);
+			}
+
+			Gravar("CLI_CAD_EDICAO_PESSOA_UPDATE", new { CodPessoaCliente = codPessoaCliente, cliente.EmailNFE });
+			Gravar("CLI_CAD_EDICAO_CLIENTE_UPDATE", new
+			{
+				CodPessoaCliente = codPessoaCliente,
+				cliente.NomeFantasia,
+				cliente.EmailNFE,
+				cliente.Telefone,
+				cliente.Fax,
+				IndFatAntecipado = cliente.AceitaFaturamentoAntecipado ? 1 : 0,
+				IndFatParcial = cliente.AceitaFaturamentoParcial ? 1 : 0,
+				cliente.CodCondicaoPagamento,
+				cliente.CodigoBanco,
+				cliente.NomeBanco,
+				cliente.CodigoAgencia,
+				cliente.DigitoAgencia,
+				cliente.ContaCorrente,
+				cliente.DigitoConta,
+				cliente.NomeTitularConta,
+				cliente.TipoChavePix,
+				cliente.ChavePix,
+			});
+
+			var endereco = new { CodPessoaCliente = codPessoaCliente, UF = cliente.Uf, cliente.Cidade, cliente.Telefone, cliente.Fax };
+			if (Gravar("CLI_CAD_EDICAO_ENDERECO_UPDATE", endereco) == 0)
+			{
+				Gravar("CLI_CAD_ENDERECO_INSERT", new
+				{
+					CodPessoaCliente = codPessoaCliente,
+					SeqEndereco = 1,
+					UF = cliente.Uf,
+					cliente.Cidade,
+					Endereco = (string?)null,
+					Numero = (string?)null,
+					Complemento = (string?)null,
+					Bairro = (string?)null,
+					cliente.Telefone,
+					CEP = (string?)null,
+					IndPrincipal = 1,
+					IndCobranca = 0,
+				});
+			}
+		});
 	}
 
 	private static string SimNao(bool valor) => valor ? "S" : "N";

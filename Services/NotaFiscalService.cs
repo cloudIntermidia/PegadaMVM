@@ -59,7 +59,7 @@ public class NotaFiscalService(DatabaseService databaseService, ParametroSincron
 	public async Task<string> GerarPdfAsync(IReadOnlyList<NotaFiscal> notas, bool filtrouCliente, Usuario usuario)
 	{
 		var dados = new ImpressaoNotas(notas, filtrouCliente, usuario.Nome,
-			await parametros.ObterValorAsync("VERSAOSISTEMA_XAM") ?? string.Empty, await imagensService.BuscarLogoAsync());
+			await parametros.ObterVersaoSistemaAsync(), await imagensService.BuscarLogoAsync());
 		var nome = string.Join("_", usuario.Nome.Split(Path.GetInvalidFileNameChars()));
 		var arquivo = Path.Combine(FileSystem.CacheDirectory, $"{nome}_{DateTime.Now:yyMMdd}.pdf");
 		await Task.Run(() => RelatorioNotasPdf.Gerar(arquivo, dados));

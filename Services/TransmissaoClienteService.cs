@@ -18,6 +18,7 @@ public class TransmissaoClienteService
 {
 	private const string ChaveUploadUrl = "UPLOADURL";
 	private const string CodigoCnpjJaCadastrado = "ITM002";
+	private const string TipoPessoaRepresentante = "2";
 
 	private static readonly JsonSerializerOptions OpcoesJson = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
@@ -49,6 +50,53 @@ public class TransmissaoClienteService
 
 	/// <summary>Codigo e razao social dos cadastros ainda nao enviados.</summary>
 	public Task<List<OpcaoFiltro>> BuscarPendentesAsync() => ConsultarAsync<OpcaoFiltro>("CLI_TRANS_PENDENTES_GET");
+
+	/// <summary>
+	/// Antes de transmitir: apaga o cadastro em digitacao sem endereco e da a marca do usuario a quem ficou sem
+	/// nenhuma. Uma falha aqui nao impede a transmissao.
+	/// </summary>
+	public async Task PrepararAsync(Usuario usuario)
+	{
+		await TentarAsync("CLI_TRANS_SEM_ENDERECO_DELETE", new { });
+
+		foreach (var cliente in await ConsultarAsync<OpcaoFiltro>("CLI_TRANS_SEM_MARCA_GET"))
+		{
+			var representante = usuario.CodPessoa;
+			var vendedor = usuario.CodPessoa;
+			if (usuario.CodTipoPessoa == TipoPessoaRepresentante)
+			{
+				var prepostos = await ConsultarAsync<OpcaoFiltro>("CLI_TRANS_PRIMEIRO_PREPOSTO_GET", new { usuario.CodPessoa });
+				if (prepostos.Count == 0)
+					continue;
+				vendedor = prepostos[0].Codigo;
+			}
+			else
+			{
+				representante = usuario.CodRepresentantePreposto;
+			}
+
+			await TentarAsync("CLI_TRANS_MARCA_INSERT", new
+			{
+				CodPessoaCliente = cliente.Codigo,
+				CodPessoaRepresentante = representante,
+				CodPessoaVendedor = vendedor,
+			});
+		}
+	}
+
+	private async Task TentarAsync(string comando, object valores)
+	{
+		try
+		{
+			var conexao = await _databaseService.ObterConexaoAsync();
+			var (sql, parametros) = ManagerQuery.MakeSql(comando, "Command", valores);
+			await conexao.ExecuteAsync(sql, parametros);
+		}
+		catch (Exception ex)
+		{
+			LogTransmissao.RegistrarErro(comando, ex);
+		}
+	}
 
 	/// <summary>
 	/// Envia um a um e para no primeiro erro, lancando a mensagem para a tela; os ja aceitos continuam enviados.

@@ -20,7 +20,6 @@ namespace PegadaMVM.ViewModels;
 public partial class MainTabsViewModel : BaseViewModel
 {
 	private const string NomeApp = "Pegada";
-	private const string ChaveVersaoSistema = "VERSAOSISTEMA_XAM";
 
 	private readonly SessaoService _sessaoService;
 	private readonly ParametroSincronizacaoStore _parametros;
@@ -230,7 +229,7 @@ public partial class MainTabsViewModel : BaseViewModel
 		if (_sessaoService.UsuarioLogado is not { } usuario)
 			return;
 
-		VersaoSistema = await _parametros.ObterValorAsync(ChaveVersaoSistema) ?? string.Empty;
+		VersaoSistema = await _parametros.ObterVersaoSistemaAsync();
 
 		if (await _cabecalhoService.BuscarLogoAsync(usuario.CodMarca) is { } logoMarca)
 			Logo = logoMarca;

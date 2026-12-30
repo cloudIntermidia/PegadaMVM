@@ -41,7 +41,7 @@ public class RelatorioCatalogoService(
 		var fotos = imagensService.LerFotos(produtos.Select(p => p.CodProdutoFoto), LadoFoto);
 		var dados = new ImpressaoCatalogo
 		{
-			Versao = $"{Traducao.Instancia["LoginLblVersao"]} {AppInfo.Current.VersionString}",
+			Versao = $"{Traducao.Instancia["LoginLblVersao"]} {await parametros.ObterVersaoSistemaAsync()}",
 			Usuario = sessaoService.UsuarioLogado?.Nome ?? string.Empty,
 			Logo = await imagensService.BuscarLogoAsync(),
 			Opcoes = opcoes,

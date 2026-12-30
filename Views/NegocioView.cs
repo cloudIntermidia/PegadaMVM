@@ -25,7 +25,7 @@ public class NegocioView : ContentView
 	{
 		var titulos = _serviceProvider.GetRequiredService<TitulosView>();
 		var notas = _serviceProvider.GetRequiredService<NotasView>();
-		_telas = [_serviceProvider.GetRequiredService<PedidoView>(), titulos, notas, new CadastroClienteView()];
+		_telas = [_serviceProvider.GetRequiredService<PedidoView>(), titulos, notas, _serviceProvider.GetRequiredService<CadastroClienteView>()];
 		_segmentos = new ControleSegmentado { Cinza = true, WidthRequest = 900, HeightRequest = 32, VerticalOptions = LayoutOptions.Center, HorizontalOptions = LayoutOptions.Center };
 		_segmentos.DefinirAbas(new[] { "NegociosSegPedidos", "NegociosSegTitulos", "NegociosSegNotas", "NegociosSegCadastroClientes" }.Select(c => Traducao.Instancia[c]).ToArray());
 		_segmentos.AbaSelecionada += aba => _conteudo.Content = _telas[aba];

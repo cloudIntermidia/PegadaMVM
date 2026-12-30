@@ -1542,4 +1542,59 @@ favor conectar a internet para buscar o estoque do pedido mãe.</value>
   <data name="NotasMsgSemNotaImpressao" xml:space="preserve"><value>É necessário ter ao menos uma nota para a impressão!</value></data>
   <data name="PedidoTela_NotaFiscalTVC_PeriodoEmissao" xml:space="preserve"><value>Período de Emissão</value></data>
   <data name="PedidoTela_PedidoVC_Retor_Consulta" xml:space="preserve"><value>Não foi encontrado registros para consulta realizada!</value></data>
+  <data name="PegCadClienteBtnEditarCadastro" xml:space="preserve"><value>Editar Cadastro</value></data>
+  <data name="PegCadClienteBtnInativarContato" xml:space="preserve"><value>Inativar</value></data>
+  <data name="PegCadClienteBtnNovaReferencia" xml:space="preserve"><value>Nova referência</value></data>
+  <data name="PegCadClienteBtnNovoContato" xml:space="preserve"><value>Novo contato</value></data>
+  <data name="PegCadClienteBtnSelecionarCliente" xml:space="preserve"><value>Selecionar Cliente</value></data>
+  <data name="PegCadClienteChkCreditoLiberado" xml:space="preserve"><value>Credito Liberado</value></data>
+  <data name="PegCadClienteChkFatAntecipado" xml:space="preserve"><value>Fat. Antecipado</value></data>
+  <data name="PegCadClienteChkFatParcial" xml:space="preserve"><value>Fat. Parcial</value></data>
+  <data name="PegCadClienteChkPermiteAjustePreco" xml:space="preserve"><value>Permite Ajuste Preço</value></data>
+  <data name="PegCadClienteChkPermiteDigitacao" xml:space="preserve"><value>Permite Digitação</value></data>
+  <data name="PegCadClienteChkPrecoLiquido" xml:space="preserve"><value>Preço Liquido</value></data>
+  <data name="PegCadClienteHeaderContato" xml:space="preserve"><value>Contato</value></data>
+  <data name="PegCadClienteHeaderReferencia" xml:space="preserve"><value>Referência</value></data>
+  <data name="PegCadClienteLblAgencia" xml:space="preserve"><value>Agência: </value></data>
+  <data name="PegCadClienteLblBairro" xml:space="preserve"><value>Bairro: </value></data>
+  <data name="PegCadClienteLblCEP" xml:space="preserve"><value>CEP: </value></data>
+  <data name="PegCadClienteLblCNPJ" xml:space="preserve"><value>CNPJ: </value></data>
+  <data name="PegCadClienteLblChavePix" xml:space="preserve"><value>Chave Pix: </value></data>
+  <data name="PegCadClienteLblCidade" xml:space="preserve"><value>Cidade: </value></data>
+  <data name="PegCadClienteLblClasseRisco" xml:space="preserve"><value>Classe de Risco: </value></data>
+  <data name="PegCadClienteLblCodBancario" xml:space="preserve"><value>Código Bancário: </value></data>
+  <data name="PegCadClienteLblComplemento" xml:space="preserve"><value>Complemento: </value></data>
+  <data name="PegCadClienteLblCondPagamentos" xml:space="preserve"><value>Condição de Pagamentos: </value></data>
+  <data name="PegCadClienteLblContaCorrente" xml:space="preserve"><value>Conta Corrente: </value></data>
+  <data name="PegCadClienteLblEmailNFE" xml:space="preserve"><value>Email NFE: </value></data>
+  <data name="PegCadClienteLblFax" xml:space="preserve"><value>Fax: </value></data>
+  <data name="PegCadClienteLblHomePage" xml:space="preserve"><value>Home Page: </value></data>
+  <data name="PegCadClienteLblIE" xml:space="preserve"><value>Inscrição Estadual: </value></data>
+  <data name="PegCadClienteLblLimiteCredClienteFat" xml:space="preserve"><value>Limite de Cred. Cliente - Fat: </value></data>
+  <data name="PegCadClienteLblLimiteCredClientePed" xml:space="preserve"><value>Limite de Cred. Cliente - Ped: </value></data>
+  <data name="PegCadClienteLblLimiteCredGrupoFat" xml:space="preserve"><value>Limite de Cred. Grupo - Fat: </value></data>
+  <data name="PegCadClienteLblLimiteCredGrupoPed" xml:space="preserve"><value>Limite de Cred. Grupo - Ped: </value></data>
+  <data name="PegCadClienteLblNomeBanco" xml:space="preserve"><value>Nome do Banco: </value></data>
+  <data name="PegCadClienteLblNomeFantasia" xml:space="preserve"><value>Nome Fantasia: </value></data>
+  <data name="PegCadClienteLblNomeTitular" xml:space="preserve"><value>Nome do Titular: </value></data>
+  <data name="PegCadClienteLblPais" xml:space="preserve"><value>Pais: </value></data>
+  <data name="PegCadClienteLblRazaoSocial" xml:space="preserve"><value>Razão Social: </value></data>
+  <data name="PegCadClienteLblRede" xml:space="preserve"><value>Rede: </value></data>
+  <data name="PegCadClienteLblRepresentante" xml:space="preserve"><value>Representante: </value></data>
+  <data name="PegCadClienteLblRuaAv" xml:space="preserve"><value>Rua/Av.: </value></data>
+  <data name="PegCadClienteLblSitComercial" xml:space="preserve"><value>Sit. Comercial: </value></data>
+  <data name="PegCadClienteLblSuframa" xml:space="preserve"><value>Suframa: </value></data>
+  <data name="PegCadClienteLblTelefone" xml:space="preserve"><value>Telefone: </value></data>
+  <data name="PegCadClienteLblTipoChavePix" xml:space="preserve"><value>Tipo Chave Pix: </value></data>
+  <data name="PegCadClienteLblUF" xml:space="preserve"><value>UF: </value></data>
+  <data name="PegCadClienteLblValidadeSuframa" xml:space="preserve"><value>Validade de Suframa: </value></data>
+  <data name="PegCadClienteMsgConfirmTransmitir" xml:space="preserve"><value>Esta ação irá transmitir todos os cadastros de clientes novos, deseja prosseguir?</value></data>
+  <data name="PegCadClienteMsgInativarContato" xml:space="preserve"><value>Deseja realmente excluir o contato selecionado?</value></data>
+  <data name="PegCadClienteMsgSelecioneClientePrimeiro" xml:space="preserve"><value>Selecione o cliente primeiro.</value></data>
+  <data name="PegCadClienteSegContatos" xml:space="preserve"><value>Contatos</value></data>
+  <data name="PegCadClienteSegContatosGrupo" xml:space="preserve"><value>Contatos Grupo</value></data>
+  <data name="PegCadClienteSegReferencias" xml:space="preserve"><value>Referências</value></data>
+  <data name="PegCadClienteSitBloqueado" xml:space="preserve"><value>Bloqueado</value></data>
+  <data name="PegCadClienteSitEmDigitacao" xml:space="preserve"><value>Em Digitação</value></data>
+  <data name="PegCadClienteSitLiberado" xml:space="preserve"><value>Liberado</value></data>
 </root>
